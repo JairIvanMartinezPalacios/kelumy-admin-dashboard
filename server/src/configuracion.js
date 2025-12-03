@@ -1,0 +1,2 @@
+export const TOKEN_SECRET = "SecretKelumy2024!";
+
