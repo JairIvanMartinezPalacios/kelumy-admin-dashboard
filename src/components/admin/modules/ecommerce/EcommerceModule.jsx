@@ -173,6 +173,7 @@ const EcommerceModule = () => {
     
     return (
     <div className="p-3 sm:p-4 md:p-6 min-h-screen relative overflow-x-hidden w-full" style={{background: '#1e081d', maxWidth: '100vw'}}>
+<<<<<<< HEAD
       {/* Efectos de fondo */}
       <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
       <div className="fixed inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
@@ -187,6 +188,15 @@ const EcommerceModule = () => {
       <div className="fixed bottom-40 right-1/3 w-4 h-4 bg-pink-500/40 rounded-full kelumy-pulse delay-300 pointer-events-none"></div>
       <div className="fixed top-1/2 left-10 w-3 h-3 bg-purple-400/55 rounded-full kelumy-float delay-1200 pointer-events-none"></div>
       <div className="fixed bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800 pointer-events-none"></div>
+=======
+      {/* Efectos de fondo mejorados */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
+      {/* Puntos decorativos */}
+      <div className="absolute top-20 left-10 w-2 h-2 bg-purple-400/30 rounded-full blur-sm"></div>
+      <div className="absolute top-40 right-20 w-3 h-3 bg-pink-400/20 rounded-full blur-sm"></div>
+      <div className="absolute bottom-40 left-1/4 w-2 h-2 bg-purple-300/25 rounded-full blur-sm"></div>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
       
       <div className="relative z-10 w-full max-w-full overflow-x-hidden" style={{maxWidth: '100%'}}>
         {/* Encabezado mejorado */}

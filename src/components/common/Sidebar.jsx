@@ -408,12 +408,17 @@ const Sidebar = ({
       {/* Contenedor principal del sidebar con configuraciones separadas */}
       <div 
         className={`
+<<<<<<< HEAD
           fixed inset-y-0 left-0 z-50 backdrop-blur-2xl border-r border-purple-400/30 shadow-2xl transform transition-all duration-300 ease-in-out sidebar-compact-transition sidebar-web-optimized
+=======
+          fixed inset-y-0 left-0 z-50 bg-gradient-to-b from-[#1e081d]/95 via-[#2a0f29]/90 to-[#1e081d]/95 backdrop-blur-2xl border-r border-white/20 shadow-2xl transform transition-all duration-300 ease-in-out sidebar-compact-transition sidebar-web-optimized
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
           lg:relative lg:translate-x-0 lg:inset-auto lg:h-full
           flex flex-col
           ${currentConfig.fixedWidth ? 'w-72' : (sidebarCompact ? 'w-16' : 'w-64 xl:w-72')}
         `}
+<<<<<<< HEAD
         style={{
           background: 'linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(75, 0, 130, 0.1) 100%)',
           backdropFilter: 'blur(20px) saturate(180%)',
@@ -421,6 +426,8 @@ const Sidebar = ({
           border: '1px solid rgba(138, 43, 226, 0.2)',
           boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
         }}
+=======
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
         onMouseEnter={() => {
           // Solo expandir si el hover está habilitado en la configuración actual
           if (currentConfig.enableHover) {

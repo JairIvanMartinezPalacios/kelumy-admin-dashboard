@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react'
+<<<<<<< HEAD
 import FondoGradiente from '../../../common/FondoGradiente'
 import EncabezadoModulo from '../../../common/EncabezadoModulo'
 
@@ -19,6 +20,15 @@ import {
   PreciosDescuentos,
   AnaliticasProductos
 } from './components'
+=======
+
+// Importar componentes
+import GestionProductos from './components/GestionProductos'
+import GestionCategorias from './components/GestionCategorias'
+import InventarioStock from './components/InventarioStock'
+import PreciosDescuentos from './components/PreciosDescuentos'
+import AnaliticasProductos from './components/AnaliticasProductos'
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
 
 const ProductosModule = () => {
   const [activeTab, setActiveTab] = useState('productos')
@@ -60,11 +70,20 @@ const ProductosModule = () => {
   }
 
   return (
+<<<<<<< HEAD
     <FondoGradiente className="p-4 sm:p-6">
       <EncabezadoModulo 
         titulo="Productos en Línea"
         descripcion="Gestiona tu catálogo de productos digitales y físicos"
       />
+=======
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 p-4 sm:p-6">
+      {/* Header */}
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold text-white mb-2">Productos en Línea</h1>
+        <p className="text-white/70">Gestiona tu catálogo de productos digitales y físicos</p>
+      </div>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
 
       {/* Tabs Navigation */}
       <div className="mb-6 relative">
@@ -113,7 +132,11 @@ const ProductosModule = () => {
       <div className="min-h-[calc(100vh-250px)]">
         {renderContent()}
       </div>
+<<<<<<< HEAD
     </FondoGradiente>
+=======
+    </div>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   )
 }
 

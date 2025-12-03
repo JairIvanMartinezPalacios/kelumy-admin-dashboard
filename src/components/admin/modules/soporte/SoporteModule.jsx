@@ -71,6 +71,7 @@ const SoporteModule = () => {
   }
 
   return (
+<<<<<<< HEAD
     <div className="min-h-screen relative overflow-hidden p-4 sm:p-6" style={{background: '#1e081d'}}>
       {/* Efectos de fondo */}
       <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
@@ -88,6 +89,9 @@ const SoporteModule = () => {
       <div className="fixed bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800 pointer-events-none"></div>
       
       <div className="relative z-10">
+=======
+    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 p-4 sm:p-6">
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Soporte y Atención al Cliente</h1>
@@ -141,7 +145,10 @@ const SoporteModule = () => {
       <div className="min-h-[calc(100vh-250px)]">
         {renderContent()}
       </div>
+<<<<<<< HEAD
       </div>
+=======
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
     </div>
   )
 }

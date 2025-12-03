@@ -41,6 +41,7 @@ import {
   Download     // Icono de descarga para exportaciones
 } from 'lucide-react'
 
+<<<<<<< HEAD
 // Importa componentes compartidos
 import FondoGradiente from '../../../common/FondoGradiente'
 import EncabezadoModulo from '../../../common/EncabezadoModulo'
@@ -62,6 +63,16 @@ import { TABS_CURSOS, categoriasCursos, cursosEjemplo } from './utils'
 import { getStatusColor, getStatusText, getStatusIcon, getLevelColor } from './utils/helpers'
 import { useCursos } from './hooks/useCursos'
 import { CourseItem } from './subcomponents'
+=======
+// Importa los subcomponentes especializados del módulo de cursos
+import CourseEditor from './CourseEditor'           // Editor de contenido de cursos
+import CourseMaterials from './CourseMaterials'     // Gestión de materiales y recursos
+import CoursePricing from './CoursePricing'         // Gestión de precios y promociones
+import CourseAnalytics from './CourseAnalytics'     // Analytics y métricas de cursos
+import CourseCategories from './CourseCategories'   // Categorización y organización
+import CourseInfoView from './CourseInfoView'       // Vista detallada de información del curso
+import CourseLevelsView from './CourseLevelsView'   // Vista de niveles y dificultad
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
 
 // ========================================
 // COMPONENTE PRINCIPAL - CourseManagement
@@ -124,6 +135,7 @@ const CourseManagement = () => {
   // DATOS ESTÁTICOS - Categorías y cursos de ejemplo
   // ========================================
   
+<<<<<<< HEAD
   // Categorías y cursos importados desde utils
   const categories = categoriasCursos
   const allCourses = cursosEjemplo
@@ -146,6 +158,40 @@ const CourseManagement = () => {
   
   // Datos históricos (se pueden mover a utils si crecen)
   const allCoursesOriginal = [
+=======
+  // Array que define las categorías principales de cursos disponibles
+  // Cada categoría incluye: id único, nombre, icono, colores, descripción y conteo de cursos
+  const categories = [
+    {
+      id: 'ciencias',                           // Identificador único de la categoría
+      name: 'Ciencias',                         // Nombre visible de la categoría
+      icon: Atom,                               // Componente de icono para la categoría
+      color: 'from-blue-500 to-blue-700',       // Gradiente de colores para la categoría
+      description: 'Matemáticas, física, química y ciencias naturales', // Descripción detallada
+      courseCount: 6                            // Número de cursos en esta categoría
+    },
+    {
+      id: 'tecnologia',                         // Identificador único de la categoría
+      name: 'Tecnología',                       // Nombre visible de la categoría
+      icon: Laptop,                             // Componente de icono para la categoría
+      color: 'from-green-500 to-green-700',     // Gradiente de colores para la categoría
+      description: 'Programación, desarrollo web y tecnología digital', // Descripción detallada
+      courseCount: 5                            // Número de cursos en esta categoría
+    },
+    {
+      id: 'educacion',                          // Identificador único de la categoría
+      name: 'Educación',                        // Nombre visible de la categoría
+      icon: GraduationCap,                      // Componente de icono para la categoría
+      color: 'from-purple-500 to-purple-700',   // Gradiente de colores para la categoría
+      description: 'Metodologías pedagógicas y desarrollo docente', // Descripción detallada
+      courseCount: 5                            // Número de cursos en esta categoría
+    }
+  ]
+  
+  // Array que contiene todos los cursos disponibles en la plataforma
+  // Cada curso incluye información completa: datos básicos, métricas, precios y estado
+  const allCourses = [
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
     // ========================================
     // CURSOS DE CIENCIAS - Matemáticas, física, química
     // ========================================
@@ -491,10 +537,186 @@ const CourseManagement = () => {
     }
   ]
   
+<<<<<<< HEAD
+=======
+  const getDurationHours = (duration) => {
+    if (typeof duration === 'number') return duration
+    if (typeof duration === 'string') {
+      const match = duration.match(/\d+/)
+      return match ? parseInt(match[0], 10) : 0
+    }
+    return 0
+  }
+
+  const totalStudents = useMemo(
+    () => allCourses.reduce((sum, course) => sum + course.students, 0),
+    [allCourses]
+  )
+
+  const totalRevenue = useMemo(
+    () => allCourses.reduce((sum, course) => sum + course.revenue, 0),
+    [allCourses]
+  )
+
+  const averageRating = useMemo(
+    () => (allCourses.reduce((sum, course) => sum + course.rating, 0) / allCourses.length).toFixed(1),
+    [allCourses]
+  )
+
+  const averageCompletion = useMemo(
+    () => Math.round(allCourses.reduce((sum, course) => sum + course.completionRate, 0) / allCourses.length),
+    [allCourses]
+  )
+
+  const featuredCount = useMemo(
+    () => allCourses.filter(course => course.featured).length,
+    [allCourses]
+  )
+
+  const totalHours = useMemo(
+    () => allCourses.reduce((sum, course) => sum + getDurationHours(course.duration), 0),
+    [allCourses]
+  )
+
+  const instructorPerformance = useMemo(() => {
+    const stats = {}
+    allCourses.forEach(course => {
+      if (!stats[course.instructor]) {
+        stats[course.instructor] = {
+          instructor: course.instructor,
+          students: 0,
+          revenue: 0,
+          ratingSum: 0,
+          courses: 0
+        }
+      }
+      stats[course.instructor].students += course.students
+      stats[course.instructor].revenue += course.revenue
+      stats[course.instructor].ratingSum += course.rating
+      stats[course.instructor].courses += 1
+    })
+    return Object.values(stats)
+      .map(item => ({
+        ...item,
+        avgRating: (item.ratingSum / item.courses).toFixed(1)
+      }))
+      .sort((a, b) => b.students - a.students)
+  }, [allCourses])
+
+  const courseActivity = useMemo(() => [
+    {
+      id: 1,
+      title: 'Precio actualizado',
+      course: allCourses[0]?.title || 'Nuevo curso MQ',
+      time: 'Hace 2 horas',
+      description: `Precio ajustado a $${allCourses[0]?.price || 0}`,
+      icon: DollarSign,
+      color: 'text-green-400',
+      bg: 'bg-green-500/15'
+    },
+    {
+      id: 2,
+      title: 'Nuevo módulo publicado',
+      course: allCourses[4]?.title || 'Programa avanzado',
+      time: 'Hace 5 horas',
+      description: 'Se agregó el módulo "Integrales aplicadas"',
+      icon: Upload,
+      color: 'text-purple-300',
+      bg: 'bg-purple-500/15'
+    },
+    {
+      id: 3,
+      title: 'Reseñas destacadas',
+      course: allCourses[7]?.title || 'Curso destacado',
+      time: 'Hace 1 día',
+      description: '15 estudiantes calificaron con 5 ⭐',
+      icon: Star,
+      color: 'text-yellow-400',
+      bg: 'bg-yellow-500/15'
+    },
+    {
+      id: 4,
+      title: 'Objetivo alcanzado',
+      course: allCourses[10]?.title || 'Programa estratégico',
+      time: 'Hace 2 días',
+      description: 'Se superó la meta de inscripciones del mes',
+      icon: Target,
+      color: 'text-cyan-300',
+      bg: 'bg-cyan-500/15'
+    }
+  ], [allCourses])
+
+  const conversionMetrics = useMemo(() => {
+    const visits = 35000
+    const leads = 12800
+    const trials = 4800
+    const purchases = totalStudents
+    return { visits, leads, trials, purchases }
+  }, [totalStudents])
+
+  const conversionSteps = useMemo(() => {
+    const { visits, leads, trials, purchases } = conversionMetrics
+    const base = visits || 1
+    return [
+      { label: 'Visitas', value: visits, percentage: 100, color: 'from-purple-500 to-pink-500' },
+      { label: 'Leads captados', value: leads, percentage: Math.round((leads / base) * 100), color: 'from-pink-500 to-orange-500' },
+      { label: 'Pruebas activas', value: trials, percentage: Math.round((trials / base) * 100), color: 'from-orange-500 to-amber-500' },
+      { label: 'Compras confirmadas', value: purchases, percentage: Math.round((purchases / base) * 100), color: 'from-emerald-500 to-green-500' }
+    ]
+  }, [conversionMetrics])
+  
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   // ========================================
   // FUNCIONES AUXILIARES - Lógica de negocio (memoizadas)
   // ========================================
   
+<<<<<<< HEAD
+=======
+  // Función memoizada para obtener los colores del badge de estado
+  // Retorna clases CSS de Tailwind para diferentes estados de curso
+  const getStatusColor = useCallback((status) => {
+    switch (status) {
+      case 'published': return 'text-green-400 bg-green-500/20 border border-green-400/30'    // Verde para publicado
+      case 'draft': return 'text-yellow-400 bg-yellow-500/20 border border-yellow-400/30'      // Amarillo para borrador
+      case 'archived': return 'text-white/70 bg-white/10 border border-white/20'              // Gris para archivado
+      default: return 'text-white/70 bg-white/10 border border-white/20'                      // Por defecto gris
+    }
+  }, [])
+  
+  // Función memoizada para obtener el texto del estado en español
+  // Convierte el estado técnico a texto legible para el usuario
+  const getStatusText = useCallback((status) => {
+    switch (status) {
+      case 'published': return 'Publicado'      // Estado: curso disponible públicamente
+      case 'draft': return 'Borrador'           // Estado: curso en desarrollo
+      case 'archived': return 'Archivado'       // Estado: curso archivado/descontinuado
+      default: return 'Desconocido'             // Estado no reconocido
+    }
+  }, [])
+  
+  // Función memoizada para obtener el icono correspondiente al estado
+  // Retorna el componente de icono apropiado para cada estado
+  const getStatusIcon = useCallback((status) => {
+    switch (status) {
+      case 'published': return CheckCircle      // Icono de check para publicado
+      case 'draft': return Clock                // Icono de reloj para borrador
+      case 'archived': return Trash2            // Icono de basura para archivado
+      default: return Clock                     // Por defecto reloj
+    }
+  }, [])
+  
+  // Función memoizada para obtener los colores del badge de nivel de dificultad
+  // Retorna clases CSS de Tailwind para diferentes niveles de curso
+  const getLevelColor = useCallback((level) => {
+    switch (level) {
+      case 'Principiante': return 'text-green-400 bg-green-500/20 border border-green-400/30'  // Verde para principiante
+      case 'Intermedio': return 'text-yellow-400 bg-yellow-500/20 border border-yellow-400/30'  // Amarillo para intermedio
+      case 'Avanzado': return 'text-red-400 bg-red-500/20 border border-red-400/30'             // Rojo para avanzado
+      default: return 'text-white/70 bg-white/10 border border-white/20'                        // Por defecto gris
+    }
+  }, [])
+  
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   // Función memoizada para filtrar cursos basado en búsqueda y estado
   // Optimiza el rendimiento al recalcular solo cuando cambian las dependencias
   const filteredCourses = useMemo(() => {
@@ -510,6 +732,51 @@ const CourseManagement = () => {
     })
   }, [allCourses, debouncedSearchTerm, statusFilter])
   
+<<<<<<< HEAD
+=======
+  // Estadísticas agregadas por estado del curso
+  const courseStatusStats = useMemo(() => {
+    const mapStats = (list) => ({
+      count: list.length,
+      students: list.reduce((sum, course) => sum + course.students, 0),
+      revenue: list.reduce((sum, course) => sum + course.revenue, 0)
+    })
+    
+    const published = allCourses.filter(course => course.status === 'published')
+    const draft = allCourses.filter(course => course.status === 'draft')
+    const archived = allCourses.filter(course => course.status === 'archived')
+    
+    return {
+      total: allCourses.length || 1,
+      published: mapStats(published),
+      draft: mapStats(draft),
+      archived: mapStats(archived)
+    }
+  }, [allCourses])
+  
+  // Top de cursos por ingresos
+  const topCoursesByRevenue = useMemo(() => {
+    return [...allCourses]
+      .sort((a, b) => b.revenue - a.revenue)
+      .slice(0, 5)
+  }, [allCourses])
+  
+  // Actividad reciente basada en la última actualización de cada curso
+  const recentCourseActivities = useMemo(() => {
+    return [...allCourses]
+      .sort((a, b) => new Date(b.lastUpdated) - new Date(a.lastUpdated))
+      .slice(0, 5)
+      .map((course, index) => ({
+        id: `${course.id}-${index}`,
+        courseTitle: course.title,
+        timestamp: new Date(course.lastUpdated).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }),
+        action: index % 2 === 0 ? 'Actualización de contenido' : 'Nuevo estudiante inscrito',
+        type: index % 2 === 0 ? 'update' : 'enrollment',
+        value: index % 2 === 0 ? `$${course.price}` : `+${Math.max(1, Math.floor(course.students * 0.03))} alumnos`
+      }))
+  }, [allCourses])
+  
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   // ========================================
   // EFECTOS - useEffect para efectos secundarios
   // ========================================
@@ -638,6 +905,128 @@ const CourseManagement = () => {
   // COMPONENTES INTERNOS - Subcomponentes memoizados
   // ========================================
   
+<<<<<<< HEAD
+=======
+  // Componente memoizado para renderizar un curso individual
+  // Optimiza el rendimiento al evitar re-renderizados innecesarios
+  const CourseItem = React.memo(({ course }) => {
+    // Obtiene el icono correspondiente al estado del curso
+    const StatusIcon = getStatusIcon(course.status)
+    
+    return (
+      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 hover:bg-white/15 hover:shadow-2xl transition-all duration-300 group shadow-lg">
+        <div className="flex gap-6">
+          {/* Imagen del curso */}
+          <div className="w-48 h-32 bg-white/5 backdrop-blur-sm rounded-lg flex-shrink-0 relative overflow-hidden border border-white/20">
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+              <BookOpen size={32} className="text-white" />
+            </div>
+            <div className="absolute top-2 right-2">
+              <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(course.status)}`}>
+                <StatusIcon size={12} className="inline mr-1" />
+                {getStatusText(course.status)}
+              </span>
+            </div>
+            <div className="absolute bottom-2 left-2 right-2">
+              <div className="flex items-center gap-2 text-white text-xs">
+                <Play size={12} />
+                <span>{course.duration}</span>
+              </div>
+            </div>
+          </div>
+          
+          {/* Información del curso */}
+          <div className="flex-1 min-w-0">
+            <div className="flex items-start justify-between mb-3">
+              <div>
+                <h3 className="text-xl font-bold text-white group-hover:text-purple-300 transition-colors mb-2 drop-shadow-sm">
+                  {course.title}
+                </h3>
+                <p className="text-white/80 mb-3 line-clamp-2 drop-shadow-sm">{course.description}</p>
+                
+                <div className="flex items-center gap-4 text-sm text-white/70 mb-3">
+                  <span className="flex items-center gap-1">
+                    <Users size={14} />
+                    {course.students.toLocaleString()} estudiantes
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Star size={14} className="text-yellow-400" />
+                    {course.rating} ({course.completionRate}% completado)
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Calendar size={14} />
+                    {new Date(course.lastUpdated).toLocaleDateString()}
+                  </span>
+                </div>
+              </div>
+              
+              {/* Precio */}
+              <div className="text-right">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-2xl font-bold text-purple-400">{`$${course.price}`}</span>
+                  <span className="text-sm text-white/60 line-through">{`$${course.originalPrice}`}</span>
+                  <span className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full border border-red-500/30">
+                    -{course.discount}%
+                  </span>
+                </div>
+                <p className="text-sm text-white/70">{`$${course.revenue.toLocaleString()} en ventas`}</p>
+              </div>
+            </div>
+            
+            {/* Información adicional */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4 text-sm">
+                <span className="font-medium text-white/90">Instructor: {course.instructor}</span>
+                <span className={`px-2 py-1 rounded-full text-xs font-medium ${getLevelColor(course.level)}`}>
+                  {course.level}
+                </span>
+                <span className="text-white/70">{course.category}</span>
+              </div>
+              
+              {/* Acciones */}
+              <div className="flex items-center gap-2">
+                <button 
+                  onClick={() => handleViewCourseInfo(course)}
+                  className="p-2 text-white/60 hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all duration-200"
+                  title="Ver información detallada"
+                >
+                  <Eye size={18} />
+                </button>
+                <button 
+                  onClick={() => handleViewCourseLevels(course)}
+                  className="p-2 text-white/60 hover:text-pink-400 hover:bg-pink-500/20 rounded-lg transition-all duration-200"
+                  title="Ver niveles del curso"
+                >
+                  <Target size={18} />
+                </button>
+                <button 
+                  onClick={() => {
+                    setSelectedCourse(course)
+                    setActiveTab('editor')
+                  }}
+                  className="p-2 text-white/60 hover:text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200"
+                  title="Editar curso"
+                >
+                  <Edit size={18} />
+                </button>
+                <button className="p-2 text-white/60 hover:text-green-400 hover:bg-green-500/20 rounded-lg transition-all duration-200">
+                  <Copy size={18} />
+                </button>
+                <button className="p-2 text-white/60 hover:text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200">
+                  <Trash2 size={18} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  })
+  
+  // Agregar displayName para mejor debugging
+  CourseItem.displayName = 'CourseItem'
+  
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   // Componente para el dashboard de cursos
   const CourseOverview = () => {
     const statusFilters = [
@@ -1720,6 +2109,7 @@ const CourseManagement = () => {
       {/* Lista de cursos */}
       <div className="space-y-4">
         {filteredCourses.map((course) => (
+<<<<<<< HEAD
           <CourseItem 
             key={course.id} 
             course={course}
@@ -1728,13 +2118,32 @@ const CourseManagement = () => {
             onEdit={setSelectedCourse}
             onSetActiveTab={setActiveTab}
           />
+=======
+          <CourseItem key={course.id} course={course} />
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
         ))}
       </div>
     </div>
   )
   
+<<<<<<< HEAD
   // Tabs importadas desde utils/constants
   const tabs = TABS_CURSOS
+=======
+  // ========================================
+  // CONFIGURACIÓN DE PESTAÑAS - Navegación
+  // ========================================
+  
+  const tabs = [
+    { id: 'overview', label: 'Resumen', icon: BarChart3 },
+    { id: 'categories', label: 'Por Categorías', icon: Target },
+    { id: 'all-courses', label: 'Todos los Cursos', icon: BookOpen },
+    { id: 'editor', label: 'Editor', icon: Edit },
+    { id: 'materials', label: 'Materiales', icon: Upload },
+    { id: 'pricing', label: 'Precios', icon: DollarSign },
+    { id: 'analytics', label: 'Analíticas', icon: TrendingUp }
+  ]
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   
   // ========================================
   // RENDERIZADO - Estructura JSX del componente
@@ -1763,6 +2172,7 @@ const CourseManagement = () => {
   }
   
   return (
+<<<<<<< HEAD
     <FondoGradiente>
       <EncabezadoModulo 
         titulo="Gestión de Cursos"
@@ -1779,6 +2189,30 @@ const CourseManagement = () => {
       <div className="mb-8">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
+=======
+    <div className="px-4 sm:px-6 md:px-8 lg:px-12 py-6 min-h-screen relative overflow-hidden" style={{background: '#1e081d'}}>
+      {/* Efectos de fondo */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20"></div>
+      <div className="absolute inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25"></div>
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#a82ba0]/20 via-transparent to-[#e9d1e6]/10"></div>
+      
+      {/* Partículas flotantes */}
+      <div className="absolute top-20 left-20 w-4 h-4 bg-purple-400/40 rounded-full kelumy-float"></div>
+      <div className="absolute top-40 right-32 w-6 h-6 bg-pink-400/50 rounded-full kelumy-pulse delay-1000"></div>
+      <div className="absolute bottom-32 left-40 w-3 h-3 bg-purple-300/60 rounded-full kelumy-float delay-2000"></div>
+      <div className="absolute bottom-20 right-20 w-5 h-5 bg-pink-300/45 rounded-full kelumy-pulse delay-500"></div>
+      <div className="absolute top-60 left-1/3 w-2 h-2 bg-purple-500/50 rounded-full kelumy-float delay-700"></div>
+      <div className="absolute bottom-40 right-1/3 w-4 h-4 bg-pink-500/40 rounded-full kelumy-pulse delay-300"></div>
+      <div className="absolute top-1/2 left-10 w-3 h-3 bg-purple-400/55 rounded-full kelumy-float delay-1200"></div>
+      <div className="absolute bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800"></div>
+      
+      <div className="relative z-10">
+      {/* Encabezado */}
+      <div className="mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+              <h1 className="text-3xl font-bold text-white mb-2 drop-shadow-lg">Gestión de Cursos</h1>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
               <p className="text-white/80 drop-shadow-md">Crea, edita y administra tus cursos online con las mejores herramientas</p>
           </div>
             <button 
@@ -1897,6 +2331,10 @@ const CourseManagement = () => {
         {activeTab === 'materials' && <CourseMaterials courseId={selectedCourse?.id} />}
         {activeTab === 'pricing' && <CoursePricing courseId={selectedCourse?.id} />}
         {activeTab === 'analytics' && <CourseAnalytics courseId={selectedCourse?.id} />}
+<<<<<<< HEAD
+=======
+        </div>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
       </div>
       
       {/* Modal de Crear Nuevo Curso */}
@@ -2122,8 +2560,12 @@ const CourseManagement = () => {
           </div>
         </div>
       )}
+<<<<<<< HEAD
       </div>
     </FondoGradiente>
+=======
+    </div>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   )
 }
 

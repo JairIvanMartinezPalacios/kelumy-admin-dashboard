@@ -306,6 +306,7 @@ const GestionProductos = () => {
 
   const getTypeIcon = (type) => {
     switch (type) {
+<<<<<<< HEAD
       case 'digital': 
         return File
       case 'physical': 
@@ -345,6 +346,15 @@ const GestionProductos = () => {
     )
   }
 
+=======
+      case 'digital': return File
+      case 'physical': return Package
+      case 'subscription': return RefreshCw
+      default: return Package
+    }
+  }
+
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   const handleCreateProduct = () => {
     setShowCreateModal(true)
   }
@@ -408,6 +418,7 @@ const GestionProductos = () => {
     }).format(price)
   }
 
+<<<<<<< HEAD
   // Formatear números grandes de manera compacta
   const formatCompactNumber = (num) => {
     if (num >= 1000000) {
@@ -428,6 +439,8 @@ const GestionProductos = () => {
     return formatPrice(price)
   }
 
+=======
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   const formatDate = (dateString) => {
     return new Date(dateString).toLocaleDateString('es-MX', {
       year: 'numeric',
@@ -465,60 +478,108 @@ const GestionProductos = () => {
       {/* Estadísticas */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <Package className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-white text-right break-words">{stats.total}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <Package className="w-5 h-5 text-blue-400" />
+            <span className="text-2xl font-bold text-white">{stats.total}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Total</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-green-400 text-right break-words">{stats.active}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <CheckCircle className="w-5 h-5 text-green-400" />
+            <span className="text-2xl font-bold text-green-400">{stats.active}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Activos</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <FileText className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-yellow-400 text-right break-words">{stats.draft}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <FileText className="w-5 h-5 text-yellow-400" />
+            <span className="text-2xl font-bold text-yellow-400">{stats.draft}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Borradores</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <Star className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-purple-400 text-right break-words">{stats.featured}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <Star className="w-5 h-5 text-purple-400" />
+            <span className="text-2xl font-bold text-purple-400">{stats.featured}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Destacados</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <ShoppingCart className="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-cyan-400 text-right break-words">{stats.totalSales}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <ShoppingCart className="w-5 h-5 text-cyan-400" />
+            <span className="text-2xl font-bold text-cyan-400">{stats.totalSales}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Ventas</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex flex-col items-start mb-2 gap-1">
             <DollarSign className="w-5 h-5 text-pink-400 flex-shrink-0" />
             <span className="text-lg md:text-xl font-bold text-pink-400 break-words leading-tight" title={formatPrice(stats.totalRevenue)}>
               {formatCompactPrice(stats.totalRevenue)}
             </span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <DollarSign className="w-5 h-5 text-pink-400" />
+            <span className="text-2xl font-bold text-pink-400">{formatPrice(stats.totalRevenue)}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Ingresos</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <AlertCircle className="w-5 h-5 text-orange-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-orange-400 text-right break-words">{stats.lowStock}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <AlertCircle className="w-5 h-5 text-orange-400" />
+            <span className="text-2xl font-bold text-orange-400">{stats.lowStock}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Stock Bajo</p>
         </div>
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
+<<<<<<< HEAD
           <div className="flex items-start justify-between mb-2 gap-2">
             <XCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
             <span className="text-xl md:text-2xl font-bold text-red-400 text-right break-words">{stats.outOfStock}</span>
+=======
+          <div className="flex items-center justify-between mb-2">
+            <XCircle className="w-5 h-5 text-red-400" />
+            <span className="text-2xl font-bold text-red-400">{stats.outOfStock}</span>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
           </div>
           <p className="text-white/70 text-xs">Sin Stock</p>
         </div>
@@ -629,6 +690,7 @@ const GestionProductos = () => {
                 className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 hover:bg-white/15 transition-all overflow-hidden"
               >
                 <div className="relative">
+<<<<<<< HEAD
                   <ProductImage 
                     product={product} 
                     className="w-full h-48 object-cover"
@@ -647,6 +709,26 @@ const GestionProductos = () => {
                   <div className="absolute top-2 left-2 z-10">
                     <div className="p-2 bg-black/60 backdrop-blur-sm rounded-lg border border-white/20">
                       {TypeIcon && <TypeIcon className="w-4 h-4 text-white" />}
+=======
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    className="w-full h-48 object-cover"
+                  />
+                  <div className="absolute top-2 right-2 flex items-center gap-2">
+                    {product.featured && (
+                      <span className="px-2 py-1 bg-yellow-500/80 text-white rounded-full text-xs font-medium">
+                        <Star className="w-3 h-3 inline" />
+                      </span>
+                    )}
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(product.status)}`}>
+                      {getStatusText(product.status)}
+                    </span>
+                  </div>
+                  <div className="absolute top-2 left-2">
+                    <div className="p-2 bg-black/50 rounded-lg">
+                      <TypeIcon className="w-4 h-4 text-white" />
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
                     </div>
                   </div>
                 </div>
@@ -719,6 +801,7 @@ const GestionProductos = () => {
                 className="bg-white/10 backdrop-blur-xl rounded-xl p-5 border border-white/20 hover:bg-white/15 transition-all"
               >
                 <div className="flex items-start gap-4">
+<<<<<<< HEAD
                   <div className="relative flex-shrink-0">
                     <ProductImage 
                       product={product} 
@@ -740,6 +823,23 @@ const GestionProductos = () => {
                             </span>
                           )}
                           <span className={`px-2 py-1 rounded-full text-xs font-medium border backdrop-blur-sm ${getStatusColor(product.status)}`}>
+=======
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    className="w-24 h-24 object-cover rounded-lg"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <TypeIcon className="w-5 h-5 text-purple-400" />
+                          <h3 className="text-white font-semibold text-lg">{product.name}</h3>
+                          {product.featured && (
+                            <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                          )}
+                          <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(product.status)}`}>
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
                             {getStatusText(product.status)}
                           </span>
                         </div>
@@ -753,6 +853,7 @@ const GestionProductos = () => {
                         )}
                       </div>
                     </div>
+<<<<<<< HEAD
                     <div className="flex items-center gap-6 text-sm text-white/60 mb-3 flex-wrap">
                       <span className="flex items-center gap-1.5">
                         <Tag className="w-4 h-4 text-purple-400 flex-shrink-0" />
@@ -768,10 +869,28 @@ const GestionProductos = () => {
                       </span>
                       {product.trackInventory && (
                         <span className={`flex items-center gap-1.5 ${
+=======
+                    <div className="flex items-center gap-6 text-sm text-white/60 mb-3">
+                      <span className="flex items-center gap-1">
+                        <Tag className="w-4 h-4" />
+                        {product.category}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <ShoppingCart className="w-4 h-4" />
+                        {product.sales} ventas
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <DollarSign className="w-4 h-4" />
+                        {formatPrice(product.revenue)}
+                      </span>
+                      {product.trackInventory && (
+                        <span className={`flex items-center gap-1 ${
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
                           product.stock === 0 ? 'text-red-400' :
                           product.stock < 10 ? 'text-orange-400' :
                           'text-green-400'
                         }`}>
+<<<<<<< HEAD
                           <Package className="w-4 h-4 flex-shrink-0" />
                           <span>Stock: {product.stock}</span>
                         </span>
@@ -780,6 +899,16 @@ const GestionProductos = () => {
                         <span className="flex items-center gap-1.5">
                           <Star className="w-4 h-4 text-yellow-400 fill-current flex-shrink-0" />
                           <span>{product.rating.toFixed(1)} ({product.reviews})</span>
+=======
+                          <Package className="w-4 h-4" />
+                          Stock: {product.stock}
+                        </span>
+                      )}
+                      {product.rating > 0 && (
+                        <span className="flex items-center gap-1">
+                          <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                          {product.rating.toFixed(1)} ({product.reviews})
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
                         </span>
                       )}
                     </div>
@@ -935,8 +1064,14 @@ const GestionProductos = () => {
             <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
+<<<<<<< HEAD
                   <ProductImage 
                     product={selectedProduct} 
+=======
+                  <img
+                    src={selectedProduct.images[0]}
+                    alt={selectedProduct.name}
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
                     className="w-full h-96 object-cover rounded-xl mb-4"
                   />
                   <div className="space-y-4">

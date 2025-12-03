@@ -189,6 +189,7 @@ const GestionCategorias = () => {
     }
   }
 
+<<<<<<< HEAD
   // Función para obtener el icono de la categoría
   const getCategoryIcon = (category) => {
     // Mapeo de iconos personalizados por nombre
@@ -237,6 +238,8 @@ const GestionCategorias = () => {
     )
   }
 
+=======
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   const renderCategory = (category, level = 0) => {
     const hasSubcategories = category.subcategories && category.subcategories.length > 0
     const isExpanded = expandedCategories.has(category.id)
@@ -263,7 +266,21 @@ const GestionCategorias = () => {
                 </button>
               )}
               {!hasSubcategories && <div className="w-6" />}
+<<<<<<< HEAD
               {getCategoryIcon(category)}
+=======
+              {category.image ? (
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="w-12 h-12 object-cover rounded-lg"
+                />
+              ) : (
+                <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                  <Folder className="w-6 h-6 text-purple-400" />
+                </div>
+              )}
+>>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
               <div className="flex-1">
                 <h3 className="text-white font-semibold">{category.name}</h3>
                 <p className="text-white/60 text-xs font-mono">{category.slug}</p>
