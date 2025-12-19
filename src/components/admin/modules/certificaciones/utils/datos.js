@@ -21,9 +21,8 @@ export const certificacionesEjemplo = [
     habilidades: ['Matemáticas', 'Física', 'Química', 'Análisis'],
     plantilla: 'basica',
     qrCode: 'CERT-001-ABC123',
-    blockchainHash: '0x1234...5678',
-    validaciones: 1247,
-    ingresos: 373053
+      blockchainHash: '0x1234...5678',
+      validaciones: 1247
   },
   {
     id: 2,
@@ -42,9 +41,8 @@ export const certificacionesEjemplo = [
     habilidades: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js'],
     plantilla: 'premium',
     qrCode: 'CERT-002-XYZ789',
-    blockchainHash: '0x9876...5432',
-    validaciones: 2156,
-    ingresos: 731766
+      blockchainHash: '0x9876...5432',
+      validaciones: 2156
   },
   {
     id: 3,
@@ -63,9 +61,8 @@ export const certificacionesEjemplo = [
     habilidades: ['Robótica', 'Programación', 'Educación', 'STEM'],
     plantilla: 'corporativa',
     qrCode: 'CERT-003-DEF456',
-    blockchainHash: null,
-    validaciones: 0,
-    ingresos: 0
+      blockchainHash: null,
+      validaciones: 0
   },
   {
     id: 4,
@@ -84,9 +81,8 @@ export const certificacionesEjemplo = [
     habilidades: ['Python', 'TensorFlow', 'PyTorch', 'ML', 'DL'],
     plantilla: 'premium',
     qrCode: 'CERT-004-GHI789',
-    blockchainHash: '0xABCD...EF01',
-    validaciones: 892,
-    ingresos: 392108
+      blockchainHash: '0xABCD...EF01',
+      validaciones: 892
   },
   {
     id: 5,
@@ -105,9 +101,8 @@ export const certificacionesEjemplo = [
     habilidades: ['Photoshop', 'Illustrator', 'Figma', 'Branding'],
     plantilla: 'basica',
     qrCode: 'CERT-005-JKL012',
-    blockchainHash: '0x2345...6789',
-    validaciones: 1234,
-    ingresos: 344463
+      blockchainHash: '0x2345...6789',
+      validaciones: 1234
   },
   {
     id: 6,
@@ -126,9 +121,8 @@ export const certificacionesEjemplo = [
     habilidades: ['SEO', 'SEM', 'Social Media', 'Analytics'],
     plantilla: 'corporativa',
     qrCode: 'CERT-006-MNO345',
-    blockchainHash: '0x3456...7890',
-    validaciones: 1567,
-    ingresos: 344193
+      blockchainHash: '0x3456...7890',
+      validaciones: 1567
   }
 ]
 

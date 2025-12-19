@@ -17,11 +17,6 @@ export const useCursos = (cursos = cursosEjemplo) => {
     [cursos]
   )
 
-  const totalRevenue = useMemo(
-    () => cursos.reduce((sum, course) => sum + course.revenue, 0),
-    [cursos]
-  )
-
   const averageRating = useMemo(
     () => (cursos.reduce((sum, course) => sum + course.rating, 0) / cursos.length).toFixed(1),
     [cursos]
@@ -49,13 +44,11 @@ export const useCursos = (cursos = cursosEjemplo) => {
         stats[course.instructor] = {
           instructor: course.instructor,
           students: 0,
-          revenue: 0,
           ratingSum: 0,
           courses: 0
         }
       }
       stats[course.instructor].students += course.students
-      stats[course.instructor].revenue += course.revenue
       stats[course.instructor].ratingSum += course.rating
       stats[course.instructor].courses += 1
     })
@@ -70,8 +63,7 @@ export const useCursos = (cursos = cursosEjemplo) => {
   const courseStatusStats = useMemo(() => {
     const mapStats = (list) => ({
       count: list.length,
-      students: list.reduce((sum, course) => sum + course.students, 0),
-      revenue: list.reduce((sum, course) => sum + course.revenue, 0)
+      students: list.reduce((sum, course) => sum + course.students, 0)
     })
 
     const published = cursos.filter(course => course.status === 'published')
@@ -84,12 +76,6 @@ export const useCursos = (cursos = cursosEjemplo) => {
       draft: mapStats(draft),
       archived: mapStats(archived)
     }
-  }, [cursos])
-
-  const topCoursesByRevenue = useMemo(() => {
-    return [...cursos]
-      .sort((a, b) => b.revenue - a.revenue)
-      .slice(0, 5)
   }, [cursos])
 
   const recentCourseActivities = useMemo(() => {
@@ -170,14 +156,12 @@ export const useCursos = (cursos = cursosEjemplo) => {
 
   return {
     totalStudents,
-    totalRevenue,
     averageRating,
     averageCompletion,
     featuredCount,
     totalHours,
     instructorPerformance,
     courseStatusStats,
-    topCoursesByRevenue,
     recentCourseActivities,
     conversionSteps,
     courseActivity

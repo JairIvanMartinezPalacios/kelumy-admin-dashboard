@@ -14,6 +14,8 @@ import {
   Bell,
   Globe
 } from 'lucide-react'
+import FondoGradiente from '../../../common/FondoGradiente'
+import EncabezadoModulo from '../../../common/EncabezadoModulo'
 
 const AdminProfile = ({ user, onClose }) => {
   const [isEditing, setIsEditing] = useState(false)
@@ -50,7 +52,7 @@ const AdminProfile = ({ user, onClose }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
+    <FondoGradiente className="p-6">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -61,10 +63,10 @@ const AdminProfile = ({ user, onClose }) => {
             >
               <X className="w-5 h-5 text-white" />
             </button>
-            <div>
-              <h1 className="text-3xl font-bold text-white">Mi Perfil</h1>
-              <p className="text-white/70">Gestiona tu información personal</p>
-            </div>
+            <EncabezadoModulo 
+              titulo="Mi Perfil"
+              descripcion="Gestiona tu información personal"
+            />
           </div>
           {!isEditing && (
             <button
@@ -282,7 +284,7 @@ const AdminProfile = ({ user, onClose }) => {
           </div>
         )}
       </div>
-    </div>
+    </FondoGradiente>
   )
 }
 

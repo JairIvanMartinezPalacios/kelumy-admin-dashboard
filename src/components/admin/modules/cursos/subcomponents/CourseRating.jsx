@@ -446,22 +446,8 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
   // Componente para el mensaje de agradecimiento
   const ThankYouMessage = () => (
     <div 
-      className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden"
-      style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        justifyContent: 'center',
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        width: '100vw',
-        height: '100vh',
-        zIndex: 9999,
-        margin: 0,
-        padding: 0
-      }}
+      className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
+      style={{ zIndex: 9999 }}
     >
       <div className="bg-white rounded-xl p-8 text-center max-w-md mx-4">
         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">

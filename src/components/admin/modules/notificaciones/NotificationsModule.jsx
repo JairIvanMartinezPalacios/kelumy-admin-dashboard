@@ -1,20 +1,16 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import {
   Bell,
-  AlertCircle,
-  CheckCircle,
-  XCircle,
-  Info,
-  Filter,
-  Settings,
-  Trash2,
   Check,
   Clock
 } from 'lucide-react'
 import { useAppContext } from '../../../../context/AppContext'
+import FondoGradiente from '../../../common/FondoGradiente'
+import EncabezadoModulo from '../../../common/EncabezadoModulo'
+import { getTypeInfo, getPriorityBadge } from './utils/helpers'
 
 const NotificationsModule = () => {
-  const { notifications, markNotificationRead, markAllNotificationsRead, dispatch } = useAppContext()
+  const { notifications, markNotificationRead, markAllNotificationsRead } = useAppContext()
   const [filterType, setFilterType] = useState('all')
   const [isVisible, setIsVisible] = useState(false)
 
@@ -22,32 +18,17 @@ const NotificationsModule = () => {
     setIsVisible(true)
   }, [])
 
-  const getTypeInfo = (type) => {
-    const types = {
-      success: { icon: CheckCircle, color: 'text-green-400 bg-green-500/20 border-green-500/30', bg: 'bg-green-500/10' },
-      warning: { icon: AlertCircle, color: 'text-yellow-400 bg-yellow-500/20 border-yellow-500/30', bg: 'bg-yellow-500/10' },
-      error: { icon: XCircle, color: 'text-red-400 bg-red-500/20 border-red-500/30', bg: 'bg-red-500/10' },
-      info: { icon: Info, color: 'text-blue-400 bg-blue-500/20 border-blue-500/30', bg: 'bg-blue-500/10' }
-    }
-    return types[type] || types.info
-  }
+  const filteredNotifications = useMemo(() => {
+    return notifications.filter(notif => {
+      if (filterType === 'all') return true
+      if (filterType === 'unread') return !notif.isRead
+      return notif.type === filterType
+    })
+  }, [notifications, filterType])
 
-  const getPriorityBadge = (priority) => {
-    const priorities = {
-      high: 'bg-red-500/20 text-red-400 border-red-500/30',
-      medium: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
-      low: 'bg-blue-500/20 text-blue-400 border-blue-500/30'
-    }
-    return priorities[priority] || priorities.low
-  }
-
-  const filteredNotifications = notifications.filter(notif => {
-    if (filterType === 'all') return true
-    if (filterType === 'unread') return !notif.isRead
-    return notif.type === filterType
-  })
-
-  const unreadCount = notifications.filter(n => !n.isRead).length
+  const unreadCount = useMemo(() => {
+    return notifications.filter(n => !n.isRead).length
+  }, [notifications])
 
   // Helper to delete notification (simulated via dispatch if action existed, or local filter if not)
   // Since we don't have DELETE_NOTIFICATION in AppContext yet, we'll skip it or add it.
@@ -57,54 +38,55 @@ const NotificationsModule = () => {
   // I'll omit delete for now to avoid errors, or add it to context later if needed.
   
   return (
-    <div className="space-y-6 w-full max-w-full overflow-x-hidden min-w-0 p-6">
-      {/* Estilos de animación */}
-      <style jsx>{`
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideInRight {
-          from { opacity: 0; transform: translateX(30px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
-        }
-        .animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
-        .animate-slideInRight { animation: slideInRight 0.5s ease-out forwards; opacity: 0; }
-        .notification-item { animation-delay: calc(var(--index) * 0.1s); }
-        .notification-unread { animation: pulse 2s infinite; }
-        .card-hover-effect { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .card-hover-effect:hover { transform: translateX(5px) scale(1.01); }
-      `}</style>
+    <FondoGradiente className="p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Estilos de animación */}
+        <style jsx>{`
+          @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+          @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+          }
+          @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+          }
+          .animate-fadeInUp { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+          .animate-slideInRight { animation: slideInRight 0.5s ease-out forwards; opacity: 0; }
+          .notification-item { animation-delay: calc(var(--index) * 0.1s); }
+          .notification-unread { animation: pulse 2s infinite; }
+          .card-hover-effect { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+          .card-hover-effect:hover { transform: translateX(5px) scale(1.01); }
+        `}</style>
 
-      {/* Encabezado */}
-      <div className={`bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 shadow-lg ${isVisible ? 'animate-fadeInUp' : ''}`}>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="text-white font-bold text-xl flex items-center gap-2 mb-2">
-              <Bell className="text-purple-400" size={24} />
-              Centro de Notificaciones
-            </h3>
-            <p className="text-white/70 text-sm">
-              {unreadCount > 0 ? `Tienes ${unreadCount} notificaciones sin leer` : 'Estás al día con tus notificaciones'}
-            </p>
-          </div>
-          <div className="flex gap-2">
-            {unreadCount > 0 && (
-              <button
-                onClick={markAllNotificationsRead}
-                className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all border border-white/20 flex items-center gap-2 text-sm"
-              >
-                <Check size={18} />
-                Marcar todas como leídas
-              </button>
-            )}
+        {/* Encabezado */}
+        <div className={`bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 shadow-lg ${isVisible ? 'animate-fadeInUp' : ''}`}>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-white font-bold text-xl flex items-center gap-2 mb-2">
+                <Bell className="text-purple-400" size={24} />
+                Centro de Notificaciones
+              </h3>
+              <p className="text-white/70 text-sm">
+                {unreadCount > 0 ? `Tienes ${unreadCount} notificaciones sin leer` : 'Estás al día con tus notificaciones'}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              {unreadCount > 0 && (
+                <button
+                  onClick={markAllNotificationsRead}
+                  className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all border border-white/20 flex items-center gap-2 text-sm"
+                >
+                  <Check size={18} />
+                  Marcar todas como leídas
+                </button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
       {/* Filtros */}
       <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-4 border border-white/20 overflow-x-auto">
@@ -213,7 +195,8 @@ const NotificationsModule = () => {
           })
         )}
       </div>
-    </div>
+      </div>
+    </FondoGradiente>
   )
 }
 

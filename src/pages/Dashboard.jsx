@@ -7,11 +7,7 @@ import React from 'react'
 
 // Importa los componentes de los módulos
 import CourseManagement from './modules/cursos/CourseManagement'
-<<<<<<< HEAD
 import UserManagement from '../components/modules/usuarios/UsuariosModule'
-=======
-import UserManagement from './modules/usuarios/UserManagement'
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
 import EcommerceManagement from './modules/ecommerce/EcommerceManagement'
 import ProductManagement from './modules/productos-online/ProductManagement'
 import CertificationManagement from './modules/certificaciones/CertificationManagement'

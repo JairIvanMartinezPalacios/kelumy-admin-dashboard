@@ -76,7 +76,7 @@ const CourseItem = React.memo(({ course, onViewInfo, onViewLevels, onEdit, onSet
                   -{course.discount}%
                 </span>
               </div>
-              <p className="text-sm text-white/70">{`$${course.revenue.toLocaleString()} en ventas`}</p>
+              <p className="text-sm text-white/70">{course.completionRate}% completación</p>
             </div>
           </div>
 

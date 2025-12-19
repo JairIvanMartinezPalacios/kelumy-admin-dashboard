@@ -24,8 +24,8 @@ const ModalAgregarUsuario = ({ isOpen, onClose, onGuardar }) => {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
-      <div className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-full max-w-2xl shadow-2xl">
+    <div className="fixed inset-0 bg-black/90 backdrop-blur-md z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
+      <div className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-full max-w-2xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto shadow-2xl">
         <div className="p-6 border-b border-white/20 flex items-center justify-between">
           <h2 className="text-2xl font-bold text-white">Agregar Nuevo Usuario</h2>
           <button

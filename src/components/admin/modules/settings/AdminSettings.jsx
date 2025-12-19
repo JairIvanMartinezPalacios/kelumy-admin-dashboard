@@ -19,6 +19,9 @@ import {
   Trash2,
   AlertTriangle
 } from 'lucide-react'
+import FondoGradiente from '../../../common/FondoGradiente'
+import EncabezadoModulo from '../../../common/EncabezadoModulo'
+import TabsNavegacion from '../../../common/TabsNavegacion'
 
 const AdminSettings = ({ onClose }) => {
   const [activeTab, setActiveTab] = useState('general')
@@ -365,7 +368,7 @@ const AdminSettings = ({ onClose }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
+    <FondoGradiente className="p-6">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
@@ -376,10 +379,10 @@ const AdminSettings = ({ onClose }) => {
             >
               <X className="w-5 h-5 text-white" />
             </button>
-            <div>
-              <h1 className="text-3xl font-bold text-white">Configuración</h1>
-              <p className="text-white/70">Gestiona la configuración del sistema</p>
-            </div>
+            <EncabezadoModulo 
+              titulo="Configuración"
+              descripcion="Gestiona la configuración del sistema"
+            />
           </div>
           <div className="flex items-center space-x-4">
             {!isEditing ? (
@@ -442,7 +445,7 @@ const AdminSettings = ({ onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </FondoGradiente>
   )
 }
 

@@ -81,14 +81,11 @@ import {
   BookOpen as BookOpenIcon,
   Zap as ZapIcon
 } from 'lucide-react'
-<<<<<<< HEAD
 import FondoGradiente from '../../../common/FondoGradiente'
 import EncabezadoModulo from '../../../common/EncabezadoModulo'
 import TabsNavegacion from '../../../common/TabsNavegacion'
 import { TABS_CERTIFICACIONES, certificacionesEjemplo, historialValidacionesEjemplo, estadisticasValidacionEjemplo } from './utils'
 import { useCertificaciones } from './hooks'
-=======
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
 
 const CertificacionesModule = () => {
   const [activeTab, setActiveTab] = useState('certificados')
@@ -120,10 +117,10 @@ const CertificacionesModule = () => {
   const [validationSortOrder, setValidationSortOrder] = useState('desc') // asc, desc
   const [validationPage, setValidationPage] = useState(1)
   const [validationItemsPerPage] = useState(10)
-<<<<<<< HEAD
   const [validationHistory, setValidationHistory] = useState(historialValidacionesEjemplo)
-=======
-  const [validationHistory, setValidationHistory] = useState([
+  
+  // Datos originales de validación (se pueden eliminar después de migrar completamente)
+  const historialValidacionesOriginal = [
     {
       id: 1,
       qrCode: 'CERT-001-ABC123',
@@ -185,8 +182,8 @@ const CertificacionesModule = () => {
       ubicacion: 'Tijuana, MX',
       blockchainVerified: null
     }
-  ])
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
+  ]
+  
   const [selectedValidation, setSelectedValidation] = useState(null)
   const [showValidationDetailModal, setShowValidationDetailModal] = useState(false)
   const [qrCodeInput, setQrCodeInput] = useState('')
@@ -198,7 +195,6 @@ const CertificacionesModule = () => {
     tamaño: '500x500',
     incluirLogo: true
   })
-<<<<<<< HEAD
   const [validationStats, setValidationStats] = useState(estadisticasValidacionEjemplo)
 
   // Datos de ejemplo para certificaciones
@@ -206,22 +202,9 @@ const CertificacionesModule = () => {
   
   // Hook personalizado para estadísticas
   const { estadisticas } = useCertificaciones(certificaciones)
-
-  // Tabs importadas desde utils
-  const tabs = TABS_CERTIFICACIONES
-=======
-  const [validationStats, setValidationStats] = useState({
-    totalValidaciones: 1247,
-    validas: 1156,
-    invalidas: 45,
-    pendientes: 46,
-    validacionesHoy: 23,
-    validacionesSemana: 156,
-    validacionesMes: 567
-  })
-
-  // Datos de ejemplo para certificaciones
-  const [certificaciones, setCertificaciones] = useState([
+  
+  // Datos originales (se pueden eliminar después de migrar completamente)
+  const certificacionesOriginales = [
     {
       id: 1,
       nombre: 'Certificado en Ciencias Básicas',
@@ -240,8 +223,7 @@ const CertificacionesModule = () => {
       plantilla: 'basica',
       qrCode: 'CERT-001-ABC123',
       blockchainHash: '0x1234...5678',
-      validaciones: 1247,
-      ingresos: 373053
+      validaciones: 1247
     },
     {
       id: 2,
@@ -261,8 +243,7 @@ const CertificacionesModule = () => {
       plantilla: 'premium',
       qrCode: 'CERT-002-XYZ789',
       blockchainHash: '0x9876...5432',
-      validaciones: 2156,
-      ingresos: 731766
+      validaciones: 2156
     },
     {
       id: 3,
@@ -282,8 +263,7 @@ const CertificacionesModule = () => {
       plantilla: 'corporativa',
       qrCode: 'CERT-003-DEF456',
       blockchainHash: null,
-      validaciones: 0,
-      ingresos: 0
+      validaciones: 0
     },
     {
       id: 4,
@@ -303,8 +283,7 @@ const CertificacionesModule = () => {
       plantilla: 'premium',
       qrCode: 'CERT-004-GHI789',
       blockchainHash: '0xABCD...EF01',
-      validaciones: 892,
-      ingresos: 392108
+      validaciones: 892
     },
     {
       id: 5,
@@ -324,8 +303,7 @@ const CertificacionesModule = () => {
       plantilla: 'basica',
       qrCode: 'CERT-005-JKL012',
       blockchainHash: '0x2345...6789',
-      validaciones: 1234,
-      ingresos: 344463
+      validaciones: 1234
     },
     {
       id: 6,
@@ -345,47 +323,12 @@ const CertificacionesModule = () => {
       plantilla: 'corporativa',
       qrCode: 'CERT-006-MNO345',
       blockchainHash: '0x3456...7890',
-      validaciones: 1567,
-      ingresos: 344193
+      validaciones: 1567
     }
-  ])
-
-  // Calcular estadísticas dinámicamente
-  const estadisticas = useMemo(() => {
-    const total = certificaciones.length
-    const activos = certificaciones.filter(c => c.estado === 'activo').length
-    const borradores = certificaciones.filter(c => c.estado === 'borrador').length
-    const vencidos = certificaciones.filter(c => c.estado === 'vencido').length
-    const totalEstudiantes = certificaciones.reduce((sum, c) => sum + c.estudiantes, 0)
-    const totalCompletados = certificaciones.reduce((sum, c) => sum + c.completados, 0)
-    const totalIngresos = certificaciones.reduce((sum, c) => sum + c.ingresos, 0)
-    const tasaCompletacion = totalEstudiantes > 0 ? (totalCompletados / totalEstudiantes * 100).toFixed(1) : 0
-    const promedioRating = certificaciones.length > 0 
-      ? (certificaciones.reduce((sum, c) => sum + c.rating, 0) / certificaciones.length).toFixed(1)
-      : 0
-
-    return {
-      totalCertificados: total,
-      certificadosActivos: activos,
-      certificadosBorradores: borradores,
-      certificadosVencidos: vencidos,
-      estudiantesCertificados: totalCompletados,
-      totalEstudiantes: totalEstudiantes,
-      ingresosGenerados: totalIngresos,
-      tasaCompletacion: parseFloat(tasaCompletacion),
-      promedioRating: parseFloat(promedioRating),
-      certificadosPendientes: borradores
-  }
-  }, [certificaciones])
-
-  const tabs = [
-    { id: 'certificados', label: 'Certificados', icon: Award },
-    { id: 'generacion', label: 'Generación', icon: Layers },
-    { id: 'validacion', label: 'Validación', icon: QrCode },
-    { id: 'estadisticas', label: 'Estadísticas', icon: BarChart3 },
-    { id: 'configuracion', label: 'Configuración', icon: Settings }
   ]
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
+  
+  // Tabs importadas desde utils
+  const tabs = TABS_CERTIFICACIONES
 
   // Handlers para acciones
   const handleViewCert = (cert) => {
@@ -845,10 +788,10 @@ const CertificacionesModule = () => {
         <div className="bg-white/10 backdrop-blur-xl rounded-xl p-4 border border-white/20">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-white/70 text-sm">Ingresos</p>
-              <p className="text-2xl font-bold text-white">{formatCurrency(estadisticas.ingresosGenerados)}</p>
+              <p className="text-white/70 text-sm">Tasa de Completación</p>
+              <p className="text-2xl font-bold text-white">{estadisticas.tasaCompletacion}%</p>
             </div>
-            <DollarSign className="w-8 h-8 text-yellow-400" />
+            <CheckCircle className="w-8 h-8 text-green-400" />
           </div>
         </div>
       </div>
@@ -2393,80 +2336,29 @@ const CertificacionesModule = () => {
   }
 
   return (
-<<<<<<< HEAD
-    <FondoGradiente>
-      <div className="max-w-7xl mx-auto">
-        <EncabezadoModulo 
-          titulo="Certificaciones"
-          descripcion="Gestiona los certificados digitales y su configuración"
-        />
-        
-        <TabsNavegacion 
-          tabs={tabs}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-        />
-=======
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-white">Certificaciones</h1>
-            <p className="text-white/70">Gestiona los certificados digitales y su configuración</p>
-          </div>
-        </div>
+    <FondoGradiente className="p-4 sm:p-6">
+      <EncabezadoModulo 
+        titulo="Certificaciones"
+        descripcion="Gestiona los certificados digitales y su configuración"
+      />
+      
+      <TabsNavegacion 
+        tabs={tabs}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+      />
 
-        {/* Tabs de navegación */}
-        <div className="mb-8">
-          <div className="flex space-x-1 bg-white/10 backdrop-blur-xl rounded-lg p-1 border border-white/20">
-            {tabs.map((tab) => {
-              const Icon = tab.icon
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 rounded-lg transition-all duration-200 ${
-                    activeTab === tab.id
-                      ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
-                      : 'text-white/70 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="font-medium">{tab.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
-
-        {/* Contenido de la tab activa */}
-        {renderTabContent()}
-      </div>
+      {/* Contenido de la tab activa */}
+      {renderTabContent()}
 
       {/* Modal de Ver Certificado */}
       {showViewModal && selectedCert && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           onClick={() => setShowViewModal(false)}
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
-          }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-4xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -2684,23 +2576,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => { setShowCreateModal(false); setShowEditModal(false); }}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-2xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-2xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -2860,23 +2744,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => { setShowTemplateModal(false); setSelectedTemplate(null); }}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-4xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -2945,23 +2821,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowValidationModal(false)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-2xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-5 border-b border-white/20 flex items-center justify-between flex-shrink-0 bg-gradient-to-r from-purple-900/40 via-pink-900/30 to-purple-900/40">
@@ -3042,23 +2910,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowBlockchainModal(false)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-3xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-3xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -3140,23 +3000,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowAPIModal(false)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-3xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-3xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -3272,23 +3124,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowLinkedInModal(false)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-2xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-2xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -3369,23 +3213,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowComplianceModal(false)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-4xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-6 border-b border-white/20 flex items-center justify-between flex-shrink-0">
@@ -3496,23 +3332,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => { setShowValidationDetailModal(false); setSelectedValidation(null); }}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-4xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-5 border-b border-white/20 flex items-center justify-between flex-shrink-0 bg-gradient-to-r from-purple-900/40 via-pink-900/30 to-purple-900/40">
@@ -3725,23 +3553,15 @@ const CertificacionesModule = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowQRGeneratorModal(false)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
           style={{ 
             display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
+            alignItems: 'flex-start', 
+            justifyContent: 'center'
           }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-3xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-3xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-5 border-b border-white/20 flex items-center justify-between flex-shrink-0 bg-gradient-to-r from-purple-900/40 via-pink-900/30 to-purple-900/40">
@@ -3863,7 +3683,7 @@ const CertificacionesModule = () => {
           </div>
         </div>
       )}
-    </div>
+    </FondoGradiente>
   )
 }
 

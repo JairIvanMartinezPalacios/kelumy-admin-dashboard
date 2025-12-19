@@ -27,18 +27,36 @@ import {
   ChevronRight
 } from 'lucide-react'
 
-// Importar componentes de cada sección
-import SalesPanel from './sections/SalesPanel'
-import OrdersTransactions from './sections/OrdersTransactions'
-import PaymentMethods from './sections/PaymentMethods'
-import BillingMexico from './sections/BillingMexico'
-import CouponsPromotions from './sections/CouponsPromotions'
-import BundlesPackages from './sections/BundlesPackages'
-import SubscriptionsMemberships from './sections/SubscriptionsMemberships'
-import CustomersManagement from './sections/CustomersManagement'
-import ConversionAnalytics from './sections/ConversionAnalytics'
-import NotificationsAlerts from './sections/NotificationsAlerts'
-import AdvancedReports from './sections/AdvancedReports'
+// Importar constantes y componentes
+import { SECCIONES_ECOMMERCE } from './utils/constants'
+import {
+  SalesPanel,
+  OrdersTransactions,
+  PaymentMethods,
+  BillingMexico,
+  CouponsPromotions,
+  BundlesPackages,
+  SubscriptionsMemberships,
+  CustomersManagement,
+  ConversionAnalytics,
+  NotificationsAlerts,
+  AdvancedReports
+} from './components'
+
+// Mapeo de nombres de componentes a componentes reales
+const componentMap = {
+  SalesPanel,
+  OrdersTransactions,
+  PaymentMethods,
+  BillingMexico,
+  CouponsPromotions,
+  BundlesPackages,
+  SubscriptionsMemberships,
+  CustomersManagement,
+  ConversionAnalytics,
+  NotificationsAlerts,
+  AdvancedReports
+}
 
 // ========================================
 // COMPONENTE PRINCIPAL - EcommerceModule
@@ -46,134 +64,223 @@ import AdvancedReports from './sections/AdvancedReports'
 
 const EcommerceModule = () => {
   const [activeSection, setActiveSection] = useState('sales')
-  const navRef = useRef(null)
-  const [showScrollButtons, setShowScrollButtons] = useState(false)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(false)
+  const scrollContainerRef = useRef(null)
+  const tabsContainerRef = useRef(null)
+  const indicatorRef = useRef(null)
+  const tabRefs = useRef({})
+  const [showLeftButton, setShowLeftButton] = useState(false)
+  const [showRightButton, setShowRightButton] = useState(false)
+  const [indicatorStyle, setIndicatorStyle] = useState({})
 
-  const updateScrollButtons = () => {
-    const navElement = navRef.current
-    if (!navElement) {
-      setShowScrollButtons(false)
-      setCanScrollLeft(false)
-      setCanScrollRight(false)
-      return
-    }
-    const { scrollWidth, clientWidth, scrollLeft } = navElement
-    const hasOverflow = scrollWidth > clientWidth + 1
-    setShowScrollButtons(hasOverflow)
-    setCanScrollLeft(scrollLeft > 0)
-    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 1)
-  }
-
-  useEffect(() => {
-    updateScrollButtons()
-    const navElement = navRef.current
-    if (navElement) {
-      navElement.addEventListener('scroll', updateScrollButtons)
-    }
-    window.addEventListener('resize', updateScrollButtons)
-    return () => {
-      if (navElement) {
-        navElement.removeEventListener('scroll', updateScrollButtons)
+  const checkScrollButtons = () => {
+    if (scrollContainerRef.current && tabsContainerRef.current) {
+      const container = scrollContainerRef.current
+      const tabsContainer = tabsContainerRef.current
+      
+      // Verificar si hay scroll disponible comparando scrollWidth con clientWidth del contenedor con scroll
+      const hasHorizontalScroll = tabsContainer.scrollWidth > container.clientWidth
+      
+      if (hasHorizontalScroll) {
+        // Verificar posición del scroll
+        const scrollLeft = container.scrollLeft
+        const scrollWidth = tabsContainer.scrollWidth
+        const clientWidth = container.clientWidth
+        const maxScroll = scrollWidth - clientWidth
+        
+        const isAtStart = scrollLeft <= 5 // Tolerancia de 5px
+        const isAtEnd = scrollLeft >= maxScroll - 5 // Tolerancia de 5px
+        
+        setShowLeftButton(!isAtStart)
+        setShowRightButton(!isAtEnd)
+      } else {
+        // No hay scroll disponible, ocultar ambos botones
+        setShowLeftButton(false)
+        setShowRightButton(false)
       }
-      window.removeEventListener('resize', updateScrollButtons)
     }
-  }, [])
+  }
 
   const scrollTabs = (direction) => {
-    if (!navRef.current) return
-    const offset = direction === 'left' ? -240 : 240
-    navRef.current.scrollBy({ left: offset, behavior: 'smooth' })
+    if (scrollContainerRef.current) {
+      const scrollAmount = 300
+      const currentScroll = scrollContainerRef.current.scrollLeft
+      const newScroll = direction === 'left' 
+        ? currentScroll - scrollAmount 
+        : currentScroll + scrollAmount
+      
+      scrollContainerRef.current.scrollTo({
+        left: newScroll,
+        behavior: 'smooth'
+      })
+      
+      // Verificar botones después de un breve delay para permitir que el scroll se complete
+      setTimeout(() => {
+        checkScrollButtons()
+      }, 300)
+    }
   }
 
-  // Configuración de secciones según el diagrama + funcionalidades adicionales
-  const sections = [
-    {
-      id: 'sales',
-      label: 'Panel de Ventas',
-      icon: BarChart3,
-      priority: 'CORE',
-      component: SalesPanel
-    },
-    {
-      id: 'orders',
-      label: 'Pedidos y Transacciones',
-      icon: ShoppingCart,
-      priority: 'CORE',
-      component: OrdersTransactions
-    },
-    {
-      id: 'customers',
-      label: 'Gestión de Clientes',
-      icon: Users,
-      priority: 'CORE',
-      component: CustomersManagement
-    },
-    {
-      id: 'conversion',
-      label: 'Análisis de Conversión',
-      icon: TrendingUp,
-      priority: 'CORE',
-      component: ConversionAnalytics
-    },
-    {
-      id: 'payments',
-      label: 'Métodos de Pago',
-      icon: CreditCard,
-      priority: 'CORE',
-      component: PaymentMethods
-    },
-    {
-      id: 'billing',
-      label: 'Facturación (México)',
-      icon: FileText,
-      priority: 'CORE',
-      component: BillingMexico
-    },
-    {
-      id: 'coupons',
-      label: 'Cupones y Promociones',
-      icon: Ticket,
-      priority: 'SECOND',
-      component: CouponsPromotions
-    },
-    {
-      id: 'bundles',
-      label: 'Bundles y Paquetes',
-      icon: Package,
-      priority: 'SECOND',
-      component: BundlesPackages
-    },
-    {
-      id: 'subscriptions',
-      label: 'Suscripciones y Membresías',
-      icon: Repeat,
-      priority: 'CORE',
-      component: SubscriptionsMemberships
-    },
-    {
-      id: 'notifications',
-      label: 'Notificaciones y Alertas',
-      icon: Bell,
-      priority: 'CORE',
-      component: NotificationsAlerts
-    },
-    {
-      id: 'reports',
-      label: 'Reportes Avanzados',
-      icon: FileBarChart,
-      priority: 'SECOND',
-      component: AdvancedReports
+  // Función para actualizar la posición del indicador
+  const updateIndicatorPosition = () => {
+    requestAnimationFrame(() => {
+      const activeTabElement = tabRefs.current[activeSection]
+      if (activeTabElement && tabsContainerRef.current) {
+        // Usar offsetLeft y offsetWidth para obtener posición relativa al contenedor padre
+        // Esto es más preciso que getBoundingClientRect cuando hay scroll
+        const tabLeft = activeTabElement.offsetLeft
+        const tabWidth = activeTabElement.offsetWidth
+        
+        // Obtener el ancho del contenedor interno
+        const containerWidth = tabsContainerRef.current.offsetWidth
+        
+        // Asegurar que el indicador no se salga del contenedor
+        // El indicador debe estar dentro del padding del contenedor (p-1 = 4px)
+        const maxLeft = containerWidth - tabWidth
+        const clampedLeft = Math.max(0, Math.min(tabLeft, maxLeft))
+        
+        // Asegurar que el ancho no exceda el contenedor
+        const clampedWidth = Math.min(tabWidth, containerWidth - clampedLeft)
+        
+        setIndicatorStyle({
+          left: `${clampedLeft}px`,
+          width: `${clampedWidth}px`,
+          opacity: 1,
+          transition: 'left 0.3s ease-out, width 0.3s ease-out'
+        })
+      }
+    })
+  }
+
+  // Efecto para actualizar la posición del indicador cuando cambia el tab activo
+  useEffect(() => {
+    // Múltiples intentos para asegurar que el layout se haya estabilizado
+    const updateWithRetry = (attempts = 3) => {
+      if (attempts > 0) {
+        updateIndicatorPosition()
+        setTimeout(() => {
+          updateWithRetry(attempts - 1)
+        }, 50)
+      }
     }
-  ]
+    
+    // Delay inicial para asegurar que el DOM se haya renderizado
+    const timeoutId1 = setTimeout(() => {
+      updateWithRetry()
+    }, 10)
+    
+    // ResizeObserver para detectar cambios en el tamaño del contenedor y los tabs
+    let resizeObserver = null
+    let observedTab = null
+    
+    const setupResizeObserver = () => {
+      if (window.ResizeObserver && tabsContainerRef.current) {
+        // Limpiar observador anterior si existe
+        if (resizeObserver) {
+          if (observedTab) {
+            resizeObserver.unobserve(observedTab)
+          }
+          resizeObserver.disconnect()
+        }
+        
+        resizeObserver = new ResizeObserver(() => {
+          // Debounce para evitar demasiadas actualizaciones
+          clearTimeout(resizeObserver.timeoutId)
+          resizeObserver.timeoutId = setTimeout(() => {
+            updateIndicatorPosition()
+            checkScrollButtons()
+          }, 100)
+        })
+        
+        resizeObserver.observe(tabsContainerRef.current)
+        
+        // Observar también el tab activo si existe
+        const activeTabElement = tabRefs.current[activeSection]
+        if (activeTabElement) {
+          resizeObserver.observe(activeTabElement)
+          observedTab = activeTabElement
+        }
+      }
+    }
+    
+    setupResizeObserver()
+    
+    // Reconfigurar cuando cambia el tab activo
+    const timeoutId2 = setTimeout(() => {
+      setupResizeObserver()
+    }, 50)
+    
+    // Actualizar también cuando cambia el tamaño de la ventana
+    const handleResize = () => {
+      // Delay para que el layout se estabilice después del resize
+      setTimeout(() => {
+        updateIndicatorPosition()
+        checkScrollButtons()
+      }, 150)
+    }
+    
+    window.addEventListener('resize', handleResize)
+    
+    return () => {
+      clearTimeout(timeoutId1)
+      clearTimeout(timeoutId2)
+      if (resizeObserver) {
+        if (resizeObserver.timeoutId) {
+          clearTimeout(resizeObserver.timeoutId)
+        }
+        resizeObserver.disconnect()
+      }
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [activeSection])
+
+  // Efecto para verificar los botones cuando cambia el tamaño de la ventana o los tabs
+  useEffect(() => {
+    checkScrollButtons()
+    
+    // Agregar event listeners
+    const handleResize = () => {
+      checkScrollButtons()
+    }
+    
+    const handleScroll = () => {
+      checkScrollButtons()
+      // Actualizar el indicador después del scroll
+      requestAnimationFrame(() => {
+        updateIndicatorPosition()
+      })
+    }
+    
+    window.addEventListener('resize', handleResize)
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.addEventListener('scroll', handleScroll)
+    }
+    
+    // Verificar después de que el componente se monte completamente
+    const timeoutId = setTimeout(() => {
+      checkScrollButtons()
+      updateIndicatorPosition()
+    }, 100)
+    
+    return () => {
+      window.removeEventListener('resize', handleResize)
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.removeEventListener('scroll', handleScroll)
+      }
+      clearTimeout(timeoutId)
+    }
+  }, [activeSection])
+
+  // Secciones importadas desde utils/constants con componentes mapeados
+  const sections = SECCIONES_ECOMMERCE.map(section => ({
+    ...section,
+    component: componentMap[section.componentName]
+  }))
 
   const activeSectionData = sections.find(s => s.id === activeSection)
   const ActiveComponent = activeSectionData?.component
     
     return (
     <div className="p-3 sm:p-4 md:p-6 min-h-screen relative overflow-x-hidden w-full" style={{background: '#1e081d', maxWidth: '100vw'}}>
-<<<<<<< HEAD
       {/* Efectos de fondo */}
       <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
       <div className="fixed inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
@@ -188,15 +295,6 @@ const EcommerceModule = () => {
       <div className="fixed bottom-40 right-1/3 w-4 h-4 bg-pink-500/40 rounded-full kelumy-pulse delay-300 pointer-events-none"></div>
       <div className="fixed top-1/2 left-10 w-3 h-3 bg-purple-400/55 rounded-full kelumy-float delay-1200 pointer-events-none"></div>
       <div className="fixed bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800 pointer-events-none"></div>
-=======
-      {/* Efectos de fondo mejorados */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
-      <div className="absolute inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
-      {/* Puntos decorativos */}
-      <div className="absolute top-20 left-10 w-2 h-2 bg-purple-400/30 rounded-full blur-sm"></div>
-      <div className="absolute top-40 right-20 w-3 h-3 bg-pink-400/20 rounded-full blur-sm"></div>
-      <div className="absolute bottom-40 left-1/4 w-2 h-2 bg-purple-300/25 rounded-full blur-sm"></div>
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
       
       <div className="relative z-10 w-full max-w-full overflow-x-hidden" style={{maxWidth: '100%'}}>
         {/* Encabezado mejorado */}
@@ -212,62 +310,84 @@ const EcommerceModule = () => {
           </p>
         </div>
         
-        {/* Contenedor unificado con tabs horizontales compactos */}
-        <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl overflow-hidden w-full" style={{maxWidth: '100%'}}>
-          {/* Tabs horizontales compactos */}
-          <div className="border-b border-white/10 overflow-hidden relative">
-            <button
-              type="button"
-              aria-label="Desplazar tabs a la izquierda"
-              onClick={() => scrollTabs('left')}
-              className={`absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full border border-white/30 text-white shadow-lg backdrop-blur-md transition ${canScrollLeft ? 'bg-white/25 hover:bg-white/35' : 'bg-white/10 opacity-60 cursor-not-allowed'}`}
-              disabled={!canScrollLeft}
+        {/* Tabs Navigation */}
+        <div className="mb-6 relative">
+          <div className="flex items-center gap-2">
+            {showLeftButton && (
+              <button
+                onClick={() => scrollTabs('left')}
+                className="p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-300 flex-shrink-0 z-10 hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/30"
+              >
+                <ChevronLeft className="w-5 h-5 text-white transition-transform duration-300 hover:-translate-x-1" />
+              </button>
+            )}
+            <div
+              ref={scrollContainerRef}
+              className="flex-1 overflow-x-auto scrollbar-hide"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              aria-label="Desplazar tabs a la derecha"
-              onClick={() => scrollTabs('right')}
-              className={`absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full border border-white/30 text-white shadow-lg backdrop-blur-md transition ${canScrollRight ? 'bg-white/25 hover:bg-white/35' : 'bg-white/10 opacity-60 cursor-not-allowed'}`}
-              disabled={!canScrollRight}
-            >
-              <ChevronRight size={18} />
-            </button>
-            <div className={`pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#1e081d] via-[#1e081d]/70 to-transparent transition-opacity ${showScrollButtons ? 'opacity-100' : 'opacity-0'}`}></div>
-            <div className={`pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#1e081d] via-[#1e081d]/70 to-transparent transition-opacity ${showScrollButtons ? 'opacity-100' : 'opacity-0'}`}></div>
-            <nav ref={navRef} className="flex overflow-x-auto scrollbar-hide min-w-0 w-full px-10 sm:px-12">
-              {sections.map((section, index) => {
-                const Icon = section.icon
-                const isActive = activeSection === section.id
-                const isFirst = index === 0
-                const isLast = index === sections.length - 1
-            
-            return (
-                  <button
-                    key={section.id}
-                    onClick={() => setActiveSection(section.id)}
-                    className={`
-                      group relative flex items-center gap-2 px-4 sm:px-5 md:px-6 py-3 sm:py-3.5 font-semibold text-sm sm:text-base
-                      transition-all duration-300 whitespace-nowrap flex-shrink-0
-                      ${isFirst ? 'rounded-tl-2xl' : ''}
-                      ${isLast ? 'rounded-tr-2xl' : ''}
-                      ${isActive
-                        ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
-                        : 'bg-transparent text-white/70 hover:text-white hover:bg-white/5'
-                      }
-                    `}
-                  >
-                    <Icon size={18} className={`flex-shrink-0 transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`} />
-                    <span className="relative z-10">{section.label}</span>
-                    {isActive && (
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/30"></div>
-                    )}
+              <div 
+                ref={tabsContainerRef}
+                className="flex space-x-1 bg-white/10 backdrop-blur-xl rounded-xl p-1 border border-white/20 relative overflow-hidden"
+                style={{ width: 'max-content', minWidth: '100%' }}
+              >
+                {/* Indicador deslizante */}
+                <div
+                  ref={indicatorRef}
+                  className="absolute top-1 bottom-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg shadow-lg shadow-purple-500/50 z-0"
+                  style={{
+                    ...indicatorStyle,
+                    minWidth: '0px',
+                    maxWidth: '100%',
+                    willChange: 'left, width'
+                  }}
+                />
+                
+                {sections.map((section, index) => {
+                  const Icon = section.icon
+                  const isActive = activeSection === section.id
+                  
+                  return (
+                    <button
+                      key={section.id}
+                      ref={(el) => {
+                        if (el) {
+                          tabRefs.current[section.id] = el
+                        }
+                      }}
+                      onClick={() => setActiveSection(section.id)}
+                      className={`relative z-10 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all duration-300 whitespace-nowrap flex-1 min-w-fit hover:scale-105 active:scale-95 ${
+                        isActive
+                          ? 'text-white scale-105'
+                          : 'text-white/70 hover:text-white hover:bg-white/10 hover:shadow-md'
+                      }`}
+                    >
+                      <Icon 
+                        className={`w-4 h-4 flex-shrink-0 transition-all duration-300 ${
+                          isActive 
+                            ? 'scale-110 rotate-0' 
+                            : 'group-hover:scale-110'
+                        }`} 
+                      />
+                      <span className="transition-all duration-300">{section.label}</span>
                     </button>
-                )
-              })}
-            </nav>
+                  )
+                })}
+              </div>
+            </div>
+            {showRightButton && (
+              <button
+                onClick={() => scrollTabs('right')}
+                className="p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-300 flex-shrink-0 z-10 hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/30"
+              >
+                <ChevronRight className="w-5 h-5 text-white transition-transform duration-300 hover:translate-x-1" />
+              </button>
+            )}
           </div>
+        </div>
+        
+        {/* Contenedor unificado con contenido */}
+        <div className="bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 shadow-xl overflow-hidden w-full" style={{maxWidth: '100%'}}>
 
           {/* Contenido de la sección activa */}
           <div className="p-4 sm:p-6 w-full overflow-x-hidden min-w-0" style={{maxWidth: '100%'}}>
@@ -279,7 +399,7 @@ const EcommerceModule = () => {
       </div>
       
       {/* Estilos de animación */}
-      <style jsx>{`
+      <style>{`
         @keyframes fadeIn {
           from {
             opacity: 0;

@@ -27,7 +27,7 @@ import {
 } from 'lucide-react'
 
 // Importa estilos CSS para animaciones personalizadas
-import '../../../../styles/animations.css'
+import '../../../../../styles/animations.css'
 
 // ========================================
 // COMPONENTE PRINCIPAL - CourseRecommendations

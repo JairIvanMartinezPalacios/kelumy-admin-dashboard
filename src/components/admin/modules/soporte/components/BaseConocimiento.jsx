@@ -402,23 +402,11 @@ const BaseConocimiento = () => {
         <div 
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
           onClick={() => setShowCreateModal(false)}
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center',
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            width: '100vw',
-            height: '100vh',
-            margin: 0,
-            padding: 0
-          }}
+          className="flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
+          style={{ zIndex: 9999 }}
         >
           <div 
-            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[90vw] max-w-4xl h-[85vh] shadow-2xl flex flex-col overflow-hidden"
+            className="bg-gradient-to-br from-gray-900/98 via-purple-900/20 to-gray-900/98 backdrop-blur-2xl rounded-3xl border border-white/30 w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-5 border-b border-white/20 flex items-center justify-between flex-shrink-0 bg-gradient-to-r from-purple-900/40 via-pink-900/30 to-purple-900/40">

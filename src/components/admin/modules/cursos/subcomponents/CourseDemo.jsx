@@ -19,8 +19,8 @@ import {
   Settings        // Icono de configuración para ajustes
 } from 'lucide-react'
 
-// Importa el componente CourseCategories para la demostración
-import CourseCategories from './CourseCategories'
+// Importa el componente CategoriasCursos para la demostración
+import { CategoriasCursos } from '../components'
 
 // ========================================
 // COMPONENTE PRINCIPAL - CourseDemo
@@ -39,7 +39,7 @@ const CourseDemo = () => {
   const [showDemo, setShowDemo] = useState(false)
   
   if (showDemo) {
-    return <CourseCategories />
+    return <CategoriasCursos />
   }
   
   return (

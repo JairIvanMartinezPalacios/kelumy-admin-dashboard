@@ -2,6 +2,9 @@
    IMPORTS DE TAILWIND CSS - Directivas principales
    ======================================== */
 
+/* Importar animaciones personalizadas - DEBE IR ANTES DE @tailwind */
+@import './styles/animaciones.css';
+
 /* Importa los estilos base de Tailwind CSS
    Incluye reset CSS, estilos de elementos HTML básicos */
 @tailwind base;
@@ -88,6 +91,94 @@
   }
 }
 
+/* Animación de deslizamiento desde abajo hacia arriba */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animación de fade in mejorada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animación de modal (fade + scale) */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animación de modal salida */
+@keyframes modalFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+}
+
+/* Animación de backdrop */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animación de tarjeta hover */
+@keyframes cardHover {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+/* Animación de entrada de fila de tabla */
+@keyframes tableRowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animación de pulso suave */
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
 /* Clase utilitaria para aplicar la animación fadeIn
    animation: fadeIn 0.3s ease-out forwards;
    - fadeIn: nombre de la animación
@@ -103,9 +194,46 @@
    - slideIn: nombre de la animación
    - 0.3s: duración de 300 milisegundos
    - ease-out: función de timing (acelera al inicio, desacelera al final)
-   - forwards: mantiene el estado final de la animaciÃ³n */
+   - forwards: mantiene el estado final de la animación */
 .animate-slide-in {
   animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Clases utilitarias para nuevas animaciones */
+.animate-slideInUp {
+  animation: slideInUp 0.4s ease-out forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-modalFadeIn {
+  animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modalFadeOut {
+  animation: modalFadeOut 0.2s ease-in forwards;
+}
+
+.animate-backdropFadeIn {
+  animation: backdropFadeIn 0.2s ease-out forwards;
+}
+
+.animate-cardHover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animate-cardHover:hover {
+  animation: cardHover 0.3s ease forwards;
+}
+
+.animate-tableRowIn {
+  animation: tableRowIn 0.3s ease-out forwards;
+}
+
+.animate-pulseSoft {
+  animation: pulseSoft 2s ease-in-out infinite;
 }
 
 /* ========================================

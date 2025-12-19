@@ -17,14 +17,14 @@ const BotonesAccion = ({ onAgregarUsuario, onExportarLista, onImportarUsuarios }
       </button>
       <button 
         onClick={onExportarLista}
-        className="btn-secondary flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/15 transition-all"
+        className="btn-secondary flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg"
       >
         <Download size={20} />
         Exportar Lista
       </button>
       <button 
         onClick={onImportarUsuarios}
-        className="btn-secondary flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg hover:bg-white/15 transition-all"
+        className="btn-secondary flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg"
       >
         <Upload size={20} />
         Importar Usuarios

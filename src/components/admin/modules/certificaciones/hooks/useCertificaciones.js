@@ -17,7 +17,6 @@ export const useCertificaciones = (certificaciones = []) => {
     const vencidos = certificaciones.filter(c => c.estado === 'vencido').length
     const totalEstudiantes = certificaciones.reduce((sum, c) => sum + c.estudiantes, 0)
     const totalCompletados = certificaciones.reduce((sum, c) => sum + c.completados, 0)
-    const totalIngresos = certificaciones.reduce((sum, c) => sum + c.ingresos, 0)
     const tasaCompletacion = totalEstudiantes > 0 
       ? (totalCompletados / totalEstudiantes * 100).toFixed(1) 
       : 0
@@ -32,7 +31,6 @@ export const useCertificaciones = (certificaciones = []) => {
       certificadosVencidos: vencidos,
       estudiantesCertificados: totalCompletados,
       totalEstudiantes: totalEstudiantes,
-      ingresosGenerados: totalIngresos,
       tasaCompletacion: parseFloat(tasaCompletacion),
       promedioRating: parseFloat(promedioRating),
       certificadosPendientes: borradores
@@ -43,4 +41,6 @@ export const useCertificaciones = (certificaciones = []) => {
     estadisticas
   }
 }
+
+
 

@@ -4,6 +4,7 @@
 
 // Importa React para crear componentes funcionales
 import React, { useState, useRef, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 // Importa los módulos de admin desde la estructura reorganizada
 import { 
@@ -94,7 +95,11 @@ const Dashboard = ({ user, onLogout }) => {
   // ========================================
   
   const { notifications, markAllNotificationsRead } = useAppContext()
-  const [activeSection, setActiveSection] = useState('inicio')
+  const [searchParams, setSearchParams] = useSearchParams()
+  
+  // Leer la sección activa desde la URL o usar 'inicio' por defecto
+  const sectionFromUrl = searchParams.get('section') || 'inicio'
+  const [activeSection, setActiveSection] = useState(sectionFromUrl)
   const [showNotifications, setShowNotifications] = useState(false)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -107,6 +112,45 @@ const Dashboard = ({ user, onLogout }) => {
   
   const notificationsRef = useRef(null)
   const userMenuRef = useRef(null)
+  const isInitialMount = useRef(true) // Ref para rastrear si es la carga inicial
+
+  // Sincronizar activeSection con la URL al cargar
+  useEffect(() => {
+    // Leer la sección desde la URL al cargar el componente
+    const sectionFromUrl = searchParams.get('section') || 'inicio'
+    // Solo actualizar si es diferente y es la carga inicial
+    if (isInitialMount.current && sectionFromUrl !== activeSection) {
+      setActiveSection(sectionFromUrl)
+    }
+    // Marcar que ya no es la carga inicial después del primer render
+    isInitialMount.current = false
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []) // Solo se ejecuta al montar el componente
+
+  // Actualizar la URL cuando cambia activeSection (excepto al cargar inicialmente)
+  useEffect(() => {
+    // No actualizar la URL durante la carga inicial
+    if (isInitialMount.current) {
+      return
+    }
+
+    // Obtener la sección actual de la URL
+    const sectionFromUrl = searchParams.get('section') || 'inicio'
+    
+    // Solo actualizar la URL si el cambio viene del usuario (no de la URL)
+    // Esto evita bucles infinitos cuando se carga desde la URL
+    if (activeSection !== sectionFromUrl) {
+      const newSearchParams = new URLSearchParams(searchParams)
+      if (activeSection && activeSection !== 'inicio') {
+        newSearchParams.set('section', activeSection)
+      } else {
+        // Si es 'inicio', eliminar el parámetro de la URL para mantenerla limpia
+        newSearchParams.delete('section')
+      }
+      // Usar replace: true para no agregar una nueva entrada al historial
+      setSearchParams(newSearchParams, { replace: true })
+    }
+  }, [activeSection, setSearchParams, searchParams]) // Se ejecuta cuando cambia activeSection
 
   // Detectar tamaño de pantalla
   useEffect(() => {

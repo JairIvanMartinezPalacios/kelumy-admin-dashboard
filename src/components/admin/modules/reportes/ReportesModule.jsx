@@ -4,12 +4,9 @@
 
 // Importa React y el hook useState para manejo de estado del componente
 import React, { useState } from 'react'
-<<<<<<< HEAD
 import FondoGradiente from '../../../common/FondoGradiente'
 import EncabezadoModulo from '../../../common/EncabezadoModulo'
 import TabsNavegacion from '../../../common/TabsNavegacion'
-=======
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
 
 // Importa iconos de la librería Lucide React para la interfaz de usuario
 import { 
@@ -48,7 +45,6 @@ const ReportManagement = () => {
   // ========================================
   
   // Array que define las pestañas disponibles en la interfaz
-<<<<<<< HEAD
   const tabs = [
     { id: 'financial', label: 'Financieros', icon: DollarSign },
     { id: 'users', label: 'Usuarios', icon: Users },
@@ -68,46 +64,6 @@ const ReportManagement = () => {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
       />
-=======
-  // Cada objeto contiene: id (identificador), label (etiqueta visible), icon (componente de icono)
-  const tabs = [
-    { id: 'financial', label: 'Financieros', icon: DollarSign },     // Pestaña de reportes financieros
-    { id: 'users', label: 'Usuarios', icon: Users },                 // Pestaña de reportes de usuarios
-    { id: 'courses', label: 'Cursos', icon: BookOpen },              // Pestaña de reportes de cursos
-    { id: 'custom', label: 'Personalizados', icon: BarChart3 }       // Pestaña de reportes personalizados
-  ]
-  
-  return (
-    <div className="p-6">
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900 mb-2">Reportes y Analítica</h1>
-        <p className="text-gray-600">Visualiza reportes financieros y análisis del sistema</p>
-      </div>
-      
-      <div className="mb-6">
-        <div className="border-b border-gray-200">
-          <nav className="-mb-px flex space-x-8">
-            {tabs.map((tab) => {
-              const Icon = tab.icon
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`py-2 px-1 border-b-2 font-medium text-sm flex items-center gap-2 ${
-                    activeTab === tab.id
-                      ? 'border-primary-500 text-primary-600'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                  }`}
-                >
-                  <Icon size={18} />
-                  {tab.label}
-                </button>
-              )
-            })}
-          </nav>
-        </div>
-      </div>
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
       
       <div className="min-h-96">
         {activeTab === 'financial' && (
@@ -167,11 +123,7 @@ const ReportManagement = () => {
           </div>
         )}
       </div>
-<<<<<<< HEAD
     </FondoGradiente>
-=======
-    </div>
->>>>>>> dbd9ae0ba4ca460387b7817ae80c1c419d47c3bf
   )
 }
 
