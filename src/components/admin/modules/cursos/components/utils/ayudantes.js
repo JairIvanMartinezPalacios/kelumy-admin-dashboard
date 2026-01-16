@@ -39,10 +39,10 @@ export const getFileIcon = (type) => {
  */
 export const getStatusColor = (status) => {
   switch (status) {
-    case 'published': return 'text-green-400 bg-green-500/20 border border-green-400/30'
-    case 'draft': return 'text-yellow-400 bg-yellow-500/20 border border-yellow-400/30'
-    case 'error': return 'text-red-400 bg-red-500/20 border border-red-400/30'
-    default: return 'text-white/70 bg-white/10 border border-white/20'
+    case 'published': return 'text-green-600 dark:text-green-400 bg-green-500/20 border border-green-400/30'
+    case 'draft': return 'text-yellow-600 dark:text-yellow-400 bg-yellow-500/20 border border-yellow-400/30'
+    case 'error': return 'text-red-600 dark:text-red-400 bg-red-500/20 border border-red-400/30'
+    default: return 'text-gray-600 dark:text-white/70 bg-gray-100 dark:bg-white/10 border border-gray-200/60 dark:border-white/20'
   }
 }
 
@@ -81,13 +81,13 @@ export const getStatusIcon = (status) => {
  */
 export const getTypeColor = (type) => {
   switch (type) {
-    case 'video': return 'text-blue-400 bg-blue-500/20 border border-blue-400/30'
-    case 'pdf': return 'text-red-400 bg-red-500/20 border border-red-400/30'
-    case 'quiz': return 'text-purple-400 bg-purple-500/20 border border-purple-400/30'
-    case 'exercise': return 'text-green-400 bg-green-500/20 border border-green-400/30'
-    case 'scorm': return 'text-orange-400 bg-orange-500/20 border border-orange-400/30'
-    case 'audio': return 'text-pink-400 bg-pink-500/20 border border-pink-400/30'
-    default: return 'text-white/70 bg-white/10 border border-white/20'
+    case 'video': return 'text-blue-600 dark:text-blue-400 bg-blue-500/20 border border-blue-400/30'
+    case 'pdf': return 'text-red-600 dark:text-red-400 bg-red-500/20 border border-red-400/30'
+    case 'quiz': return 'text-purple-600 dark:text-purple-400 bg-purple-500/20 border border-purple-400/30'
+    case 'exercise': return 'text-green-600 dark:text-green-400 bg-green-500/20 border border-green-400/30'
+    case 'scorm': return 'text-orange-600 dark:text-orange-400 bg-orange-500/20 border border-orange-400/30'
+    case 'audio': return 'text-pink-600 dark:text-pink-400 bg-pink-500/20 border border-pink-400/30'
+    default: return 'text-gray-600 dark:text-white/70 bg-gray-100 dark:bg-white/10 border border-gray-200/60 dark:border-white/20'
   }
 }
 

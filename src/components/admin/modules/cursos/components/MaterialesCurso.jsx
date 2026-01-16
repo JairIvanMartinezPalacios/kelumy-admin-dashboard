@@ -4,7 +4,8 @@
 
 // Importa React y el hook useState para manejo de estado del componente
 import React, { useState } from 'react'
-import { useNotificaciones } from '../../../../common/SistemaNotificaciones'
+import { useNavigate } from 'react-router-dom'
+import { useNotificaciones } from '@/components/common/SistemaNotificaciones'
 
 // Importa iconos de la librería Lucide React para la interfaz de usuario
 import {
@@ -15,11 +16,12 @@ import {
   File,         // Icono de archivo genérico
   Clock,        // Icono de reloj para duración
   Eye,          // Icono de ojo para vista previa
-  X             // Icono de X para cerrar
+  X,            // Icono de X para cerrar
+  ArrowLeft     // Icono de flecha izquierda para retroceso
 } from 'lucide-react'
 
 // Importa componentes compartidos
-import FondoGradiente from '../../../../common/FondoGradiente'
+import FondoGradiente from '@/components/common/FondoGradiente'
 
 // Importa subcomponentes
 import { ModuloItem, ModalSubida } from './subcomponents'
@@ -32,10 +34,16 @@ import { getTypeText } from './utils'
 // ========================================
 
 // Define el componente funcional MaterialesCurso que gestiona el contenido y materiales de un curso
-// Recibe props: courseId (identificador del curso para cargar sus materiales)
-const MaterialesCurso = ({ courseId }) => {
+// Recibe props: courseId (identificador del curso para cargar sus materiales), course (objeto del curso opcional)
+const MaterialesCurso = ({ courseId, course }) => {
+  // Hook de navegación para retroceso
+  const navigate = useNavigate()
+  
   // Sistema de notificaciones
   const { mostrarExito, mostrarError, mostrarInfo, mostrarAdvertencia } = useNotificaciones()
+  
+  // Si se proporciona course, usar su ID, de lo contrario usar courseId
+  const effectiveCourseId = course?.id || courseId
   
   // ========================================
   // ESTADO DEL COMPONENTE - Hooks de React
@@ -615,67 +623,97 @@ const MaterialesCurso = ({ courseId }) => {
   // RENDERIZADO - Estructura JSX del componente
   // ========================================
   
+  // Si se usa desde VistaCursoMateriales, ocultar el header y el botón de retroceso
+  const isEmbedded = !!course
+  
   return (
-    <FondoGradiente className="p-6">
-      <div className="relative z-10 space-y-6 animate-fadeIn">
-      {/* Encabezado con botones de acción */}
-      <div className="flex justify-between items-center animate-fadeInDown">
-        <div>
-            <h2 className="text-2xl font-bold text-white drop-shadow-lg">Materiales del Curso</h2>
-            <p className="text-white/80 drop-shadow-md">Organiza el contenido en módulos y lecciones</p>
+    <FondoGradiente className={isEmbedded ? "" : "p-6"}>
+      <div className={`relative z-10 space-y-6 ${isEmbedded ? "" : "animate-fadeIn"}`}>
+      {/* Encabezado con botones de acción - Solo mostrar si no está embebido */}
+      {!isEmbedded && (
+        <div className="flex justify-between items-center animate-fadeInDown">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => navigate(-1)}
+              className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-all duration-200 flex-shrink-0"
+              title="Volver"
+            >
+              <ArrowLeft size={20} />
+            </button>
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white drop-shadow-lg">Materiales del Curso</h2>
+              <p className="text-gray-600 dark:text-white/80 drop-shadow-md">Organiza el contenido en módulos y lecciones</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <button
+              onClick={handleAddModule}
+              className="px-4 py-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white rounded-lg transition-all duration-300 border border-gray-200/60 dark:border-white/20 flex items-center gap-2 hover-lift"
+            >
+              <Package size={18} />
+              Nuevo Módulo
+            </button>
+            <button
+              onClick={() => setShowUploadModal(true)}
+              className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 flex items-center gap-2 hover-lift"
+            >
+              <Upload size={16} />
+              Subir Contenido
+            </button>
+          </div>
         </div>
-        <div className="flex gap-3">
+      )}
+      
+      {/* Botones de acción - Siempre mostrar */}
+      {isEmbedded && (
+        <div className="flex gap-3 mb-4">
           <button
             onClick={handleAddModule}
-            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300 border border-white/20 flex items-center gap-2 hover-lift"
+            className="px-4 py-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white rounded-lg transition-all duration-300 border border-gray-200/60 dark:border-white/20 flex items-center gap-2 hover-lift"
           >
             <Package size={18} />
             Nuevo Módulo
           </button>
           <button
             onClick={() => setShowUploadModal(true)}
-              className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 backdrop-blur-sm border border-white/20 flex items-center gap-2 hover-lift"
+            className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 flex items-center gap-2 hover-lift"
           >
             <Upload size={16} />
             Subir Contenido
           </button>
-            <button className="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2">
-            <Plus size={16} />
-            Nuevo Módulo
-          </button>
         </div>
-      </div>
+      )}
       
       {/* Estadísticas rápidas */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-white/20 shadow-lg">
+          <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-gray-200/60 dark:border-white/20 shadow-lg">
           <div className="flex items-center gap-3">
-              <Folder size={20} className="text-blue-400" />
+              <Folder size={20} className="text-blue-600 dark:text-blue-400" />
             <div>
-                <p className="text-sm text-blue-400">Módulos</p>
-                <p className="text-2xl font-bold text-white">{modules.length}</p>
+                <p className="text-sm text-blue-600 dark:text-blue-400">Módulos</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{modules.length}</p>
             </div>
           </div>
         </div>
         
-          <div className="bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-white/20 shadow-lg">
+          <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-gray-200/60 dark:border-white/20 shadow-lg">
           <div className="flex items-center gap-3">
-              <File size={20} className="text-green-400" />
+              <File size={20} className="text-green-600 dark:text-green-400" />
             <div>
-                <p className="text-sm text-green-400">Lecciones</p>
-                <p className="text-2xl font-bold text-white">
+                <p className="text-sm text-green-600 dark:text-green-400">Lecciones</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 {modules.reduce((sum, module) => sum + module.lessons.length, 0)}
               </p>
             </div>
           </div>
         </div>
         
-          <div className="bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-white/20 shadow-lg">
+          <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-gray-200/60 dark:border-white/20 shadow-lg">
           <div className="flex items-center gap-3">
-              <Clock size={20} className="text-purple-400" />
+              <Clock size={20} className="text-purple-600 dark:text-purple-400" />
             <div>
-                <p className="text-sm text-purple-400">Duración Total</p>
-                <p className="text-2xl font-bold text-white">
+                <p className="text-sm text-purple-600 dark:text-purple-400">Duración Total</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 {modules.reduce((sum, module) => {
                   const hours = parseInt(module.duration.split('h')[0]) || 0
                   const minutes = parseInt(module.duration.split('h')[1]?.split('m')[0]) || 0
@@ -686,12 +724,12 @@ const MaterialesCurso = ({ courseId }) => {
           </div>
         </div>
         
-          <div className="bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-white/20 shadow-lg">
+          <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-lg p-4 border border-gray-200/60 dark:border-white/20 shadow-lg">
           <div className="flex items-center gap-3">
-              <Eye size={20} className="text-orange-400" />
+              <Eye size={20} className="text-orange-600 dark:text-orange-400" />
             <div>
-                <p className="text-sm text-orange-400">Vistas Totales</p>
-                <p className="text-2xl font-bold text-white">
+                <p className="text-sm text-orange-600 dark:text-orange-400">Vistas Totales</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">
                 {modules.reduce((sum, module) => 
                   sum + module.lessons.reduce((lessonSum, lesson) => lessonSum + lesson.views, 0), 0
                 ).toLocaleString()}
@@ -741,8 +779,8 @@ const MaterialesCurso = ({ courseId }) => {
       
       {/* Modal de subida de archivos */}
       {showUploadModal && (
-        <div className="modal-enter fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
-          <div className="bg-[#1e081d] border border-white/20 rounded-2xl w-[95vw] sm:w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] overflow-y-auto shadow-2xl animate-zoomIn p-6">
+        <div className="modal-enter fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
+          <div className="bg-white/80 dark:bg-[#1e081d] border border-gray-200/60 dark:border-white/30 rounded-2xl w-[95vw] sm:w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] overflow-y-auto custom-scrollbar shadow-2xl dark:shadow-black/50 animate-zoomIn p-6">
             <ModalSubida
               uploadType={uploadType}
               setUploadType={setUploadType}
@@ -760,10 +798,10 @@ const MaterialesCurso = ({ courseId }) => {
       
       {/* Modal de confirmación de eliminación */}
       {showDeleteLessonModal && lessonToDelete && (
-        <div className="modal-enter fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
-          <div className="bg-[#1e081d] border border-white/20 rounded-2xl w-[95vw] sm:w-full max-w-md max-h-[90vh] sm:max-h-[85vh] overflow-y-auto shadow-2xl animate-zoomIn p-6">
-            <h3 className="text-xl font-bold text-white mb-4">Confirmar Eliminación</h3>
-            <p className="text-white/80 mb-6">
+        <div className="modal-enter fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
+          <div className="bg-white/80 dark:bg-[#1e081d] border border-gray-200/60 dark:border-white/30 rounded-2xl w-[95vw] sm:w-full max-w-md max-h-[90vh] sm:max-h-[85vh] overflow-y-auto shadow-2xl dark:shadow-black/50 animate-zoomIn p-6">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Confirmar Eliminación</h3>
+            <p className="text-gray-700 dark:text-white/80 mb-6">
               ¿Estás seguro de que deseas eliminar la lección "{lessonToDelete.lesson.title}"? Esta acción no se puede deshacer.
             </p>
             <div className="flex justify-end gap-3">
@@ -772,7 +810,7 @@ const MaterialesCurso = ({ courseId }) => {
                   setShowDeleteLessonModal(false)
                   setLessonToDelete(null)
                 }}
-                className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                className="px-4 py-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white rounded-lg transition-colors"
               >
                 Cancelar
               </button>
@@ -789,37 +827,37 @@ const MaterialesCurso = ({ courseId }) => {
       
       {/* Modal de edición de lección */}
       {showLessonModal && selectedLesson && (
-        <div className="modal-enter fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
-          <div className="bg-[#1e081d] border border-white/20 rounded-2xl w-[95vw] sm:w-full max-w-2xl shadow-2xl animate-zoomIn p-6 max-h-[90vh] sm:max-h-[85vh] overflow-y-auto">
+        <div className="modal-enter fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
+          <div className="bg-white/80 dark:bg-[#1e081d] border border-gray-200/60 dark:border-white/30 rounded-2xl w-[95vw] sm:w-full max-w-2xl shadow-2xl dark:shadow-black/50 animate-zoomIn p-6 max-h-[90vh] sm:max-h-[85vh] overflow-y-auto custom-scrollbar">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-white">Editar Lección</h3>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">Editar Lección</h3>
               <button
                 onClick={() => {
                   setShowLessonModal(false)
                   setSelectedLesson(null)
                 }}
-                className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors"
               >
                 <X size={20} />
               </button>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-white/90 mb-2">Título</label>
+                <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">Título</label>
                 <input
                   type="text"
                   value={selectedLesson.title}
                   onChange={(e) => setSelectedLesson({ ...selectedLesson, title: e.target.value })}
-                  className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white"
+                  className="w-full px-4 py-2 bg-gray-50 dark:bg-white/10 border border-gray-200/60 dark:border-white/20 rounded-lg text-gray-900 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/90 mb-2">Duración</label>
+                <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">Duración</label>
                 <input
                   type="text"
                   value={selectedLesson.duration}
                   onChange={(e) => setSelectedLesson({ ...selectedLesson, duration: e.target.value })}
-                  className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white"
+                  className="w-full px-4 py-2 bg-gray-50 dark:bg-white/10 border border-gray-200/60 dark:border-white/20 rounded-lg text-gray-900 dark:text-white"
                   placeholder="Ej: 5:30"
                 />
               </div>
@@ -829,7 +867,7 @@ const MaterialesCurso = ({ courseId }) => {
                     setShowLessonModal(false)
                     setSelectedLesson(null)
                   }}
-                  className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                  className="px-4 py-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white rounded-lg transition-colors"
                 >
                   Cancelar
                 </button>
@@ -847,37 +885,37 @@ const MaterialesCurso = ({ courseId }) => {
       
       {/* Modal de edición de módulo */}
       {showModuleModal && selectedModuleForEdit && (
-        <div className="modal-enter fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
-          <div className="bg-[#1e081d] border border-white/20 rounded-2xl w-[95vw] sm:w-full max-w-2xl shadow-2xl animate-zoomIn p-6 max-h-[90vh] sm:max-h-[85vh] overflow-y-auto">
+        <div className="modal-enter fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md z-50 flex items-start justify-center pt-20 md:pt-24 px-4 pb-4">
+          <div className="bg-white/80 dark:bg-[#1e081d] border border-gray-200/60 dark:border-white/30 rounded-2xl w-[95vw] sm:w-full max-w-2xl shadow-2xl dark:shadow-black/50 animate-zoomIn p-6 max-h-[90vh] sm:max-h-[85vh] overflow-y-auto custom-scrollbar">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-white">Editar Módulo</h3>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">Editar Módulo</h3>
               <button
                 onClick={() => {
                   setShowModuleModal(false)
                   setSelectedModuleForEdit(null)
                 }}
-                className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors"
               >
                 <X size={20} />
               </button>
             </div>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-white/90 mb-2">Título</label>
+                <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">Título</label>
                 <input
                   type="text"
                   value={selectedModuleForEdit.title}
                   onChange={(e) => setSelectedModuleForEdit({ ...selectedModuleForEdit, title: e.target.value })}
-                  className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white"
+                  className="w-full px-4 py-2 bg-gray-50 dark:bg-white/10 border border-gray-200/60 dark:border-white/20 rounded-lg text-gray-900 dark:text-white"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-white/90 mb-2">Descripción</label>
+                <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">Descripción</label>
                 <textarea
                   value={selectedModuleForEdit.description}
                   onChange={(e) => setSelectedModuleForEdit({ ...selectedModuleForEdit, description: e.target.value })}
                   rows={4}
-                  className="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-lg text-white"
+                  className="w-full px-4 py-2 bg-gray-50 dark:bg-white/10 border border-gray-200/60 dark:border-white/20 rounded-lg text-gray-900 dark:text-white"
                 />
               </div>
               <div className="flex justify-end gap-3 pt-4">
@@ -886,7 +924,7 @@ const MaterialesCurso = ({ courseId }) => {
                     setShowModuleModal(false)
                     setSelectedModuleForEdit(null)
                   }}
-                  className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors"
+                  className="px-4 py-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white rounded-lg transition-colors"
                 >
                   Cancelar
                 </button>

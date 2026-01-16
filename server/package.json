@@ -1,12 +1,4 @@
 {
-  "name": "servidor",
-  "version": "1.0.0",
-  "main": "src/index.js",
-  "type": "module",
-  "scripts": {
-    "dev": "nodemon src/index.js",
-    "start": "node src/index.js"
-  },
   "dependencies": {
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",

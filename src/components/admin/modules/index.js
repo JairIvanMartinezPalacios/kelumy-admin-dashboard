@@ -140,7 +140,7 @@ export const adminModules = [
   {
     id: 'administrativo',
     label: 'Administrativo',
-    icon: 'Shield',
+    icon: 'Briefcase',
     description: 'Funciones administrativas',
     component: 'AdministrativoModule'
   },

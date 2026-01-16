@@ -41,27 +41,27 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
 
   return (
     <div 
-      className="fixed inset-0 bg-black/90 backdrop-blur-md z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6 animate-fade-in"
+      className="fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6 animate-fade-in"
       onClick={onClose}
     >
       <div 
-        className="bg-gradient-to-br from-[#1e081d] via-purple-900/20 to-[#1e081d] border border-white/30 rounded-3xl w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl animate-scale-in flex flex-col overflow-hidden"
+        className="bg-white/80 dark:bg-[#1e081d] border border-gray-200/60 dark:border-white/30 rounded-3xl w-[calc(100vw-80px)] sm:w-[calc(100vw-120px)] lg:w-[calc(100vw-320px)] xl:w-[calc(100vw-352px)] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl dark:shadow-black/50 animate-scale-in flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-white/20 flex items-center justify-between bg-gradient-to-r from-purple-900/40 via-pink-900/30 to-purple-900/40 flex-shrink-0">
+        <div className="px-6 py-5 border-b border-gray-200/60 dark:border-white/20 flex items-center justify-between bg-gradient-to-r from-purple-100/80 via-pink-100/60 to-purple-100/80 dark:from-purple-900/40 dark:via-pink-900/30 dark:to-purple-900/40 flex-shrink-0">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center shadow-lg">
               <FileText size={28} className="text-white" />
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-white">Generar Reporte Anual</h3>
-              <p className="text-sm text-white/70 mt-1">Selecciona el año y tipo de reporte</p>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Generar Reporte Anual</h3>
+              <p className="text-sm text-gray-600 dark:text-white/70 mt-1">Selecciona el año y tipo de reporte</p>
             </div>
           </div>
           <button 
             onClick={onClose}
-            className="p-2.5 hover:bg-white/20 rounded-xl transition-all text-white/70 hover:text-white hover:rotate-90 duration-300"
+            className="p-2.5 hover:bg-gray-100 dark:hover:bg-white/20 rounded-xl transition-all text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:rotate-90 duration-300"
           >
             <X size={26} />
           </button>
@@ -71,9 +71,9 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
           <div className="space-y-6">
             {/* Selección de Año */}
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
-              <label className="flex items-center gap-2 text-white font-semibold mb-3">
-                <Calendar className="w-5 h-5 text-purple-400" />
+            <div className="bg-gray-50/80 dark:bg-white/5 rounded-xl p-5 border border-gray-200/60 dark:border-white/10">
+              <label className="flex items-center gap-2 text-gray-900 dark:text-white font-semibold mb-3">
+                <Calendar className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                 Año del Reporte
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
@@ -83,8 +83,8 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
                     onClick={() => setSelectedYear(year)}
                     className={`px-4 py-3 rounded-lg border-2 transition-all duration-200 ${
                       selectedYear === year
-                        ? 'border-purple-500 bg-purple-500/20 text-white shadow-lg scale-105'
-                        : 'border-white/20 bg-white/5 text-white/70 hover:border-white/40 hover:bg-white/10'
+                        ? 'border-purple-500 bg-purple-500/20 text-gray-900 dark:text-white shadow-lg scale-105'
+                        : 'border-gray-200/60 dark:border-white/20 bg-white dark:bg-white/5 text-gray-700 dark:text-white/70 hover:border-gray-300 dark:hover:border-white/40 hover:bg-gray-100 dark:hover:bg-white/10'
                     }`}
                   >
                     {year}
@@ -94,9 +94,9 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
             </div>
 
             {/* Tipo de Reporte */}
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
-              <label className="flex items-center gap-2 text-white font-semibold mb-3">
-                <BarChart3 className="w-5 h-5 text-blue-400" />
+            <div className="bg-gray-50/80 dark:bg-white/5 rounded-xl p-5 border border-gray-200/60 dark:border-white/10">
+              <label className="flex items-center gap-2 text-gray-900 dark:text-white font-semibold mb-3">
+                <BarChart3 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                 Tipo de Reporte
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -114,19 +114,19 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
                       className={`p-4 rounded-xl border-2 transition-all duration-200 text-left ${
                         reportType === type.id
                           ? 'border-purple-500 bg-purple-500/20 shadow-lg'
-                          : 'border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10'
+                          : 'border-gray-200/60 dark:border-white/20 bg-white dark:bg-white/5 hover:border-gray-300 dark:hover:border-white/40 hover:bg-gray-100 dark:hover:bg-white/10'
                       }`}
                     >
                       <div className="flex items-start gap-3">
-                        <Icon className={`w-6 h-6 mt-1 ${reportType === type.id ? 'text-purple-400' : 'text-white/60'}`} />
+                        <Icon className={`w-6 h-6 mt-1 ${reportType === type.id ? 'text-purple-600 dark:text-purple-400' : 'text-gray-600 dark:text-white/60'}`} />
                         <div>
-                          <h4 className={`font-semibold mb-1 ${reportType === type.id ? 'text-white' : 'text-white/80'}`}>
+                          <h4 className={`font-semibold mb-1 ${reportType === type.id ? 'text-gray-900 dark:text-white' : 'text-gray-800 dark:text-white/80'}`}>
                             {type.label}
                           </h4>
-                          <p className="text-sm text-white/60">{type.desc}</p>
+                          <p className="text-sm text-gray-600 dark:text-white/60">{type.desc}</p>
                         </div>
                         {reportType === type.id && (
-                          <CheckCircle className="w-5 h-5 text-purple-400 ml-auto flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 text-purple-600 dark:text-purple-400 ml-auto flex-shrink-0" />
                         )}
                       </div>
                     </button>
@@ -136,9 +136,9 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
             </div>
 
             {/* Formato de Exportación */}
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
-              <label className="flex items-center gap-2 text-white font-semibold mb-3">
-                <Download className="w-5 h-5 text-green-400" />
+            <div className="bg-gray-50/80 dark:bg-white/5 rounded-xl p-5 border border-gray-200/60 dark:border-white/10">
+              <label className="flex items-center gap-2 text-gray-900 dark:text-white font-semibold mb-3">
+                <Download className="w-5 h-5 text-green-600 dark:text-green-400" />
                 Formato de Exportación
               </label>
               <div className="flex flex-wrap gap-3">
@@ -148,8 +148,8 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
                     onClick={() => setFormat(fmt)}
                     className={`px-5 py-2.5 rounded-lg border-2 transition-all duration-200 uppercase font-medium ${
                       format === fmt
-                        ? 'border-green-500 bg-green-500/20 text-white shadow-lg'
-                        : 'border-white/20 bg-white/5 text-white/70 hover:border-white/40 hover:bg-white/10'
+                        ? 'border-green-500 bg-green-500/20 text-gray-900 dark:text-white shadow-lg'
+                        : 'border-gray-200/60 dark:border-white/20 bg-white dark:bg-white/5 text-gray-700 dark:text-white/70 hover:border-gray-300 dark:hover:border-white/40 hover:bg-gray-100 dark:hover:bg-white/10'
                     }`}
                   >
                     {fmt}
@@ -159,9 +159,9 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
             </div>
 
             {/* Vista Previa de Secciones */}
-            <div className="bg-white/5 rounded-xl p-5 border border-white/10">
-              <h4 className="text-white font-semibold mb-4 flex items-center gap-2">
-                <Filter className="w-5 h-5 text-yellow-400" />
+            <div className="bg-gray-50/80 dark:bg-white/5 rounded-xl p-5 border border-gray-200/60 dark:border-white/10">
+              <h4 className="text-gray-900 dark:text-white font-semibold mb-4 flex items-center gap-2">
+                <Filter className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
                 Secciones Incluidas
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -178,15 +178,15 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
                     <div
                       key={idx}
                       className={`flex items-center gap-3 p-3 rounded-lg ${
-                        section.included ? 'bg-green-500/10 border border-green-500/30' : 'bg-white/5 border border-white/10 opacity-50'
+                        section.included ? 'bg-green-500/10 border border-green-500/30' : 'bg-gray-100/50 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 opacity-50'
                       }`}
                     >
-                      <Icon className={`w-5 h-5 ${section.included ? 'text-green-400' : 'text-white/30'}`} />
-                      <span className={`text-sm ${section.included ? 'text-white' : 'text-white/40'}`}>
+                      <Icon className={`w-5 h-5 ${section.included ? 'text-green-600 dark:text-green-400' : 'text-gray-400 dark:text-white/30'}`} />
+                      <span className={`text-sm ${section.included ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-white/40'}`}>
                         {section.label}
                       </span>
                       {section.included && (
-                        <CheckCircle className="w-4 h-4 text-green-400 ml-auto" />
+                        <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400 ml-auto" />
                       )}
                     </div>
                   )
@@ -197,10 +197,10 @@ const ModalReporteAnual = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-white/20 flex items-center justify-between bg-white/5 flex-shrink-0">
+        <div className="px-6 py-4 border-t border-gray-200/60 dark:border-white/20 flex items-center justify-between bg-gray-50/80 dark:bg-white/5 flex-shrink-0">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-lg border border-white/20 text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200"
+            className="px-5 py-2.5 rounded-lg border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
           >
             Cancelar
           </button>

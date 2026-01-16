@@ -16,7 +16,7 @@ const TabsNavegacion = ({ activeTab, setActiveTab, conteos }) => {
 
   const tabs = [
     { id: 'students', label: 'Estudiantes', icon: BookOpen, count: conteos.students },
-    { id: 'instructors', label: 'Instructores', icon: GraduationCap, count: conteos.instructors },
+    { id: 'instructors', label: 'Asesores', icon: GraduationCap, count: conteos.instructors },
     { id: 'admins', label: 'Administradores', icon: Crown, count: conteos.admins }
   ]
 

@@ -326,7 +326,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
     const emptyStars = 5 - Math.ceil(rating)
     for (let i = 0; i < emptyStars; i++) {
       stars.push(
-        <Star key={`empty-${i}`} size={16} className="text-white/30" />
+        <Star key={`empty-${i}`} size={16} className="text-gray-400 dark:text-white/30" />
       )
     }
     
@@ -343,66 +343,66 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
     
     return (
       <div className="flex flex-wrap gap-3 mb-6">
-        <div className="flex items-center gap-2 bg-blue-500/20 text-blue-400 px-3 py-2 rounded-lg text-sm font-medium border border-blue-400/30">
+        <div className="flex items-center gap-2 bg-blue-500/20 text-blue-600 dark:text-blue-400 px-3 py-2 rounded-lg text-sm font-medium border border-blue-400/30">
           <Users size={16} />
           {isEditing ? (
             <input
               type="text"
               value={currentData.modality}
               onChange={(e) => handleInputChange('modality', e.target.value)}
-              className="bg-transparent border-none outline-none text-blue-400 font-medium"
+              className="bg-transparent border-none outline-none text-blue-600 dark:text-blue-400 font-medium"
             />
           ) : (
             currentData.modality
           )}
         </div>
-        <div className="flex items-center gap-2 bg-green-500/20 text-green-400 px-3 py-2 rounded-lg text-sm font-medium border border-green-400/30">
+        <div className="flex items-center gap-2 bg-green-500/20 text-green-600 dark:text-green-400 px-3 py-2 rounded-lg text-sm font-medium border border-green-400/30">
           <Calendar size={16} />
           + {isEditing ? (
             <input
               type="text"
               value={currentData.classes}
               onChange={(e) => handleInputChange('classes', e.target.value)}
-              className="bg-transparent border-none outline-none text-green-400 font-medium w-16"
+              className="bg-transparent border-none outline-none text-green-600 dark:text-green-400 font-medium w-16"
             />
           ) : (
             currentData.classes
           )} clases
         </div>
-        <div className="flex items-center gap-2 bg-purple-500/20 text-purple-400 px-3 py-2 rounded-lg text-sm font-medium border border-purple-400/30">
+        <div className="flex items-center gap-2 bg-purple-500/20 text-purple-600 dark:text-purple-400 px-3 py-2 rounded-lg text-sm font-medium border border-purple-400/30">
           <Clock size={16} />
           {isEditing ? (
             <input
               type="text"
               value={currentData.hoursPerDay}
               onChange={(e) => handleInputChange('hoursPerDay', e.target.value)}
-              className="bg-transparent border-none outline-none text-purple-400 font-medium w-20"
+              className="bg-transparent border-none outline-none text-purple-600 dark:text-purple-400 font-medium w-20"
             />
           ) : (
             currentData.hoursPerDay
           )}
         </div>
-        <div className="flex items-center gap-2 bg-orange-500/20 text-orange-400 px-3 py-2 rounded-lg text-sm font-medium border border-orange-400/30">
+        <div className="flex items-center gap-2 bg-orange-500/20 text-orange-600 dark:text-orange-400 px-3 py-2 rounded-lg text-sm font-medium border border-orange-400/30">
           <Calendar size={16} />
           {isEditing ? (
             <input
               type="text"
               value={currentData.months}
               onChange={(e) => handleInputChange('months', e.target.value)}
-              className="bg-transparent border-none outline-none text-orange-400 font-medium w-20"
+              className="bg-transparent border-none outline-none text-orange-600 dark:text-orange-400 font-medium w-20"
             />
           ) : (
             currentData.months
           )}
         </div>
-        <div className="flex items-center gap-2 bg-pink-500/20 text-pink-400 px-3 py-2 rounded-lg text-sm font-medium border border-pink-400/30">
+        <div className="flex items-center gap-2 bg-pink-500/20 text-pink-600 dark:text-pink-400 px-3 py-2 rounded-lg text-sm font-medium border border-pink-400/30">
           <TrendingUp size={16} />
           {isEditing ? (
             <input
               type="text"
               value={currentData.performance}
               onChange={(e) => handleInputChange('performance', e.target.value)}
-              className="bg-transparent border-none outline-none text-pink-400 font-medium w-24"
+              className="bg-transparent border-none outline-none text-pink-600 dark:text-pink-400 font-medium w-24"
             />
           ) : (
             currentData.performance
@@ -417,7 +417,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
     const currentData = isEditing ? editData : courseInfo
     
     return (
-      <div className="relative bg-gray-900 rounded-2xl overflow-hidden mb-6 shadow-lg">
+      <div className="relative bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden mb-6 shadow-lg">
         <div className="aspect-video relative">
           {!isVideoPlaying ? (
             <div className="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
@@ -460,16 +460,16 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
           
           <button
             onClick={handlePlayVideo}
-            className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30 hover:bg-opacity-40 transition-all duration-300"
+            className="absolute inset-0 flex items-center justify-center bg-black/30 dark:bg-black/30 hover:bg-black/40 dark:hover:bg-black/40 transition-all duration-300"
           >
-            <div className="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+            <div className="w-16 h-16 bg-white/20 dark:bg-white/20 rounded-full flex items-center justify-center">
               <Play size={24} className="ml-1 text-white" />
             </div>
           </button>
         </div>
         
         {/* Información del instructor */}
-        <div className="p-6 bg-white/10 backdrop-blur-sm">
+        <div className="p-6 bg-white/80 dark:bg-white/10 backdrop-blur-sm border-t border-gray-200/60 dark:border-white/20">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
@@ -484,19 +484,19 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
                       type="text"
                       value={currentData.instructor.name}
                       onChange={(e) => handleInputChange('instructor.name', e.target.value)}
-                      className="bg-transparent border-none outline-none text-white font-bold text-lg"
+                      className="bg-transparent border-none outline-none text-gray-900 dark:text-white font-bold text-lg"
                     />
                     <input
                       type="text"
                       value={currentData.instructor.title}
                       onChange={(e) => handleInputChange('instructor.title', e.target.value)}
-                      className="bg-transparent border-none outline-none text-white/80 text-sm block w-full"
+                      className="bg-transparent border-none outline-none text-gray-600 dark:text-white/80 text-sm block w-full"
                     />
                   </>
                 ) : (
                   <>
-                    <h4 className="font-bold text-white">{currentData.instructor.name}</h4>
-                    <p className="text-sm text-white/80">{currentData.instructor.title}</p>
+                    <h4 className="font-bold text-gray-900 dark:text-white">{currentData.instructor.name}</h4>
+                    <p className="text-sm text-gray-600 dark:text-white/80">{currentData.instructor.title}</p>
                   </>
                 )}
               </div>
@@ -507,8 +507,8 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
                 onClick={handleLike}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 ${
                   isLiked 
-                    ? 'bg-red-500/20 text-red-400 border border-red-400/30' 
-                    : 'bg-white/10 text-white/80 hover:bg-white/20 border border-white/20'
+                    ? 'bg-red-500/20 text-red-600 dark:text-red-400 border border-red-400/30' 
+                    : 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-white/80 hover:bg-gray-200 dark:hover:bg-white/20 border border-gray-200/60 dark:border-white/20'
                 }`}
               >
                 <Heart size={16} className={isLiked ? 'fill-current' : ''} />
@@ -517,7 +517,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
               
               <button
                 onClick={handleShare}
-                className="flex items-center gap-2 px-4 py-2 bg-white/10 text-white/80 rounded-lg hover:bg-white/20 transition-all duration-200 border border-white/20"
+                className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-white/80 rounded-lg hover:bg-gray-200 dark:hover:bg-white/20 transition-all duration-200 border border-gray-200/60 dark:border-white/20"
               >
                 <Share2 size={16} />
                 <span className="text-sm font-medium">Compartir</span>
@@ -532,7 +532,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
   // Componente para las pestañas de contenido
   const ContentTabs = () => (
     <div className="mb-8">
-      <div className="flex space-x-1 bg-white/10 backdrop-blur-sm p-1 rounded-xl border border-white/20">
+      <div className="flex space-x-1 bg-gray-100 dark:bg-white/10 backdrop-blur-sm p-1 rounded-xl border border-gray-200/60 dark:border-white/20">
         {[
           { id: 'descripcion', label: 'Descripción' },
           { id: 'aprenderas', label: 'Aprenderás a' },
@@ -543,8 +543,8 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 py-3 px-4 rounded-lg font-medium text-sm transition-all duration-200 ${
               activeTab === tab.id
-                ? 'bg-white/20 text-white shadow-sm backdrop-blur-sm'
-                : 'text-white/70 hover:text-white'
+                ? 'bg-white dark:bg-white/20 text-purple-600 dark:text-white shadow-sm backdrop-blur-sm'
+                : 'text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
             {tab.label}
@@ -566,47 +566,47 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
               <textarea
                 value={currentData.description}
                 onChange={(e) => handleInputChange('description', e.target.value)}
-                className="w-full p-4 border border-white/30 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-white bg-white/10 backdrop-blur-sm"
+                className="w-full p-4 border border-gray-200/60 dark:border-white/30 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent text-gray-900 dark:text-white bg-gray-50 dark:bg-white/10 backdrop-blur-sm"
                 rows={4}
               />
             ) : (
-              <p className="text-white/90 leading-relaxed">
+              <p className="text-gray-700 dark:text-white/90 leading-relaxed">
                 {currentData.description}
               </p>
             )}
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <h4 className="font-bold text-white">Características del curso:</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white">Características del curso:</h4>
                 <ul className="space-y-2">
                   <li className="flex items-center gap-3">
-                    <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                    <span className="text-white/80">Acceso de por vida</span>
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                    <span className="text-gray-600 dark:text-white/80">Acceso de por vida</span>
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                    <span className="text-white/80">Certificado digital</span>
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                    <span className="text-gray-600 dark:text-white/80">Certificado digital</span>
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                    <span className="text-white/80">Soporte 24/7</span>
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                    <span className="text-gray-600 dark:text-white/80">Soporte 24/7</span>
                   </li>
                 </ul>
               </div>
               <div className="space-y-4">
-                <h4 className="font-bold text-white">Incluye:</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white">Incluye:</h4>
                 <ul className="space-y-2">
                   <li className="flex items-center gap-3">
-                    <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                    <span className="text-white/80">Material descargable</span>
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                    <span className="text-gray-600 dark:text-white/80">Material descargable</span>
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                    <span className="text-white/80">Ejercicios prácticos</span>
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                    <span className="text-gray-600 dark:text-white/80">Ejercicios prácticos</span>
                   </li>
                   <li className="flex items-center gap-3">
-                    <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                    <span className="text-white/80">Actualizaciones gratuitas</span>
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                    <span className="text-gray-600 dark:text-white/80">Actualizaciones gratuitas</span>
                   </li>
                 </ul>
               </div>
@@ -617,31 +617,31 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
       case 'aprenderas':
         return (
           <div className="space-y-4">
-            <p className="text-white/90 mb-6">
+            <p className="text-gray-700 dark:text-white/90 mb-6">
               Al finalizar este curso, habrás desarrollado las siguientes competencias:
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {currentData.learningOutcomes.map((outcome, index) => (
-                <div key={index} className="flex items-start gap-3 p-4 bg-purple-500/20 rounded-lg border border-purple-400/30">
-                  <CheckCircle size={20} className="text-purple-400 flex-shrink-0 mt-0.5" />
+                <div key={index} className="flex items-start gap-3 p-4 bg-purple-100 dark:bg-purple-500/20 rounded-lg border border-purple-300 dark:border-purple-400/30">
+                  <CheckCircle size={20} className="text-purple-600 dark:text-purple-400 flex-shrink-0 mt-0.5" />
                   {isEditing ? (
                     <div className="flex-1 flex items-center gap-2">
                       <input
                         type="text"
                         value={outcome}
                         onChange={(e) => handleArrayChange('learningOutcomes', index, e.target.value)}
-                        className="flex-1 bg-transparent border-none outline-none text-white font-medium"
+                        className="flex-1 bg-transparent border-none outline-none text-gray-900 dark:text-white font-medium"
                       />
                       <button
                         onClick={() => removeArrayItem('learningOutcomes', index)}
-                        className="text-red-400 hover:text-red-300 p-1"
+                        className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 p-1"
                       >
                         <X size={16} />
                       </button>
                     </div>
                   ) : (
-                    <span className="text-white font-medium">{outcome}</span>
+                    <span className="text-gray-900 dark:text-white font-medium">{outcome}</span>
                   )}
                 </div>
               ))}
@@ -650,7 +650,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
             {isEditing && (
               <button
                 onClick={() => addArrayItem('learningOutcomes', 'Nueva competencia')}
-                className="flex items-center gap-2 px-4 py-2 bg-purple-500/20 text-purple-400 rounded-lg hover:bg-purple-500/30 transition-colors border border-purple-400/30"
+                className="flex items-center gap-2 px-4 py-2 bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg hover:bg-purple-200 dark:hover:bg-purple-500/30 transition-colors border border-purple-300 dark:border-purple-400/30"
               >
                 <Plus size={16} />
                 Agregar competencia
@@ -662,13 +662,13 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
       case 'areas':
         return (
           <div className="space-y-6">
-            <p className="text-white/90 mb-6">
+            <p className="text-gray-700 dark:text-white/90 mb-6">
               Este curso cubre las siguientes áreas de conocimiento y desarrollo:
             </p>
             
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {currentData.teachingAreas.map((area, index) => (
-                <div key={index} className="bg-gradient-to-br from-blue-500/20 to-purple-500/20 p-4 rounded-lg text-center border border-blue-400/30">
+                <div key={index} className="bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-500/20 dark:to-purple-500/20 p-4 rounded-lg text-center border border-blue-300 dark:border-blue-400/30">
                   <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-2">
                     <span className="text-white font-bold text-sm">{index + 1}</span>
                   </div>
@@ -678,17 +678,17 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
                         type="text"
                         value={area}
                         onChange={(e) => handleArrayChange('teachingAreas', index, e.target.value)}
-                        className="flex-1 bg-transparent border-none outline-none text-sm font-medium text-white text-center"
+                        className="flex-1 bg-transparent border-none outline-none text-sm font-medium text-gray-900 dark:text-white text-center"
                       />
                       <button
                         onClick={() => removeArrayItem('teachingAreas', index)}
-                        className="text-red-400 hover:text-red-300 p-1"
+                        className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 p-1"
                       >
                         <X size={14} />
                       </button>
                     </div>
                   ) : (
-                    <span className="text-sm font-medium text-white">{area}</span>
+                    <span className="text-sm font-medium text-gray-900 dark:text-white">{area}</span>
                   )}
                 </div>
               ))}
@@ -697,7 +697,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
             {isEditing && (
               <button
                 onClick={() => addArrayItem('teachingAreas', 'Nueva área')}
-                className="flex items-center gap-2 px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-colors border border-blue-400/30"
+                className="flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-500/30 transition-colors border border-blue-300 dark:border-blue-400/30"
               >
                 <Plus size={16} />
                 Agregar área
@@ -718,55 +718,55 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
     return (
       <div className="space-y-6">
         {/* Precios */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-6 shadow-lg">
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
           <div className="text-center mb-6">
             {isEditing ? (
               <input
                 type="text"
                 value={currentData.period}
                 onChange={(e) => handleInputChange('period', e.target.value)}
-                className="text-lg font-bold text-white mb-2 bg-transparent border-none outline-none text-center w-full drop-shadow-sm"
+                className="text-lg font-bold text-gray-900 dark:text-white mb-2 bg-transparent border-none outline-none text-center w-full drop-shadow-sm"
               />
             ) : (
-              <h3 className="text-lg font-bold text-white mb-2 drop-shadow-sm">{currentData.period}</h3>
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 drop-shadow-sm">{currentData.period}</h3>
             )}
-             <p className="text-sm text-white/80 mb-4 drop-shadow-sm">Incluye los 3 niveles completos</p>
+             <p className="text-sm text-gray-600 dark:text-white/80 mb-4 drop-shadow-sm">Incluye los 3 niveles completos</p>
              <div className="flex items-center justify-center gap-3 mb-2">
                {isEditing ? (
                  <div className="flex items-center gap-2">
-                   <span className="text-white/60">$</span>
+                   <span className="text-gray-600 dark:text-white/60">$</span>
                    <input
                      type="number"
                      value={currentData.price}
                      onChange={(e) => handleInputChange('price', parseInt(e.target.value) || 0)}
-                     className="text-3xl font-bold text-white bg-transparent border-none outline-none text-center w-24 drop-shadow-sm"
+                     className="text-3xl font-bold text-gray-900 dark:text-white bg-transparent border-none outline-none text-center w-24 drop-shadow-sm"
                    />
-                   <span className="text-white/60">$</span>
+                   <span className="text-gray-600 dark:text-white/60">$</span>
                    <input
                      type="number"
                      value={currentData.originalPrice}
                      onChange={(e) => handleInputChange('originalPrice', parseInt(e.target.value) || 0)}
-                     className="text-lg text-white/60 line-through bg-transparent border-none outline-none text-center w-20 drop-shadow-sm"
+                     className="text-lg text-gray-600 dark:text-white/60 line-through bg-transparent border-none outline-none text-center w-20 drop-shadow-sm"
                    />
                    <input
                      type="number"
                      value={currentData.discount}
                      onChange={(e) => handleInputChange('discount', parseInt(e.target.value) || 0)}
-                     className="text-sm bg-red-500/20 text-red-400 px-2 py-1 rounded-full font-bold text-center w-12 border border-red-400/30"
+                     className="text-sm bg-red-500/20 text-red-600 dark:text-red-400 px-2 py-1 rounded-full font-bold text-center w-12 border border-red-400/30"
                    />
-                   <span className="text-sm text-white/60">%</span>
+                   <span className="text-sm text-gray-600 dark:text-white/60">%</span>
                  </div>
                ) : (
                  <div className="flex items-center gap-3">
-                   <span className="text-3xl font-bold text-white drop-shadow-sm">${currentData.price}</span>
-                   <span className="text-lg text-white/60 line-through drop-shadow-sm">${currentData.originalPrice}</span>
-                   <span className="text-sm bg-red-500/20 text-red-400 px-2 py-1 rounded-full font-bold border border-red-400/30">
+                   <span className="text-3xl font-bold text-gray-900 dark:text-white drop-shadow-sm">${currentData.price}</span>
+                   <span className="text-lg text-gray-600 dark:text-white/60 line-through drop-shadow-sm">${currentData.originalPrice}</span>
+                   <span className="text-sm bg-red-500/20 text-red-600 dark:text-red-400 px-2 py-1 rounded-full font-bold border border-red-400/30">
                      -{currentData.discount}%
                    </span>
                  </div>
                )}
              </div>
-             <p className="text-white/80 text-sm drop-shadow-sm">Pago único, acceso de por vida</p>
+             <p className="text-gray-600 dark:text-white/80 text-sm drop-shadow-sm">Pago único, acceso de por vida</p>
           </div>
           
           {/* Botón de compra principal */}
@@ -777,26 +777,26 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
           {/* Botón para ver planes individuales */}
           <button
             onClick={() => setShowPricingPlans(true)}
-            className="w-full py-3 bg-white/10 text-white/80 rounded-xl font-medium hover:bg-white/20 transition-all duration-300 border border-white/20"
+            className="w-full py-3 bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-white/80 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-white/20 transition-all duration-300 border border-gray-200/60 dark:border-white/20"
           >
             Ver Planes Individuales
           </button>
           
           {/* Características */}
           <div className="mt-6 space-y-3">
-            <h4 className="font-semibold text-white mb-3">Incluye:</h4>
+            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Incluye:</h4>
             {currentData.features.map((feature, index) => (
               <div key={index} className="flex items-center gap-3">
-                <CheckCircle size={16} className="text-green-400 flex-shrink-0" />
-                <span className="text-white/80 text-sm">{feature}</span>
+                <CheckCircle size={16} className="text-green-600 dark:text-green-400 flex-shrink-0" />
+                <span className="text-gray-600 dark:text-white/80 text-sm">{feature}</span>
               </div>
             ))}
           </div>
         </div>
         
         {/* Información del instructor */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-6 shadow-lg">
-          <h4 className="font-semibold text-white mb-4">Sobre el instructor</h4>
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Sobre el instructor</h4>
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center flex-shrink-0">
               <span className="text-white font-bold text-lg">
@@ -804,11 +804,11 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
               </span>
             </div>
             <div className="flex-1">
-              <h5 className="font-semibold text-white mb-1">{currentData.instructor.name}</h5>
-              <p className="text-white/80 text-sm mb-2">{currentData.instructor.title}</p>
-              <div className="flex items-center gap-4 text-sm text-white/70">
+              <h5 className="font-semibold text-gray-900 dark:text-white mb-1">{currentData.instructor.name}</h5>
+              <p className="text-gray-600 dark:text-white/80 text-sm mb-2">{currentData.instructor.title}</p>
+              <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-white/70">
                 <div className="flex items-center gap-1">
-                  <Star size={14} className="text-yellow-400" />
+                  <Star size={14} className="text-yellow-600 dark:text-yellow-400" />
                   <span>{currentData.instructor.rating}</span>
                 </div>
                 <div className="flex items-center gap-1">
@@ -828,30 +828,15 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
   // ========================================
   
   return (
-    <div className="min-h-screen relative overflow-hidden" style={{background: '#1e081d'}}>
-      {/* Efectos de fondo */}
-      <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tr from-[#a82ba0]/20 via-transparent to-[#e9d1e6]/10 pointer-events-none"></div>
-      
-      {/* Partículas flotantes */}
-      <div className="fixed top-20 left-20 w-4 h-4 bg-purple-400/40 rounded-full kelumy-float pointer-events-none"></div>
-      <div className="fixed top-40 right-32 w-6 h-6 bg-pink-400/50 rounded-full kelumy-pulse delay-1000 pointer-events-none"></div>
-      <div className="fixed bottom-32 left-40 w-3 h-3 bg-purple-300/60 rounded-full kelumy-float delay-2000 pointer-events-none"></div>
-      <div className="fixed bottom-20 right-20 w-5 h-5 bg-pink-300/45 rounded-full kelumy-pulse delay-500 pointer-events-none"></div>
-      <div className="fixed top-60 left-1/3 w-2 h-2 bg-purple-500/50 rounded-full kelumy-float delay-700 pointer-events-none"></div>
-      <div className="fixed bottom-40 right-1/3 w-4 h-4 bg-pink-500/40 rounded-full kelumy-pulse delay-300 pointer-events-none"></div>
-      <div className="fixed top-1/2 left-10 w-3 h-3 bg-purple-400/55 rounded-full kelumy-float delay-1200 pointer-events-none"></div>
-      <div className="fixed bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800 pointer-events-none"></div>
-      
+    <div className="min-h-screen relative overflow-hidden">
       <div className="relative z-10">
         {/* Header con navegación */}
-        <div className="bg-white/10 backdrop-blur-xl border-b border-white/20 px-6 py-4">
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/20 px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
                 onClick={onBack}
-                className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-gray-600 dark:text-white/80 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 <ArrowLeft size={20} />
                 <span className="font-medium">Volver a la lista</span>
@@ -861,14 +846,14 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
             <div className="flex items-center gap-3">
               <button 
                 onClick={handleSettings}
-                className="p-2 text-white/60 hover:text-white hover:bg-white/20 rounded-lg transition-colors"
+                className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-colors"
                 title="Configuración avanzada"
               >
                 <Settings size={20} />
               </button>
               <button 
                 onClick={handlePreview}
-                className="p-2 text-white/60 hover:text-white hover:bg-white/20 rounded-lg transition-colors"
+                className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-colors"
                 title="Vista previa del curso"
               >
                 <Eye size={20} />
@@ -879,13 +864,13 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
                 <button
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="p-2 text-green-400 hover:text-green-300 hover:bg-green-500/20 rounded-lg transition-colors disabled:opacity-50"
+                  className="p-2 text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 hover:bg-green-500/20 rounded-lg transition-colors disabled:opacity-50"
                 >
                   {isSaving ? <Loader2 size={20} className="animate-spin" /> : <Save size={20} />}
                 </button>
                 <button
                   onClick={handleCancel}
-                  className="p-2 text-red-400 hover:text-red-300 hover:bg-red-500/20 rounded-lg transition-colors"
+                  className="p-2 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-500/20 rounded-lg transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -893,7 +878,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
             ) : (
               <button
                 onClick={handleEdit}
-                className="p-2 text-blue-400 hover:text-blue-300 hover:bg-blue-500/20 rounded-lg transition-colors"
+                className="p-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-500/20 rounded-lg transition-colors"
               >
                 <Edit size={20} />
               </button>
@@ -909,16 +894,16 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
             <div className="lg:col-span-2 space-y-8">
               
               {/* Título del curso */}
-              <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-6 shadow-lg">
+              <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
                 {isEditing ? (
                   <input
                     type="text"
                     value={isEditing ? editData.title : courseInfo.title}
                     onChange={(e) => handleInputChange('title', e.target.value)}
-                    className="text-3xl font-bold text-white bg-transparent border-none outline-none w-full drop-shadow-sm"
+                    className="text-3xl font-bold text-gray-900 dark:text-white bg-transparent border-none outline-none w-full drop-shadow-sm"
                   />
                 ) : (
-                  <h1 className="text-3xl font-bold text-white drop-shadow-sm">{courseInfo.title}</h1>
+                  <h1 className="text-3xl font-bold text-gray-900 dark:text-white drop-shadow-sm">{courseInfo.title}</h1>
                 )}
               </div>
               
@@ -932,7 +917,7 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
               <ContentTabs />
               
               {/* Contenido de las pestañas */}
-              <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-8 shadow-lg">
+              <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-8 shadow-lg">
                 <TabContent />
               </div>
             </div>
@@ -948,20 +933,16 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
       {/* Modal de planes individuales */}
       {showPricingPlans && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden animate-fade-in z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          className="fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md overflow-hidden animate-fade-in z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
         >
-          <div className="bg-white/10 backdrop-blur-2xl rounded-3xl shadow-2xl w-[95vw] sm:w-full max-w-6xl my-4 sm:my-8 max-h-[90vh] sm:max-h-[85vh] flex flex-col animate-scale-in border border-white/30 relative overflow-hidden scrollbar-hide">
-            {/* Efectos de fondo líquido */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#e9d1e6]/20 via-transparent to-[#d0008b]/20"></div>
-            <div className="absolute inset-0 bg-gradient-to-tl from-[#a82ba0]/10 via-transparent to-[#e9d1e6]/15"></div>
-            
+          <div className="bg-white/80 dark:bg-[#1e081d] backdrop-blur-2xl rounded-3xl shadow-2xl dark:shadow-black/50 w-[calc(100vw-80px)] sm:w-[calc(100vw-120px)] lg:w-[calc(100vw-320px)] xl:w-[calc(100vw-352px)] max-w-6xl my-4 sm:my-8 max-h-[90vh] sm:max-h-[85vh] flex flex-col animate-scale-in border border-gray-200/60 dark:border-white/30 relative overflow-hidden scrollbar-hide">
             {/* Header del modal */}
-            <div className="sticky top-0 bg-white/10 backdrop-blur-xl border-b border-white/20 p-4 sm:p-6 rounded-t-3xl flex-shrink-0">
+            <div className="sticky top-0 bg-white/80 dark:bg-white/10 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/20 p-4 sm:p-6 rounded-t-3xl flex-shrink-0">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold text-white drop-shadow-lg">Planes Individuales</h2>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white drop-shadow-lg">Planes Individuales</h2>
                 <button
                   onClick={() => setShowPricingPlans(false)}
-                  className="p-2 text-white/60 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300 hover:scale-110 hover:rotate-90 group"
+                  className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-all duration-300 hover:scale-110 hover:rotate-90 group"
                 >
                   <X size={24} className="transition-transform duration-300 group-hover:scale-110" />
                 </button>
@@ -978,21 +959,21 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
                       {/* Badge de recomendado */}
                       {isRecommended && (
                         <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-20">
-                          <div className="bg-white/10 backdrop-blur-2xl text-white px-6 py-2 rounded-full text-sm font-bold shadow-2xl border border-white/40">
+                          <div className="bg-white/80 dark:bg-white/10 backdrop-blur-2xl text-gray-900 dark:text-white px-6 py-2 rounded-full text-sm font-bold shadow-2xl border border-gray-200/60 dark:border-white/40">
                             Más Popular
                           </div>
                         </div>
                       )}
                       
-                      <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-6 shadow-lg hover:bg-white/15 hover:shadow-2xl transition-all duration-300 h-full">
+                      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg hover:bg-white/90 dark:hover:bg-white/15 hover:shadow-2xl transition-all duration-300 h-full">
                         <div className="text-center mb-6">
-                          <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">{plan.name}</h3>
-                          <p className="text-white/80 text-sm mb-4 drop-shadow-sm">{plan.description}</p>
+                          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 drop-shadow-sm">{plan.name}</h3>
+                          <p className="text-gray-600 dark:text-white/80 text-sm mb-4 drop-shadow-sm">{plan.description}</p>
                           
                           <div className="flex items-center justify-center gap-2 mb-4">
-                            <span className="text-3xl font-bold text-white drop-shadow-sm">${plan.price}</span>
-                            <span className="text-lg text-white/60 line-through drop-shadow-sm">${plan.originalPrice}</span>
-                            <span className="bg-green-500/20 text-green-500 px-2 py-1 rounded-full text-xs font-bold border border-red-500/30">
+                            <span className="text-3xl font-bold text-gray-900 dark:text-white drop-shadow-sm">${plan.price}</span>
+                            <span className="text-lg text-gray-600 dark:text-white/60 line-through drop-shadow-sm">${plan.originalPrice}</span>
+                            <span className="bg-red-500/20 text-red-600 dark:text-red-400 px-2 py-1 rounded-full text-xs font-bold border border-red-500/30">
                               -{plan.discount}%
                             </span>
                           </div>
@@ -1001,8 +982,8 @@ const VistaInfoCurso = ({ course, onBack, onEdit }) => {
                         <div className="space-y-3 mb-6">
                           {plan.features.map((feature, featureIndex) => (
                             <div key={featureIndex} className="flex items-start gap-3">
-                              <CheckCircle size={16} className="text-green-400 mt-0.5 flex-shrink-0" />
-                              <span className="text-white/90 text-sm">{feature}</span>
+                              <CheckCircle size={16} className="text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
+                              <span className="text-gray-700 dark:text-white/90 text-sm">{feature}</span>
                             </div>
                           ))}
                         </div>

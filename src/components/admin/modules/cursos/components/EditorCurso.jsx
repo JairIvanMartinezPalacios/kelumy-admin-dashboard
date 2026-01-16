@@ -2,8 +2,8 @@
 // IMPORTS - Importaciones de dependencias
 // ========================================
 
-// Importa React y el hook useState para manejo de estado del componente
-import React, { useState } from 'react'
+// Importa React y los hooks useState y useEffect para manejo de estado del componente
+import React, { useState, useEffect, useMemo } from 'react'
 
 // Importa iconos de la librería Lucide React para la interfaz de usuario
 import {
@@ -87,6 +87,76 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
   const [newTag, setNewTag] = useState('')
   
   // ========================================
+  // CONSTANTES - Subcategorías por categoría
+  // ========================================
+  
+  // Definición de subcategorías para cada categoría principal (5 subcategorías por categoría)
+  const subcategoriasPorCategoria = {
+    ciencia: [
+      { value: 'fisica', label: 'Física' },
+      { value: 'quimica', label: 'Química' },
+      { value: 'biologia', label: 'Biología' },
+      { value: 'matematicas', label: 'Matemáticas' },
+      { value: 'ciencias-ambientales', label: 'Ciencias Ambientales' }
+    ],
+    tecnologia: [
+      { value: 'desarrollo-web', label: 'Desarrollo Web' },
+      { value: 'desarrollo-movil', label: 'Desarrollo Móvil' },
+      { value: 'desarrollo-juegos', label: 'Desarrollo de Juegos' },
+      { value: 'inteligencia-artificial', label: 'Inteligencia Artificial' },
+      { value: 'robotica', label: 'Robótica' }
+    ],
+    educacion: [
+      { value: 'pedagogia', label: 'Pedagogía' },
+      { value: 'metodologias-ensenanza', label: 'Metodologías de Enseñanza' },
+      { value: 'tecnologia-educativa', label: 'Tecnología Educativa' },
+      { value: 'diseno-curricular', label: 'Diseño Curricular' },
+      { value: 'evaluacion-educativa', label: 'Evaluación Educativa' }
+    ],
+    idiomas: [
+      { value: 'ingles', label: 'Inglés' },
+      { value: 'espanol', label: 'Español' }
+    ]
+  }
+  
+  // Obtener las subcategorías disponibles según la categoría seleccionada
+  const subcategoriasDisponibles = useMemo(() => {
+    return formData.category ? (subcategoriasPorCategoria[formData.category] || []) : []
+  }, [formData.category])
+  
+  // ========================================
+  // EFECTOS
+  // ========================================
+  
+  // Limpiar subcategoría cuando cambia la categoría
+  useEffect(() => {
+    if (!formData.category) {
+      // Si no hay categoría seleccionada, limpiar subcategoría
+      setFormData(prev => {
+        if (prev.subcategory) {
+          return {
+            ...prev,
+            subcategory: ''
+          }
+        }
+        return prev
+      })
+    } else {
+      // Si la subcategoría actual no pertenece a la nueva categoría, limpiarla
+      const subcategoriasValidas = subcategoriasPorCategoria[formData.category] || []
+      const subcategoriaValida = subcategoriasValidas.some(sub => sub.value === formData.subcategory)
+      
+      if (!subcategoriaValida && formData.subcategory) {
+        setFormData(prev => ({
+          ...prev,
+          subcategory: ''
+        }))
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formData.category])
+  
+  // ========================================
   // FUNCIONES AUXILIARES - Lógica de negocio
   // ========================================
   
@@ -166,8 +236,8 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
   // Componente para el paso de información básica
   const BasicInfoStep = () => (
     <div className="space-y-6">
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
           <BookOpen size={20} />
           Información Básica del Curso
         </h3>
@@ -176,7 +246,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           {/* Título y subtítulo */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Título del Curso *
               </label>
               <input
@@ -184,18 +254,18 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                 name="title"
                 value={formData.title}
                 onChange={handleInputChange}
-                className={`w-full px-4 py-3 bg-white/10 backdrop-blur-sm border rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 ${
-                  errors.title ? 'border-red-500' : 'border-white/30'
+                className={`w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 ${
+                  errors.title ? 'border-red-500' : 'border-gray-200/60 dark:border-white/30'
                 }`}
                 placeholder="Ej: React desde Cero hasta Experto"
               />
               {errors.title && (
-                <p className="mt-1 text-sm text-red-400">{errors.title}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.title}</p>
               )}
             </div>
             
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Subtítulo *
               </label>
               <input
@@ -203,20 +273,20 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                 name="subtitle"
                 value={formData.subtitle}
                 onChange={handleInputChange}
-                className={`w-full px-4 py-3 bg-white/10 backdrop-blur-sm border rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 ${
-                  errors.subtitle ? 'border-red-500' : 'border-white/30'
+                className={`w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 ${
+                  errors.subtitle ? 'border-red-500' : 'border-gray-200/60 dark:border-white/30'
                 }`}
                 placeholder="Una descripción corta y atractiva del curso"
               />
               {errors.subtitle && (
-                <p className="mt-1 text-sm text-red-400">{errors.subtitle}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.subtitle}</p>
               )}
             </div>
           </div>
           
           {/* Descripción */}
           <div>
-            <label className="block text-sm font-medium text-white/90 mb-2">
+            <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
               Descripción Completa *
             </label>
             <textarea
@@ -224,57 +294,63 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
               value={formData.description}
               onChange={handleInputChange}
               rows={6}
-              className={`w-full px-4 py-3 bg-white/10 backdrop-blur-sm border rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 ${
-                errors.description ? 'border-red-500' : 'border-white/30'
+              className={`w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 ${
+                errors.description ? 'border-red-500' : 'border-gray-200/60 dark:border-white/30'
               }`}
               placeholder="Describe detalladamente qué aprenderán los estudiantes en este curso..."
             />
             {errors.description && (
-                <p className="mt-1 text-sm text-red-400">{errors.description}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.description}</p>
             )}
           </div>
           
           {/* Categoría y subcategoría */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Categoría Principal
               </label>
               <select
                 name="category"
                 value={formData.category}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+                className="w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 [&>option]:bg-gray-50 [&>option]:text-gray-900 dark:[&>option]:bg-gray-800 dark:[&>option]:text-white"
+                style={{ color: 'inherit' }}
               >
-                <option value="">Seleccionar categoría</option>
-                <option value="programming">Programación</option>
-                <option value="design">Diseño</option>
-                <option value="business">Negocios</option>
-                <option value="marketing">Marketing</option>
-                <option value="data">Ciencia de Datos</option>
-                <option value="languages">Idiomas</option>
-                <option value="other">Otro</option>
+                <option value="" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Seleccionar categoría</option>
+                <option value="ciencia" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Ciencia</option>
+                <option value="tecnologia" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Tecnología</option>
+                <option value="educacion" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Educación</option>
+                <option value="idiomas" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Idiomas</option>
               </select>
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Subcategoría
               </label>
               <select
                 name="subcategory"
                 value={formData.subcategory}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+                disabled={!formData.category}
+                className={`w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 [&>option]:bg-gray-50 [&>option]:text-gray-900 dark:[&>option]:bg-gray-800 dark:[&>option]:text-white ${
+                  !formData.category ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
+                style={{ color: 'inherit' }}
               >
-                <option value="">Seleccionar subcategoría</option>
-                <option value="web-development">Desarrollo Web</option>
-                <option value="mobile-development">Desarrollo Móvil</option>
-                <option value="game-development">Desarrollo de Juegos</option>
-                <option value="ui-design">Diseño UI/UX</option>
-                <option value="graphic-design">Diseño Gráfico</option>
-                <option value="digital-marketing">Marketing Digital</option>
-                <option value="data-analysis">Análisis de Datos</option>
+                <option value="" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>
+                  {formData.category ? 'Seleccionar subcategoría' : 'Selecciona primero una categoría'}
+                </option>
+                {subcategoriasDisponibles.map((subcategoria) => (
+                  <option 
+                    key={subcategoria.value} 
+                    value={subcategoria.value}
+                    style={{ backgroundColor: '#1f2937', color: '#ffffff' }}
+                  >
+                    {subcategoria.label}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -282,24 +358,25 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           {/* Nivel e instructor */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Nivel del Curso
               </label>
               <select
                 name="level"
                 value={formData.level}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+                className="w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 [&>option]:bg-gray-50 [&>option]:text-gray-900 dark:[&>option]:bg-gray-800 dark:[&>option]:text-white"
+                style={{ color: 'inherit' }}
               >
-                <option value="beginner">Principiante</option>
-                <option value="intermediate">Intermedio</option>
-                <option value="advanced">Avanzado</option>
-                <option value="expert">Experto</option>
+                <option value="beginner" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Principiante</option>
+                <option value="intermediate" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Intermedio</option>
+                <option value="advanced" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Avanzado</option>
+                <option value="professional" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Profesional</option>
               </select>
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Instructor *
               </label>
               <input
@@ -307,13 +384,13 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                 name="instructor"
                 value={formData.instructor}
                 onChange={handleInputChange}
-                className={`w-full px-4 py-3 bg-white/10 backdrop-blur-sm border rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 ${
-                  errors.instructor ? 'border-red-500' : 'border-white/30'
+                className={`w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 ${
+                  errors.instructor ? 'border-red-500' : 'border-gray-200/60 dark:border-white/30'
                 }`}
                 placeholder="Nombre del instructor"
               />
               {errors.instructor && (
-                <p className="mt-1 text-sm text-red-400">{errors.instructor}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.instructor}</p>
               )}
             </div>
           </div>
@@ -321,7 +398,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           {/* Duración e idioma */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Duración Estimada (horas)
               </label>
               <input
@@ -329,25 +406,24 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                 name="duration"
                 value={formData.duration}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+                className="w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50"
                 placeholder="Ej: 45"
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Idioma del Curso
               </label>
               <select
                 name="language"
                 value={formData.language}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+                className="w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 [&>option]:bg-gray-50 [&>option]:text-gray-900 dark:[&>option]:bg-gray-800 dark:[&>option]:text-white"
+                style={{ color: 'inherit' }}
               >
-                <option value="es">Español</option>
-                <option value="en">Inglés</option>
-                <option value="pt">Portugués</option>
-                <option value="fr">Francés</option>
+                <option value="es" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Español</option>
+                <option value="en" style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>Inglés</option>
               </select>
             </div>
           </div>
@@ -360,14 +436,14 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
   const MediaStep = () => (
     <div className="space-y-6">
       {/* Imagen de portada */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
           <Image size={20} />
           Imagen de Portada
         </h3>
         
         <div className="flex items-center gap-6">
-          <div className="w-48 h-32 bg-white/5 backdrop-blur-sm rounded-xl border-2 border-dashed border-white/30 flex items-center justify-center overflow-hidden">
+          <div className="w-48 h-32 bg-gray-50 dark:bg-white/5 backdrop-blur-sm rounded-xl border-2 border-dashed border-gray-300 dark:border-white/30 flex items-center justify-center overflow-hidden">
             {imagePreview ? (
               <img
                 src={imagePreview}
@@ -392,12 +468,12 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
             />
             <label
               htmlFor="coverImage"
-              className="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-gray-100 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2 cursor-pointer"
             >
               <Upload size={16} />
               Subir Imagen
             </label>
-            <p className="text-xs text-white/60 mt-2">
+            <p className="text-xs text-gray-600 dark:text-white/60 mt-2">
               Recomendado: 1280x720px, JPG o PNG<br />
               Máximo 2MB
             </p>
@@ -406,21 +482,21 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
       </div>
       
       {/* Video de presentación */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
           <Play size={20} />
           Video de Presentación
         </h3>
         
         <div className="space-y-4">
-          <div className="border-2 border-dashed border-white/30 rounded-xl p-8 text-center bg-white/5 backdrop-blur-sm">
-            <Play size={48} className="text-white/60 mx-auto mb-4" />
-            <p className="text-white/80 mb-4">Sube un video de presentación del curso</p>
-            <button className="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2 mx-auto">
+          <div className="border-2 border-dashed border-gray-300 dark:border-white/30 rounded-xl p-8 text-center bg-gray-50 dark:bg-white/5 backdrop-blur-sm">
+            <Play size={48} className="text-gray-500 dark:text-white/60 mx-auto mb-4" />
+            <p className="text-gray-700 dark:text-white/80 mb-4">Sube un video de presentación del curso</p>
+            <button className="px-4 py-2 bg-gray-100 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2 mx-auto">
               <Upload size={16} />
               Subir Video
             </button>
-            <p className="text-xs text-white/60 mt-2">
+            <p className="text-xs text-gray-600 dark:text-white/60 mt-2">
               Máximo 2 minutos, MP4 o MOV
             </p>
           </div>
@@ -438,19 +514,19 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
     return (
       <div className="space-y-6">
         {/* Configuración de Precios */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-2 drop-shadow-sm">
-            <DollarSign size={20} className="text-purple-400" />
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2 drop-shadow-sm">
+            <DollarSign size={20} className="text-purple-600 dark:text-purple-400" />
             Configuración de Precios
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Precio de Venta ($) *
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60">$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-white/60">$</span>
                 <input
                   type="number"
                   name="price"
@@ -458,24 +534,24 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   onChange={handleInputChange}
                   min="0"
                   step="0.01"
-                  className={`w-full pl-8 pr-4 py-3 bg-white/10 backdrop-blur-sm border rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 ${
-                    errors.price ? 'border-red-500' : 'border-white/30'
+                  className={`w-full pl-8 pr-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 ${
+                    errors.price ? 'border-red-500' : 'border-gray-200/60 dark:border-white/30'
                   }`}
                   placeholder="0.00"
                 />
               </div>
               {errors.price && (
-                <p className="mt-1 text-sm text-red-400">{errors.price}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.price}</p>
               )}
-              <p className="mt-2 text-xs text-white/50">Precio que pagarán los estudiantes</p>
+              <p className="mt-2 text-xs text-gray-500 dark:text-white/50">Precio que pagarán los estudiantes</p>
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-white/90 mb-2">
+              <label className="block text-sm font-medium text-gray-900 dark:text-white/90 mb-2">
                 Precio Original ($)
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60">$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-white/60">$</span>
                 <input
                   type="number"
                   name="originalPrice"
@@ -483,16 +559,16 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   onChange={handleInputChange}
                   min="0"
                   step="0.01"
-                  className={`w-full pl-8 pr-4 py-3 bg-white/10 backdrop-blur-sm border rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 ${
-                    errors.originalPrice ? 'border-red-500' : 'border-white/30'
+                  className={`w-full pl-8 pr-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 ${
+                    errors.originalPrice ? 'border-red-500' : 'border-gray-200/60 dark:border-white/30'
                   }`}
                   placeholder="0.00"
                 />
               </div>
               {errors.originalPrice && (
-                <p className="mt-1 text-sm text-red-400">{errors.originalPrice}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.originalPrice}</p>
               )}
-              <p className="mt-2 text-xs text-white/50">Precio original antes del descuento</p>
+              <p className="mt-2 text-xs text-gray-500 dark:text-white/50">Precio original antes del descuento</p>
             </div>
           </div>
           
@@ -502,16 +578,16 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-green-500/30 flex items-center justify-center">
-                    <Tag size={20} className="text-green-400" />
+                    <Tag size={20} className="text-green-600 dark:text-green-400" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-white">Descuento Aplicado</p>
-                    <p className="text-xs text-white/70">Ahorro para los estudiantes</p>
+                    <p className="text-sm font-medium text-gray-900 dark:text-white">Descuento Aplicado</p>
+                    <p className="text-xs text-gray-600 dark:text-white/70">Ahorro para los estudiantes</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-bold text-green-400">{discountPercentage}%</p>
-                  <p className="text-xs text-white/60">
+                  <p className="text-2xl font-bold text-green-600 dark:text-green-400">{discountPercentage}%</p>
+                  <p className="text-xs text-gray-600 dark:text-white/60">
                     ${(formData.originalPrice - formData.price).toFixed(2)} de ahorro
                   </p>
                 </div>
@@ -520,14 +596,14 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           )}
           
           {/* Vista previa del precio */}
-          <div className="mt-6 p-4 bg-white/5 border border-white/10 rounded-xl">
-            <p className="text-xs text-white/60 mb-2">Vista previa del precio:</p>
+          <div className="mt-6 p-4 bg-gray-50 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 rounded-xl">
+            <p className="text-xs text-gray-600 dark:text-white/60 mb-2">Vista previa del precio:</p>
             <div className="flex items-center gap-3">
-              <span className="text-2xl font-bold text-purple-400">${formData.price || '0.00'}</span>
+              <span className="text-2xl font-bold text-purple-600 dark:text-purple-400">${formData.price || '0.00'}</span>
               {formData.originalPrice > formData.price && (
                 <>
-                  <span className="text-lg text-white/40 line-through">${formData.originalPrice}</span>
-                  <span className="px-2 py-1 bg-red-500/20 text-red-400 text-xs rounded-full border border-red-500/30">
+                  <span className="text-lg text-gray-500 dark:text-white/40 line-through">${formData.originalPrice}</span>
+                  <span className="px-2 py-1 bg-red-500/20 text-red-600 dark:text-red-400 text-xs rounded-full border border-red-500/30">
                     -{discountPercentage}%
                   </span>
                 </>
@@ -537,21 +613,21 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
         </div>
         
         {/* Configuraciones adicionales */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-2 drop-shadow-sm">
-            <Settings size={20} className="text-purple-400" />
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6 flex items-center gap-2 drop-shadow-sm">
+            <Settings size={20} className="text-purple-600 dark:text-purple-400" />
             Configuraciones Adicionales
           </h3>
           
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <Star size={20} className="text-purple-400" />
+                  <Star size={20} className="text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-white">Curso Destacado</h4>
-                  <p className="text-sm text-white/70">Aparecerá en la sección de cursos destacados</p>
+                  <h4 className="font-medium text-gray-900 dark:text-white">Curso Destacado</h4>
+                  <p className="text-sm text-gray-600 dark:text-white/70">Aparecerá en la sección de cursos destacados</p>
                 </div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -562,18 +638,18 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   onChange={handleInputChange}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
+                <div className="w-11 h-6 bg-gray-200 dark:bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
               </label>
             </div>
             
-            <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <Globe size={20} className="text-blue-400" />
+                  <Globe size={20} className="text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-white">Curso Público</h4>
-                  <p className="text-sm text-white/70">Visible para todos los usuarios</p>
+                  <h4 className="font-medium text-gray-900 dark:text-white">Curso Público</h4>
+                  <p className="text-sm text-gray-600 dark:text-white/70">Visible para todos los usuarios</p>
                 </div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -584,18 +660,18 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   onChange={handleInputChange}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
+                <div className="w-11 h-6 bg-gray-200 dark:bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
               </label>
             </div>
             
-            <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                  <Users size={20} className="text-green-400" />
+                  <Users size={20} className="text-green-600 dark:text-green-400" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-white">Permitir Comentarios</h4>
-                  <p className="text-sm text-white/70">Los estudiantes pueden comentar en el curso</p>
+                  <h4 className="font-medium text-gray-900 dark:text-white">Permitir Comentarios</h4>
+                  <p className="text-sm text-gray-600 dark:text-white/70">Los estudiantes pueden comentar en el curso</p>
                 </div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -606,18 +682,18 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   onChange={handleInputChange}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
+                <div className="w-11 h-6 bg-gray-200 dark:bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
               </label>
             </div>
             
-            <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center">
-                  <Award size={20} className="text-yellow-400" />
+                  <Award size={20} className="text-yellow-600 dark:text-yellow-400" />
                 </div>
                 <div>
-                  <h4 className="font-medium text-white">Certificado de Finalización</h4>
-                  <p className="text-sm text-white/70">Emitir certificado al completar el curso</p>
+                  <h4 className="font-medium text-gray-900 dark:text-white">Certificado de Finalización</h4>
+                  <p className="text-sm text-gray-600 dark:text-white/70">Emitir certificado al completar el curso</p>
                 </div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
@@ -628,7 +704,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   onChange={handleInputChange}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
+                <div className="w-11 h-6 bg-gray-200 dark:bg-white/20 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-purple-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
               </label>
             </div>
           </div>
@@ -641,16 +717,16 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
   const ContentStep = () => (
     <div className="space-y-6">
       {/* Requisitos previos */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-            <Target size={20} className="text-blue-400" />
+            <Target size={20} className="text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white drop-shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white drop-shadow-sm">
               Requisitos Previos
             </h3>
-            <p className="text-xs text-white/60">Conocimientos necesarios antes de tomar el curso</p>
+            <p className="text-xs text-gray-600 dark:text-white/60">Conocimientos necesarios antes de tomar el curso</p>
           </div>
         </div>
         
@@ -659,23 +735,23 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           value={formData.requirements}
           onChange={handleInputChange}
           rows={6}
-          className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 resize-none"
+          className="w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 resize-none"
           placeholder="Ejemplo:&#10;- Conocimientos básicos de programación&#10;- Familiaridad con HTML y CSS&#10;- Experiencia previa con JavaScript&#10;&#10;Describe qué conocimientos previos necesita el estudiante para tomar este curso..."
         />
-        <p className="mt-2 text-xs text-white/50">Usa viñetas o lista los requisitos de forma clara</p>
+        <p className="mt-2 text-xs text-gray-500 dark:text-white/50">Usa viñetas o lista los requisitos de forma clara</p>
       </div>
       
       {/* Objetivos del curso */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
-            <Zap size={20} className="text-purple-400" />
+            <Zap size={20} className="text-purple-600 dark:text-purple-400" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white drop-shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white drop-shadow-sm">
               Objetivos de Aprendizaje
             </h3>
-            <p className="text-xs text-white/60">Qué aprenderá el estudiante al completar el curso</p>
+            <p className="text-xs text-gray-600 dark:text-white/60">Qué aprenderá el estudiante al completar el curso</p>
           </div>
         </div>
         
@@ -684,23 +760,23 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           value={formData.objectives}
           onChange={handleInputChange}
           rows={6}
-          className="w-full px-4 py-3 bg-white/10 backdrop-blur-sm border border-white/30 rounded-xl text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 resize-none"
+          className="w-full px-4 py-3 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50 resize-none"
           placeholder="Ejemplo:&#10;- Dominar los conceptos fundamentales de React&#10;- Crear aplicaciones web interactivas&#10;- Implementar hooks y context API&#10;- Desplegar aplicaciones en producción&#10;&#10;Describe los objetivos de aprendizaje que alcanzarán los estudiantes..."
         />
-        <p className="mt-2 text-xs text-white/50">Lista los objetivos principales del curso</p>
+        <p className="mt-2 text-xs text-gray-500 dark:text-white/50">Lista los objetivos principales del curso</p>
       </div>
       
       {/* Tags */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center">
-            <Tag size={20} className="text-pink-400" />
+            <Tag size={20} className="text-pink-600 dark:text-pink-400" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white drop-shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white drop-shadow-sm">
               Etiquetas del Curso
             </h3>
-            <p className="text-xs text-white/60">Palabras clave para mejorar la búsqueda</p>
+            <p className="text-xs text-gray-600 dark:text-white/60">Palabras clave para mejorar la búsqueda</p>
           </div>
         </div>
         
@@ -718,7 +794,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
                   }
                 }
               }}
-              className="flex-1 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/30 rounded-lg text-white placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+              className="flex-1 px-4 py-2 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-lg text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/60 focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 dark:focus:border-purple-500/50"
               placeholder="Escribe una etiqueta y presiona Enter..."
             />
             <button
@@ -736,17 +812,17 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
           </div>
           
           {formData.tags.length > 0 ? (
-            <div className="flex flex-wrap gap-2 p-4 bg-white/5 rounded-xl border border-white/10 min-h-[60px]">
+            <div className="flex flex-wrap gap-2 p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10 min-h-[60px]">
               {formData.tags.map((tag, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 text-white rounded-full text-sm font-medium hover:from-purple-500/30 hover:to-pink-500/30 transition-all group"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-purple-500/20 to-pink-500/20 border border-purple-500/30 text-gray-900 dark:text-white rounded-full text-sm font-medium hover:from-purple-500/30 hover:to-pink-500/30 transition-all group"
                 >
                   <span>{tag}</span>
                   <button
                     type="button"
                     onClick={() => removeTag(tag)}
-                    className="text-white/60 hover:text-white transition-colors"
+                    className="text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white transition-colors"
                     title="Eliminar etiqueta"
                   >
                     <X size={14} />
@@ -755,49 +831,49 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
               ))}
             </div>
           ) : (
-            <div className="p-8 text-center bg-white/5 rounded-xl border border-white/10 border-dashed">
-              <Tag size={32} className="text-white/20 mx-auto mb-2" />
-              <p className="text-white/50 text-sm">No hay etiquetas agregadas</p>
-              <p className="text-white/40 text-xs mt-1">Agrega etiquetas para mejorar la búsqueda del curso</p>
+            <div className="p-8 text-center bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10 border-dashed">
+              <Tag size={32} className="text-gray-400 dark:text-white/20 mx-auto mb-2" />
+              <p className="text-gray-500 dark:text-white/50 text-sm">No hay etiquetas agregadas</p>
+              <p className="text-gray-400 dark:text-white/40 text-xs mt-1">Agrega etiquetas para mejorar la búsqueda del curso</p>
             </div>
           )}
         </div>
       </div>
       
       {/* Información adicional */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-            <FileText size={20} className="text-green-400" />
+            <FileText size={20} className="text-green-600 dark:text-green-400" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white drop-shadow-sm">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white drop-shadow-sm">
               Información Adicional
             </h3>
-            <p className="text-xs text-white/60">Detalles adicionales sobre el curso</p>
+            <p className="text-xs text-gray-600 dark:text-white/60">Detalles adicionales sobre el curso</p>
           </div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+          <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10">
             <div className="flex items-center gap-2 mb-2">
-              <Clock size={16} className="text-white/60" />
-              <span className="text-sm text-white/70">Duración Total</span>
+              <Clock size={16} className="text-gray-600 dark:text-white/60" />
+              <span className="text-sm text-gray-600 dark:text-white/70">Duración Total</span>
             </div>
-            <p className="text-lg font-semibold text-white">
+            <p className="text-lg font-semibold text-gray-900 dark:text-white">
               {formData.duration || '0'} horas
             </p>
           </div>
           
-          <div className="p-4 bg-white/5 rounded-xl border border-white/10">
+          <div className="p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200/60 dark:border-white/10">
             <div className="flex items-center gap-2 mb-2">
-              <Users size={16} className="text-white/60" />
-              <span className="text-sm text-white/70">Nivel</span>
+              <Users size={16} className="text-gray-600 dark:text-white/60" />
+              <span className="text-sm text-gray-600 dark:text-white/70">Nivel</span>
             </div>
-            <p className="text-lg font-semibold text-white capitalize">
+            <p className="text-lg font-semibold text-gray-900 dark:text-white capitalize">
               {formData.level === 'beginner' ? 'Principiante' : 
                formData.level === 'intermediate' ? 'Intermedio' :
-               formData.level === 'advanced' ? 'Avanzado' : 'Experto'}
+               formData.level === 'advanced' ? 'Avanzado' : 'Profesional'}
             </p>
           </div>
         </div>
@@ -817,11 +893,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
   ]
   
   return (
-    <div className="max-w-6xl mx-auto min-h-screen relative overflow-hidden" style={{background: '#1e081d'}}>
-      {/* Efectos de fondo */}
-      <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tr from-[#a82ba0]/20 via-transparent to-[#e9d1e6]/10 pointer-events-none"></div>
+    <div className="max-w-6xl mx-auto min-h-screen relative overflow-hidden">
       
       {/* Partículas flotantes */}
       <div className="fixed top-20 left-20 w-4 h-4 bg-purple-400/40 rounded-full kelumy-float pointer-events-none"></div>
@@ -838,16 +910,16 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
       <div className="mb-8">
         <div className="flex items-center justify-between">
           <div>
-              <h1 className="text-3xl font-bold text-white mb-2 drop-shadow-lg">
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 drop-shadow-lg">
               {course ? 'Editar Curso' : 'Crear Nuevo Curso'}
             </h1>
-              <p className="text-white/80 drop-shadow-md">
+              <p className="text-gray-700 dark:text-white/80 drop-shadow-md">
               {course ? 'Modifica la información de tu curso' : 'Completa la información para crear tu curso'}
             </p>
           </div>
           <button
             onClick={onCancel}
-              className="text-white/60 hover:text-white transition-colors duration-200"
+              className="text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
           >
             <X size={24} />
           </button>
@@ -862,18 +934,18 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                 activeStep >= step.id
                     ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg'
-                    : 'bg-white/20 text-white/60 border border-white/30'
+                    : 'bg-gray-200 dark:bg-white/20 text-gray-600 dark:text-white/60 border border-gray-300 dark:border-white/30'
               }`}>
                 {step.id}
               </div>
               <span className={`ml-2 text-sm font-medium ${
-                  activeStep >= step.id ? 'text-white drop-shadow-sm' : 'text-white/60'
+                  activeStep >= step.id ? 'text-gray-900 dark:text-white drop-shadow-sm' : 'text-gray-600 dark:text-white/60'
               }`}>
                 {step.title}
               </span>
               {index < steps.length - 1 && (
                 <div className={`w-16 h-0.5 mx-4 ${
-                    activeStep > step.id ? 'bg-gradient-to-r from-purple-600 to-pink-600' : 'bg-white/20'
+                    activeStep > step.id ? 'bg-gradient-to-r from-purple-600 to-pink-600' : 'bg-gray-200 dark:bg-white/20'
                 }`} />
               )}
             </div>
@@ -891,7 +963,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
             type="button"
             onClick={() => setActiveStep(Math.max(1, activeStep - 1))}
             disabled={activeStep === 1}
-              className="px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-6 py-3 bg-gray-100 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Anterior
           </button>
@@ -900,7 +972,7 @@ const EditorCurso = ({ course = null, onSave, onCancel }) => {
             <button
               type="button"
               onClick={onCancel}
-                className="px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300"
+                className="px-6 py-3 bg-gray-100 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300"
             >
               Cancelar
             </button>

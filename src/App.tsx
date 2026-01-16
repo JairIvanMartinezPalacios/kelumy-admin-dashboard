@@ -12,6 +12,8 @@ import LoginPage from './pages/LoginPage'
 
 // Importa el contexto global de la aplicación
 import { AppProvider } from './context/AppContext'
+// Importa el provider de tema
+import { ThemeProvider } from './context/ThemeContext'
 
 // Importa el servicio de autenticación
 import { 
@@ -85,14 +87,17 @@ function App() {
   // Si el usuario no está autenticado, mostrar el login principal por defecto
   if (!authState.isAuthenticated) {
     return (
+      <ThemeProvider>
       <AppProvider>
         <LoginPage onLogin={handleLogin} />
       </AppProvider>
+      </ThemeProvider>
     )
   }
 
   // Si el usuario está autenticado, mostrar el dashboard correspondiente según su rol
   return (
+    <ThemeProvider>
     <AppProvider>
       {isAdmin() ? (
         <Dashboard user={authState.user} onLogout={handleLogout} />
@@ -100,6 +105,7 @@ function App() {
         <StudentDashboardWrapper user={authState.user} onLogout={handleLogout} />
       )}
     </AppProvider>
+    </ThemeProvider>
   )
 }
 

@@ -10,6 +10,14 @@
 export default {
   
   // ========================================
+  // DARK MODE - Configuración de modo oscuro
+  // ========================================
+  
+  // Configuración para usar clases en lugar de media query
+  // Permite cambiar el tema dinámicamente mediante clases en el elemento html
+  darkMode: 'class',
+  
+  // ========================================
   // CONTENT - Archivos a escanear para clases CSS
   // ========================================
   

@@ -93,31 +93,31 @@ const ModuloItem = ({
       onDrop={(e) => handleModuleDrop(e, module.id)}
       className={`backdrop-blur-xl rounded-xl border p-6 transition-all duration-300 shadow-lg mt-6 ${
         isDragged
-          ? 'opacity-50 bg-purple-500/20 border-purple-400/50'
+          ? 'opacity-50 bg-purple-500/20 border-purple-400/50 dark:border-purple-400/50'
           : isDragOver
-          ? 'bg-purple-500/30 border-purple-400/70 border-2 scale-105'
-          : 'bg-white/10 hover:bg-white/15 hover:shadow-2xl border-white/20 hover-lift'
+          ? 'bg-purple-500/30 dark:bg-purple-500/30 border-purple-400/70 dark:border-purple-400/70 border-2 scale-105'
+          : 'bg-white/80 dark:bg-white/10 hover:bg-white/90 dark:hover:bg-white/15 hover:shadow-2xl border-gray-200/60 dark:border-white/20 hover-lift'
       } cursor-move`}
     >
       {/* Encabezado del módulo */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-4 flex-1">
           <div className="flex items-center gap-2">
-            <Move size={16} className={`${isDragged ? 'text-purple-400' : 'text-white/60'} cursor-grab active:cursor-grabbing`} />
-            <Folder size={20} className="text-purple-400" />
+            <Move size={16} className={`${isDragged ? 'text-purple-600 dark:text-purple-400' : 'text-gray-600 dark:text-white/60'} cursor-grab active:cursor-grabbing`} />
+            <Folder size={20} className="text-purple-600 dark:text-purple-400" />
           </div>
 
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-1">
-              <h3 className="text-lg font-semibold text-white drop-shadow-sm">{module.title}</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white drop-shadow-sm">{module.title}</h3>
               <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                module.isPublished ? 'text-green-400 bg-green-500/20 border border-green-400/30' : 'text-yellow-400 bg-yellow-500/20 border border-yellow-400/30'
+                module.isPublished ? 'text-green-600 dark:text-green-400 bg-green-500/20 border border-green-400/30' : 'text-yellow-600 dark:text-yellow-400 bg-yellow-500/20 border border-yellow-400/30'
               }`}>
                 {module.isPublished ? 'Publicado' : 'Borrador'}
               </span>
             </div>
-            <p className="text-white/80 text-sm drop-shadow-sm">{module.description}</p>
-            <div className="flex items-center gap-4 text-sm text-white/70 mt-1">
+            <p className="text-gray-600 dark:text-white/80 text-sm drop-shadow-sm">{module.description}</p>
+            <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-white/70 mt-1">
               <span className="flex items-center gap-1">
                 <Clock size={12} />
                 {module.duration}
@@ -136,8 +136,8 @@ const ModuloItem = ({
             onClick={() => toggleModulePublish(module.id)}
             className={`p-2 rounded-lg transition-all duration-200 ${
               module.isPublished
-                ? 'text-green-400 hover:bg-green-500/20 hover:border hover:border-green-400/30'
-                : 'text-yellow-400 hover:bg-yellow-500/20 hover:border hover:border-yellow-400/30'
+                ? 'text-green-600 dark:text-green-400 hover:bg-green-500/20 hover:border hover:border-green-400/30'
+                : 'text-yellow-600 dark:text-yellow-400 hover:bg-yellow-500/20 hover:border hover:border-yellow-400/30'
             }`}
             title={module.isPublished ? 'Despublicar módulo' : 'Publicar módulo'}
           >
@@ -145,21 +145,21 @@ const ModuloItem = ({
           </button>
           <button
             onClick={() => handleEditModule(module.id)}
-            className="p-2 text-white/60 hover:text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200"
+            className="p-2 text-gray-600 dark:text-white/60 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200"
             title="Editar módulo"
           >
             <Edit size={18} />
           </button>
           <button
             onClick={() => handleDuplicateModule(module.id)}
-            className="p-2 text-white/60 hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all duration-200"
+            className="p-2 text-gray-600 dark:text-white/60 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-500/20 rounded-lg transition-all duration-200"
             title="Duplicar módulo"
           >
             <Copy size={18} />
           </button>
           <button
             onClick={() => handleDeleteModule(module.id)}
-            className="p-2 text-white/60 hover:text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200"
+            className="p-2 text-gray-600 dark:text-white/60 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/20 rounded-lg transition-all duration-200"
             title="Eliminar módulo"
           >
             <Trash2 size={18} />
@@ -171,9 +171,9 @@ const ModuloItem = ({
       <div
         className={`space-y-2 mt-4 p-4 rounded-lg transition-all duration-200 ${
           isDragOver && draggedLessonModuleId === module.id
-            ? 'bg-purple-500/10 border-2 border-dashed border-purple-400/50'
+            ? 'bg-purple-500/10 dark:bg-purple-500/10 border-2 border-dashed border-purple-400/50 dark:border-purple-400/50'
             : draggedLesson && draggedLessonModuleId !== module.id
-            ? 'bg-red-500/5 border-2 border-dashed border-red-400/30 opacity-60'
+            ? 'bg-red-500/5 dark:bg-red-500/5 border-2 border-dashed border-red-400/30 dark:border-red-400/30 opacity-60'
             : ''
         }`}
         onDragOver={(e) => handleModuleDropZoneDragOver(e, module.id)}
@@ -182,7 +182,7 @@ const ModuloItem = ({
         title={draggedLesson && draggedLessonModuleId !== module.id ? 'Las lecciones solo se pueden mover dentro de su propio módulo' : ''}
       >
         {module.lessons.length === 0 ? (
-          <div className="text-center py-8 text-white/40 border-2 border-dashed border-white/20 rounded-lg">
+          <div className="text-center py-8 text-gray-500 dark:text-white/40 border-2 border-dashed border-gray-300 dark:border-white/20 rounded-lg">
             <p className="text-sm">Arrastra lecciones aquí o haz clic en "+ Agregar Lección"</p>
           </div>
         ) : (
@@ -226,7 +226,7 @@ const ModuloItem = ({
           }
           addLesson(module.id, newLesson)
         }}
-        className="w-full mt-4 p-3 border-2 border-dashed border-white/20 rounded-lg text-white/60 hover:border-purple-400 hover:text-purple-400 hover:bg-purple-500/10 transition-all duration-200 flex items-center justify-center gap-2"
+        className="w-full mt-4 p-3 border-2 border-dashed border-gray-300 dark:border-white/20 rounded-lg text-gray-600 dark:text-white/60 hover:border-purple-400 dark:hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-500/10 transition-all duration-200 flex items-center justify-center gap-2"
       >
         <Plus size={16} />
         Agregar Lección

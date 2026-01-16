@@ -2574,9 +2574,8 @@ const CertificacionesModule = () => {
       {/* Modal de Crear/Editar Certificado */}
       {(showCreateModal || showEditModal) && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => { setShowCreateModal(false); setShowEditModal(false); }}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => { setShowCreateModal(false); setShowEditModal(false); }}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -2742,9 +2741,8 @@ const CertificacionesModule = () => {
       {/* Modal de Plantilla */}
       {showTemplateModal && selectedTemplate && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => { setShowTemplateModal(false); setSelectedTemplate(null); }}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => { setShowTemplateModal(false); setSelectedTemplate(null); }}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -2819,9 +2817,8 @@ const CertificacionesModule = () => {
       {/* Modal de Validación QR */}
       {showValidationModal && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => setShowValidationModal(false)}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => setShowValidationModal(false)}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -2908,9 +2905,8 @@ const CertificacionesModule = () => {
       {/* Modal de Blockchain */}
       {showBlockchainModal && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => setShowBlockchainModal(false)}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => setShowBlockchainModal(false)}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -2998,9 +2994,8 @@ const CertificacionesModule = () => {
       {/* Modal de API */}
       {showAPIModal && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => setShowAPIModal(false)}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => setShowAPIModal(false)}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -3122,9 +3117,8 @@ const CertificacionesModule = () => {
       {/* Modal de LinkedIn */}
       {showLinkedInModal && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => setShowLinkedInModal(false)}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => setShowLinkedInModal(false)}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -3211,9 +3205,8 @@ const CertificacionesModule = () => {
       {/* Modal de Cumplimiento Legal */}
       {showComplianceModal && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => setShowComplianceModal(false)}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => setShowComplianceModal(false)}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -3330,9 +3323,8 @@ const CertificacionesModule = () => {
       {/* Modal de Detalle de Validación */}
       {showValidationDetailModal && selectedValidation && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => { setShowValidationDetailModal(false); setSelectedValidation(null); }}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => { setShowValidationDetailModal(false); setSelectedValidation(null); }}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 
@@ -3551,9 +3543,8 @@ const CertificacionesModule = () => {
       {/* Modal de Generador de QR */}
       {showQRGeneratorModal && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
-          onClick={() => setShowQRGeneratorModal(false)}
           className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6"
+          onClick={() => setShowQRGeneratorModal(false)}
           style={{ 
             display: 'flex', 
             alignItems: 'flex-start', 

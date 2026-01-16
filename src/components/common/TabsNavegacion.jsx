@@ -206,9 +206,9 @@ const TabsNavegacion = ({ tabs, activeTab, setActiveTab, className = '', conteos
         {showLeftButton && (
           <button
             onClick={() => scrollTabs('left')}
-            className="p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-300 flex-shrink-0 z-10 hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/30"
+            className="p-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300 flex-shrink-0 z-10 hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/30"
           >
-            <ChevronLeft className="w-5 h-5 text-white transition-transform duration-300 hover:-translate-x-1" />
+            <ChevronLeft className="w-5 h-5 text-gray-700 dark:text-white transition-transform duration-300 hover:-translate-x-1" />
           </button>
         )}
         <div
@@ -218,7 +218,7 @@ const TabsNavegacion = ({ tabs, activeTab, setActiveTab, className = '', conteos
         >
           <div 
             ref={tabsContainerRef}
-            className="flex space-x-1 bg-white/10 backdrop-blur-xl rounded-xl p-1 border border-white/20 w-full relative overflow-hidden"
+            className="flex space-x-1 bg-gray-100 dark:bg-white/10 backdrop-blur-xl rounded-xl p-1 border border-gray-200/60 dark:border-white/20 w-full relative overflow-hidden"
           >
             {/* Indicador deslizante */}
             <div
@@ -249,7 +249,7 @@ const TabsNavegacion = ({ tabs, activeTab, setActiveTab, className = '', conteos
                   className={`relative z-10 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all duration-300 whitespace-nowrap flex-1 min-w-fit hover:scale-105 active:scale-95 ${
                     activeTab === tab.id
                       ? 'text-white scale-105'
-                      : 'text-white/70 hover:text-white hover:bg-white/10 hover:shadow-md'
+                      : 'text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 hover:shadow-md'
                   }`}
                 >
                   {Icon && (
@@ -263,10 +263,10 @@ const TabsNavegacion = ({ tabs, activeTab, setActiveTab, className = '', conteos
                   )}
                   <span className="transition-all duration-300">{tab.label}</span>
                   {count !== undefined && (
-                    <span className={`ml-1 bg-white/20 text-white py-0.5 px-2 rounded-full text-xs transition-all duration-300 ${
+                    <span className={`ml-1 bg-gray-200 dark:bg-white/20 text-gray-700 dark:text-white py-0.5 px-2 rounded-full text-xs transition-all duration-300 ${
                       activeTab === tab.id 
-                        ? 'bg-white/30 scale-110' 
-                        : 'hover:bg-white/25'
+                        ? 'bg-gray-300 dark:bg-white/30 scale-110' 
+                        : 'hover:bg-gray-200 dark:hover:bg-white/25'
                     }`}>
                       {count}
                     </span>
@@ -279,9 +279,9 @@ const TabsNavegacion = ({ tabs, activeTab, setActiveTab, className = '', conteos
         {showRightButton && (
           <button
             onClick={() => scrollTabs('right')}
-            className="p-2 bg-white/10 hover:bg-white/20 rounded-lg transition-all duration-300 flex-shrink-0 z-10 hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/30"
+            className="p-2 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300 flex-shrink-0 z-10 hover:scale-110 active:scale-95 hover:shadow-lg hover:shadow-purple-500/30"
           >
-            <ChevronRight className="w-5 h-5 text-white transition-transform duration-300 hover:translate-x-1" />
+            <ChevronRight className="w-5 h-5 text-gray-700 dark:text-white transition-transform duration-300 hover:translate-x-1" />
           </button>
         )}
       </div>

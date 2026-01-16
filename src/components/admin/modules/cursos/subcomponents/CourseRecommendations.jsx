@@ -703,11 +703,11 @@ const CourseRecommendations = ({
   
   const getLevelColor = (level) => {
     const colors = {
-      basico: 'bg-green-500/20 text-green-400 border border-green-400/30',
-      intermedio: 'bg-yellow-500/20 text-yellow-400 border border-yellow-400/30',
-      avanzado: 'bg-red-500/20 text-red-400 border border-red-400/30'
+      basico: 'bg-green-500/20 text-green-600 dark:text-green-400 border border-green-400/30',
+      intermedio: 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border border-yellow-400/30',
+      avanzado: 'bg-red-500/20 text-red-600 dark:text-red-400 border border-red-400/30'
     }
-    return colors[level] || 'bg-white/10 text-white/70 border border-white/20'
+    return colors[level] || 'bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-white/70 border border-gray-200/60 dark:border-white/20'
   }
   
   const getLevelText = (level) => {
@@ -754,23 +754,23 @@ const CourseRecommendations = ({
     <div className="space-y-6">
       {/* Encabezado */}
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-white mb-2 animate-fade-in drop-shadow-lg">
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 animate-fade-in drop-shadow-lg">
           Recomendaciones para ti
         </h2>
-        <p className="text-white/80 animate-fade-in animation-delay-100 drop-shadow-md">
+        <p className="text-gray-600 dark:text-white/80 animate-fade-in animation-delay-100 drop-shadow-md">
           Basado en tu historial de aprendizaje y preferencias
         </p>
       </div>
       
       {/* Filtros */}
       <div className="flex justify-center">
-        <div className="flex bg-white/10 backdrop-blur-sm rounded-lg p-1 animate-scale-in animation-delay-200 border border-white/20">
+        <div className="flex bg-gray-100 dark:bg-white/10 backdrop-blur-sm rounded-lg p-1 animate-scale-in animation-delay-200 border border-gray-200/60 dark:border-white/20">
           <button
             onClick={() => setSelectedCategory('all')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
               selectedCategory === 'all'
-                ? 'bg-white/20 text-white shadow-sm backdrop-blur-sm'
-                : 'text-white/70 hover:text-white hover:bg-white/10'
+                ? 'bg-white dark:bg-white/20 text-purple-600 dark:text-white shadow-sm backdrop-blur-sm'
+                : 'text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10'
             }`}
           >
             Todos
@@ -779,8 +779,8 @@ const CourseRecommendations = ({
             onClick={() => setSelectedCategory('ciencias')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
               selectedCategory === 'ciencias'
-                ? 'bg-white/20 text-white shadow-sm backdrop-blur-sm'
-                : 'text-white/70 hover:text-white hover:bg-white/10'
+                ? 'bg-white dark:bg-white/20 text-purple-600 dark:text-white shadow-sm backdrop-blur-sm'
+                : 'text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10'
             }`}
           >
             Ciencias
@@ -789,8 +789,8 @@ const CourseRecommendations = ({
             onClick={() => setSelectedCategory('tecnologia')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
               selectedCategory === 'tecnologia'
-                ? 'bg-white/20 text-white shadow-sm backdrop-blur-sm'
-                : 'text-white/70 hover:text-white hover:bg-white/10'
+                ? 'bg-white dark:bg-white/20 text-purple-600 dark:text-white shadow-sm backdrop-blur-sm'
+                : 'text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10'
             }`}
           >
             Tecnología
@@ -799,8 +799,8 @@ const CourseRecommendations = ({
             onClick={() => setSelectedCategory('educacion')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
               selectedCategory === 'educacion'
-                ? 'bg-white/20 text-white shadow-sm backdrop-blur-sm'
-                : 'text-white/70 hover:text-white hover:bg-white/10'
+                ? 'bg-white dark:bg-white/20 text-purple-600 dark:text-white shadow-sm backdrop-blur-sm'
+                : 'text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10'
             }`}
           >
             Educación
@@ -820,7 +820,7 @@ const CourseRecommendations = ({
             return (
               <div
                 key={course.id}
-                className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 hover:bg-white/15 hover:shadow-2xl transition-all duration-300 hover:scale-105 animate-fade-in-up shadow-lg"
+                className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 hover:bg-white/90 dark:hover:bg-white/15 hover:shadow-2xl transition-all duration-300 hover:scale-105 animate-fade-in-up shadow-lg"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Encabezado del curso */}
@@ -830,30 +830,30 @@ const CourseRecommendations = ({
                   </div>
                   <div className="text-right">
                     {isPurchased && (
-                      <div className="flex items-center gap-1 text-green-400 text-sm mb-1">
+                      <div className="flex items-center gap-1 text-green-600 dark:text-green-400 text-sm mb-1">
                         <CheckCircle size={16} />
                         <span>Comprado</span>
                       </div>
                     )}
                     {isCompleted && (
-                      <div className="flex items-center gap-1 text-blue-400 text-sm mb-1">
+                      <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400 text-sm mb-1">
                         <Award size={16} />
                         <span>Completado</span>
                       </div>
                     )}
                     <div className="flex items-center gap-1">
-                      <Star size={14} className="text-yellow-400" />
-                      <span className="text-sm font-medium text-white">{course.rating}</span>
+                      <Star size={14} className="text-yellow-600 dark:text-yellow-400" />
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">{course.rating}</span>
                     </div>
                   </div>
                 </div>
                 
                 {/* Información del curso */}
                 <div className="mb-4">
-                  <h3 className="text-lg font-semibold text-white mb-2 line-clamp-2 drop-shadow-sm">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2 drop-shadow-sm">
                     {course.title}
                   </h3>
-                  <p className="text-sm text-white/80 mb-3 line-clamp-2 drop-shadow-sm">
+                  <p className="text-sm text-gray-600 dark:text-white/80 mb-3 line-clamp-2 drop-shadow-sm">
                     {course.instructor}
                   </p>
                   
@@ -861,8 +861,8 @@ const CourseRecommendations = ({
                   {course.reason && (
                     <div className="mb-3 p-2 bg-blue-500/20 border border-blue-400/30 rounded-lg backdrop-blur-sm">
                       <div className="flex items-center gap-2">
-                        <Target size={14} className="text-blue-400" />
-                        <span className="text-xs text-blue-300 font-medium">
+                        <Target size={14} className="text-blue-600 dark:text-blue-400" />
+                        <span className="text-xs text-blue-700 dark:text-blue-300 font-medium">
                           {course.reason}
                         </span>
                       </div>
@@ -874,14 +874,14 @@ const CourseRecommendations = ({
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${getLevelColor(course.level)}`}>
                       {getLevelText(course.level)}
                     </span>
-                    <span className="px-2 py-1 bg-white/10 text-white/70 text-xs rounded-full border border-white/20">
+                    <span className="px-2 py-1 bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-white/70 text-xs rounded-full border border-gray-200/60 dark:border-white/20">
                       {course.categoryName}
                     </span>
                   </div>
                 </div>
                 
                 {/* Estadísticas */}
-                <div className="grid grid-cols-2 gap-4 mb-4 text-sm text-white/70">
+                <div className="grid grid-cols-2 gap-4 mb-4 text-sm text-gray-600 dark:text-white/70">
                   <div className="flex items-center gap-1">
                     <Clock size={14} />
                     <span>{course.duration}</span>
@@ -903,18 +903,18 @@ const CourseRecommendations = ({
                 {/* Precio y acción */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="text-xl font-bold text-purple-400">
+                    <span className="text-xl font-bold text-purple-600 dark:text-purple-400">
                       ${course.price}
                     </span>
-                    <span className="text-sm text-white/60 line-through">
+                    <span className="text-sm text-gray-600 dark:text-white/60 line-through">
                       ${course.originalPrice}
                     </span>
-                    <span className="px-2 py-1 bg-red-500/20 text-red-400 text-xs rounded-full border border-red-500/30">
+                    <span className="px-2 py-1 bg-red-500/20 text-red-600 dark:text-red-400 text-xs rounded-full border border-red-500/30">
                       -{course.discount}%
                     </span>
                   </div>
                   
-                  <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl backdrop-blur-sm border border-white/20">
+                  <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl backdrop-blur-sm border border-gray-200/60 dark:border-white/20">
                     {isPurchased ? 'Ver Curso' : 'Ver Detalles'}
                     <ArrowRight size={14} />
                   </button>
@@ -927,11 +927,11 @@ const CourseRecommendations = ({
       {/* Mensaje si no hay recomendaciones */}
       {generateRecommendations.length === 0 && (
         <div className="text-center py-12">
-          <BookOpen size={48} className="text-white/60 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-white mb-2 drop-shadow-sm">
+          <BookOpen size={48} className="text-gray-600 dark:text-white/60 mx-auto mb-4" />
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2 drop-shadow-sm">
             No hay recomendaciones disponibles
           </h3>
-          <p className="text-white/70 drop-shadow-sm">
+          <p className="text-gray-600 dark:text-white/70 drop-shadow-sm">
             Completa algunos cursos para recibir recomendaciones personalizadas
           </p>
         </div>

@@ -52,6 +52,12 @@ import AdminSettings from './admin/modules/settings/AdminSettings'
 // Importa el contexto de la aplicación
 import { useAppContext } from '../context/AppContext'
 
+// Importa el contexto de tema
+import { useTheme } from '../context/ThemeContext'
+
+// Importa el componente de botón de cambio de tema
+import BotonCambiarTema from './common/BotonCambiarTema'
+
 // Importa iconos de la librería Lucide React para las métricas y secciones
 import {
   Home,           // Icono de inicio para el sidebar
@@ -69,7 +75,7 @@ import {
   Mail,           // Icono de correo para sección de email marketing
   Settings,       // Icono de configuración para sección de configuración
   Target,         // Icono de objetivo para sección de productos
-  Shield,         // Icono de escudo para sección administrativa
+  Briefcase,      // Icono de maletín para sección administrativa
   Menu,           // Icono de menú hamburguesa
   Search,         // Icono de búsqueda
   Bell,           // Icono de notificaciones
@@ -95,6 +101,7 @@ const Dashboard = ({ user, onLogout }) => {
   // ========================================
   
   const { notifications, markAllNotificationsRead } = useAppContext()
+  const { esOscuro } = useTheme()
   const [searchParams, setSearchParams] = useSearchParams()
   
   // Leer la sección activa desde la URL o usar 'inicio' por defecto
@@ -200,7 +207,7 @@ const Dashboard = ({ user, onLogout }) => {
     { id: 'marketing', label: 'Marketing', icon: Target },
     { id: 'soporte', label: 'Soporte', icon: MessageCircle },
     { id: 'finanzas', label: 'Finanzas', icon: DollarSign },
-    { id: 'administrativo', label: 'Administrativo', icon: Shield },
+    { id: 'administrativo', label: 'Administrativo', icon: Briefcase },
     { id: 'reportes', label: 'Reportes', icon: BarChart3 },
     { id: 'contenido', label: 'Contenido', icon: FileText },
     { id: 'calendario', label: 'Calendario', icon: Calendar },
@@ -415,10 +422,14 @@ const Dashboard = ({ user, onLogout }) => {
           sidebarHovered ? 'w-64' : 'w-16'
         }`}
         style={{
-          background: 'linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(75, 0, 130, 0.1) 100%)',
+          background: esOscuro
+            ? 'linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(75, 0, 130, 0.1) 100%)'
+            : 'linear-gradient(135deg, rgba(54, 22, 53, 0.8) 0%, rgba(75, 0, 130, 0.6) 100%)',
           backdropFilter: 'blur(20px) saturate(180%)',
           WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          border: '1px solid rgba(138, 43, 226, 0.2)',
+          border: esOscuro
+            ? '1px solid rgba(138, 43, 226, 0.2)'
+            : '1px solid rgba(138, 43, 226, 0.4)',
           boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
         }}
         onMouseEnter={() => setSidebarHovered(true)}
@@ -655,6 +666,15 @@ const Dashboard = ({ user, onLogout }) => {
                   </div>
                 )}
               </div>
+
+              {/* Botón de cambio de tema */}
+              <BotonCambiarTema 
+                className="p-1.5 sm:p-2 rounded-lg transition-colors flex-shrink-0"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(75, 0, 130, 0.1) 100%)',
+                  border: '1px solid rgba(138, 43, 226, 0.3)'
+                }}
+              />
 
                   {/* Menú de usuario */}
                   <div className="relative" ref={userMenuRef}>

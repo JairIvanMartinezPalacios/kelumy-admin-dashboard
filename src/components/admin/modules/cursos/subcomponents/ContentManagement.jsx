@@ -169,10 +169,10 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   
   // Componente para la barra lateral de secciones
   const SectionSidebar = () => (
-    <div className="w-64 bg-white border-r border-gray-200 p-4">
+    <div className="w-64 bg-white dark:bg-white/10 border-r border-gray-200 dark:border-white/20 p-4">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">Secciones del Curso</h3>
-        <p className="text-sm text-gray-600">Selecciona una sección para editar su contenido</p>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Secciones del Curso</h3>
+        <p className="text-sm text-gray-600 dark:text-white/70">Selecciona una sección para editar su contenido</p>
       </div>
       
       <div className="space-y-2">
@@ -184,15 +184,15 @@ const ContentManagement = ({ course, onClose, onSave }) => {
               onClick={() => setSelectedSection(section.id)}
               className={`w-full text-left p-3 rounded-lg transition-colors ${
                 selectedSection === section.id
-                  ? 'bg-primary-100 text-primary-700 border border-primary-200'
-                  : 'text-gray-600 hover:bg-gray-100'
+                  ? 'bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-400/30'
+                  : 'text-gray-600 dark:text-white/70 hover:bg-gray-100 dark:hover:bg-white/10'
               }`}
             >
               <div className="flex items-center gap-3">
                 <Icon size={18} />
                 <div>
                   <div className="font-medium">{section.name}</div>
-                  <div className="text-xs text-gray-500">{section.description}</div>
+                  <div className="text-xs text-gray-500 dark:text-white/50">{section.description}</div>
                 </div>
               </div>
             </button>
@@ -205,46 +205,46 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar información general
   const OverviewEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-xl font-semibold text-gray-900 mb-4">Información General del Curso</h3>
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Información General del Curso</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Título del Curso</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Título del Curso</label>
             <input
               type="text"
               defaultValue={course?.title || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Ingresa el título del curso"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Instructor</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Instructor</label>
             <input
               type="text"
               defaultValue={course?.instructor || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Nombre del instructor"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Duración Total</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Duración Total</label>
             <input
               type="text"
               defaultValue={course?.duration || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Ej: 45 horas"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Número de Sesiones</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Número de Sesiones</label>
             <input
               type="number"
               defaultValue={course?.sessions || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Ej: 18"
             />
           </div>
@@ -278,9 +278,9 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar niveles del curso
   const LevelsEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Niveles del Curso</h3>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Niveles del Curso</h3>
           <div className="flex gap-2">
             {['basico', 'intermedio', 'avanzado'].map((level) => (
               <button
@@ -300,66 +300,66 @@ const ContentManagement = ({ course, onClose, onSave }) => {
         
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Título del Nivel</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Título del Nivel</label>
             <input
               type="text"
               defaultValue={course?.levels?.[selectedLevel]?.title || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Título específico para este nivel"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Descripción del Nivel</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Descripción del Nivel</label>
             <textarea
               rows={3}
               defaultValue={course?.levels?.[selectedLevel]?.description || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Describe qué se aprenderá en este nivel"
             />
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Duración</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Duración</label>
               <input
                 type="text"
                 defaultValue={course?.levels?.[selectedLevel]?.duration || ''}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
                 placeholder="Ej: 20 horas"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Sesiones</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Sesiones</label>
               <input
                 type="number"
                 defaultValue={course?.levels?.[selectedLevel]?.sessions || ''}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
                 placeholder="Ej: 8"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Lecturas</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Lecturas</label>
               <input
                 type="number"
                 defaultValue={course?.levels?.[selectedLevel]?.readings || ''}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
                 placeholder="Ej: 12"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Actividades</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Actividades</label>
               <input
                 type="number"
                 defaultValue={course?.levels?.[selectedLevel]?.activities || ''}
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
                 placeholder="Ej: 15"
               />
             </div>
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Temas del Nivel</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Temas del Nivel</label>
             <div className="space-y-2">
               {(course?.levels?.[selectedLevel]?.topics || []).map((topic, index) => (
                 <div key={index} className="flex items-center gap-2">
@@ -388,9 +388,9 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar materiales
   const MaterialsEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Materiales del Curso</h3>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Materiales del Curso</h3>
           <button className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
             <Plus size={16} />
             Agregar Material
@@ -466,9 +466,9 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar actividades
   const ActivitiesEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Actividades del Curso</h3>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Actividades del Curso</h3>
           <button className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
             <Plus size={16} />
             Agregar Actividad
@@ -513,9 +513,9 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar evaluaciones
   const EvaluationsEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Evaluaciones del Curso</h3>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Evaluaciones del Curso</h3>
           <button className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
             <Plus size={16} />
             Agregar Evaluación
@@ -563,9 +563,9 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar proyectos
   const ProjectsEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-semibold text-gray-900">Proyectos del Curso</h3>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Proyectos del Curso</h3>
           <button className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors">
             <Plus size={16} />
             Agregar Proyecto
@@ -613,42 +613,42 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar precios
   const PricingEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-xl font-semibold text-gray-900 mb-6">Configuración de Precios</h3>
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Configuración de Precios</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Precio Actual</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Precio Actual</label>
             <input
               type="number"
               defaultValue={course?.price || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Precio en USD"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Precio Original</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Precio Original</label>
             <input
               type="number"
               defaultValue={course?.originalPrice || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Precio original antes del descuento"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Descuento (%)</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Descuento (%)</label>
             <input
               type="number"
               defaultValue={course?.discount || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Porcentaje de descuento"
             />
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Estado del Curso</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Estado del Curso</label>
             <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
               <option value="published">Publicado</option>
               <option value="draft">Borrador</option>
@@ -663,12 +663,12 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   // Componente para editar metadatos
   const MetadataEditor = () => (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h3 className="text-xl font-semibold text-gray-900 mb-6">Metadatos del Curso</h3>
+      <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Metadatos del Curso</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Categoría</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Categoría</label>
             <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
               <option value="ciencias">Ciencias</option>
               <option value="tecnologia">Tecnología</option>
@@ -677,7 +677,7 @@ const ContentManagement = ({ course, onClose, onSave }) => {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Nivel Educativo</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Nivel Educativo</label>
             <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
               <option value="formativo">Formativo (Bachillerato)</option>
               <option value="universidad">Universidad</option>
@@ -685,7 +685,7 @@ const ContentManagement = ({ course, onClose, onSave }) => {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Nivel de Dificultad</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Nivel de Dificultad</label>
             <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
               <option value="basico">Básico</option>
               <option value="intermedio">Intermedio</option>
@@ -694,11 +694,11 @@ const ContentManagement = ({ course, onClose, onSave }) => {
           </div>
           
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Etiquetas</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">Etiquetas</label>
             <input
               type="text"
               defaultValue={course?.tags?.join(', ') || ''}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
               placeholder="Separadas por comas"
             />
           </div>
@@ -737,21 +737,21 @@ const ContentManagement = ({ course, onClose, onSave }) => {
   
   return (
     <div 
-      className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
+      className="fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md overflow-hidden flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
       style={{ zIndex: 9999 }}
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-7xl h-5/6 flex">
+      <div className="bg-white dark:bg-white/10 rounded-xl shadow-2xl dark:shadow-black/50 w-[calc(100vw-80px)] sm:w-[calc(100vw-120px)] lg:w-[calc(100vw-320px)] xl:w-[calc(100vw-352px)] max-w-7xl h-5/6 flex border border-gray-200/60 dark:border-white/20">
         {/* Barra lateral */}
         <SectionSidebar />
         
         {/* Contenido principal */}
         <div className="flex-1 flex flex-col">
           {/* Encabezado */}
-          <div className="border-b border-gray-200 p-6">
+          <div className="border-b border-gray-200 dark:border-white/20 p-6">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">Gestión de Contenido</h2>
-                <p className="text-gray-600">{course?.title || 'Curso sin título'}</p>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Gestión de Contenido</h2>
+                <p className="text-gray-600 dark:text-white/70">{course?.title || 'Curso sin título'}</p>
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -759,14 +759,14 @@ const ContentManagement = ({ course, onClose, onSave }) => {
                   className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                     isEditing
                       ? 'bg-green-600 text-white hover:bg-green-700'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      : 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-white/20'
                   }`}
                 >
                   {isEditing ? 'Guardando...' : 'Editar'}
                 </button>
                 <button
                   onClick={onClose}
-                  className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
+                  className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg"
                 >
                   <X size={20} />
                 </button>
@@ -775,20 +775,20 @@ const ContentManagement = ({ course, onClose, onSave }) => {
           </div>
           
           {/* Contenido de la sección */}
-          <div className="flex-1 overflow-y-auto p-6">
+          <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
             {renderSectionContent()}
           </div>
           
           {/* Pie de página con acciones */}
-          <div className="border-t border-gray-200 p-6">
+          <div className="border-t border-gray-200 dark:border-white/20 p-6">
             <div className="flex items-center justify-between">
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-gray-500 dark:text-white/50">
                 Última actualización: {new Date().toLocaleDateString()}
               </div>
               <div className="flex items-center gap-3">
                 <button
                   onClick={onClose}
-                  className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                  className="px-6 py-2 border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white rounded-lg hover:bg-gray-50 dark:hover:bg-white/10 transition-colors"
                 >
                   Cancelar
                 </button>
@@ -798,7 +798,7 @@ const ContentManagement = ({ course, onClose, onSave }) => {
                     onSave && onSave()
                     onClose()
                   }}
-                  className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors flex items-center gap-2"
+                  className="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-colors flex items-center gap-2"
                 >
                   <Save size={16} />
                   Guardar Cambios

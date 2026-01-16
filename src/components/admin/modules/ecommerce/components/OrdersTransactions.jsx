@@ -495,9 +495,8 @@ const OrdersTransactions = () => {
       {/* Modal de Detalles del Pedido */}
       {selectedOrder && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md animate-scaleIn overflow-hidden"
+          className="fixed inset-0 bg-black/90 backdrop-blur-md animate-scaleIn overflow-hidden flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
           onClick={() => setSelectedOrder(null)}
-          className="flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
           style={{ zIndex: 9999 }}
         >
           <div 

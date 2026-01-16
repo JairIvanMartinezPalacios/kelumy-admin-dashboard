@@ -10,9 +10,9 @@
  */
 export const getValueColor = (value, type = 'positive') => {
   if (type === 'positive') {
-    return value >= 0 ? 'text-green-400' : 'text-red-400'
+    return value >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
   }
-  return 'text-white/70'
+  return 'text-gray-600 dark:text-white/70'
 }
 
 /**
@@ -23,12 +23,12 @@ export const getValueColor = (value, type = 'positive') => {
 export const getIconColorClasses = (color = 'purple') => {
   switch (color) {
     case 'green':
-      return 'bg-green-500/20 border-green-400/30 text-green-400'
+      return 'bg-green-500/20 border-green-400/30 text-green-600 dark:text-green-400'
     case 'blue':
-      return 'bg-blue-500/20 border-blue-400/30 text-blue-400'
+      return 'bg-blue-500/20 border-blue-400/30 text-blue-600 dark:text-blue-400'
     case 'purple':
     default:
-      return 'bg-purple-500/20 border-purple-400/30 text-purple-400'
+      return 'bg-purple-500/20 border-purple-400/30 text-purple-600 dark:text-purple-400'
   }
 }
 

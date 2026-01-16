@@ -4,7 +4,7 @@ import {
   Check,
   Clock
 } from 'lucide-react'
-import { useAppContext } from '../../../../context/AppContext'
+import { useAppContext } from '@/context/AppContext'
 import FondoGradiente from '../../../common/FondoGradiente'
 import EncabezadoModulo from '../../../common/EncabezadoModulo'
 import { getTypeInfo, getPriorityBadge } from './utils/helpers'

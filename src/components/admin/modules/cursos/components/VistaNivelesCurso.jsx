@@ -235,10 +235,10 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
   
   const getLevelBadgeColor = (levelId) => {
     switch (levelId) {
-      case 'basico': return 'bg-green-500/20 text-green-400 border border-green-400/30'
-      case 'intermedio': return 'bg-yellow-500/20 text-yellow-400 border border-yellow-400/30'
-      case 'avanzado': return 'bg-red-500/20 text-red-400 border border-red-400/30'
-      default: return 'bg-white/10 text-white/70 border border-white/20'
+      case 'basico': return 'bg-green-500/20 text-green-600 dark:text-green-400 border border-green-400/30'
+      case 'intermedio': return 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border border-yellow-400/30'
+      case 'avanzado': return 'bg-red-500/20 text-red-600 dark:text-red-400 border border-red-400/30'
+      default: return 'bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-white/70 border border-gray-200/60 dark:border-white/20'
     }
   }
   
@@ -252,10 +252,10 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
     
     return (
       <div 
-        className={`relative bg-white/10 backdrop-blur-xl rounded-2xl border-2 p-6 cursor-pointer transition-all duration-300 hover:shadow-2xl shadow-lg ${
+        className={`relative bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border-2 p-6 cursor-pointer transition-all duration-300 hover:shadow-2xl shadow-lg ${
           isSelected 
-            ? 'border-purple-400 shadow-lg ring-2 ring-purple-400/30' 
-            : 'border-white/20 hover:border-white/40'
+            ? 'border-purple-500 dark:border-purple-400 shadow-lg ring-2 ring-purple-400/30' 
+            : 'border-gray-200/60 dark:border-white/20 hover:border-gray-300 dark:hover:border-white/40'
         }`}
         onClick={() => onSelect(level.id)}
       >
@@ -277,19 +277,19 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
                     type="text"
                     value={currentData.name}
                     onChange={(e) => handleInputChange(levelIndex, 'name', e.target.value)}
-                    className="text-xl font-bold text-white bg-transparent border-none outline-none w-full drop-shadow-sm"
+                    className="text-xl font-bold text-gray-900 dark:text-white bg-transparent border-none outline-none w-full drop-shadow-sm"
                   />
                   <textarea
                     value={currentData.description}
                     onChange={(e) => handleInputChange(levelIndex, 'description', e.target.value)}
-                    className="text-white/80 text-sm bg-transparent border-none outline-none w-full resize-none drop-shadow-sm"
+                    className="text-gray-600 dark:text-white/80 text-sm bg-transparent border-none outline-none w-full resize-none drop-shadow-sm"
                     rows={2}
                   />
                 </div>
               ) : (
                 <>
-                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">{currentData.name}</h3>
-                  <p className="text-white/80 text-sm mb-3 drop-shadow-sm">{currentData.description}</p>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 drop-shadow-sm">{currentData.name}</h3>
+                  <p className="text-gray-600 dark:text-white/80 text-sm mb-3 drop-shadow-sm">{currentData.description}</p>
                 </>
               )}
             </div>
@@ -298,33 +298,33 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
             <div className="text-right ml-4">
               {isEditing ? (
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-white/60">$</span>
+                  <span className="text-gray-600 dark:text-white/60">$</span>
                   <input
                     type="number"
                     value={currentData.price}
                     onChange={(e) => handleInputChange(levelIndex, 'price', parseInt(e.target.value) || 0)}
-                    className="text-2xl font-bold text-white bg-transparent border-none outline-none text-right w-20 drop-shadow-sm"
+                    className="text-2xl font-bold text-gray-900 dark:text-white bg-transparent border-none outline-none text-right w-20 drop-shadow-sm"
                   />
-                  <span className="text-white/60">$</span>
+                  <span className="text-gray-600 dark:text-white/60">$</span>
                   <input
                     type="number"
                     value={currentData.originalPrice}
                     onChange={(e) => handleInputChange(levelIndex, 'originalPrice', parseInt(e.target.value) || 0)}
-                    className="text-sm text-white/60 line-through bg-transparent border-none outline-none text-right w-16 drop-shadow-sm"
+                    className="text-sm text-gray-600 dark:text-white/60 line-through bg-transparent border-none outline-none text-right w-16 drop-shadow-sm"
                   />
                   <input
                     type="number"
                     value={currentData.discount}
                     onChange={(e) => handleInputChange(levelIndex, 'discount', parseInt(e.target.value) || 0)}
-                    className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full font-bold text-center w-12 border border-red-500/30"
+                    className="text-xs bg-red-500/20 text-red-600 dark:text-red-400 px-2 py-1 rounded-full font-bold text-center w-12 border border-red-500/30"
                   />
-                  <span className="text-xs text-white/60">%</span>
+                  <span className="text-xs text-gray-600 dark:text-white/60">%</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-2xl font-bold text-white drop-shadow-sm">${currentData.price}</span>
-                  <span className="text-sm text-white/60 line-through drop-shadow-sm">${currentData.originalPrice}</span>
-                  <span className="text-xs bg-red-500/20 text-red-400 px-2 py-1 rounded-full font-bold border border-red-500/30">
+                  <span className="text-2xl font-bold text-gray-900 dark:text-white drop-shadow-sm">${currentData.price}</span>
+                  <span className="text-sm text-gray-600 dark:text-white/60 line-through drop-shadow-sm">${currentData.originalPrice}</span>
+                  <span className="text-xs bg-red-500/20 text-red-600 dark:text-red-400 px-2 py-1 rounded-full font-bold border border-red-500/30">
                     -{currentData.discount}%
                   </span>
                 </div>
@@ -343,92 +343,92 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
         {/* Estadísticas del nivel */}
         <div className="grid grid-cols-2 gap-4 mb-4">
           <div className="flex items-center gap-2">
-            <Clock size={16} className="text-white/60" />
+            <Clock size={16} className="text-gray-600 dark:text-white/60" />
             {isEditing ? (
               <input
                 type="text"
                 value={currentData.duration}
                 onChange={(e) => handleInputChange(levelIndex, 'duration', e.target.value)}
-                className="text-white/70 bg-transparent border-none outline-none w-20"
+                className="text-gray-600 dark:text-white/70 bg-transparent border-none outline-none w-20"
               />
             ) : (
-              <span className="text-white/70">{currentData.duration}</span>
+              <span className="text-gray-600 dark:text-white/70">{currentData.duration}</span>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <Play size={16} className="text-white/60" />
+            <Play size={16} className="text-gray-600 dark:text-white/60" />
             {isEditing ? (
               <div className="flex items-center gap-1">
                 <input
                   type="number"
                   value={currentData.sessions}
                   onChange={(e) => handleInputChange(levelIndex, 'sessions', parseInt(e.target.value) || 0)}
-                  className="text-white/70 bg-transparent border-none outline-none w-12"
+                  className="text-gray-600 dark:text-white/70 bg-transparent border-none outline-none w-12"
                 />
-                <span className="text-white/70">sesiones</span>
+                <span className="text-gray-600 dark:text-white/70">sesiones</span>
               </div>
             ) : (
-              <span className="text-white/70">{currentData.sessions} sesiones</span>
+              <span className="text-gray-600 dark:text-white/70">{currentData.sessions} sesiones</span>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <Target size={16} className="text-white/60" />
+            <Target size={16} className="text-gray-600 dark:text-white/60" />
             {isEditing ? (
               <div className="flex items-center gap-1">
                 <input
                   type="number"
                   value={currentData.activities}
                   onChange={(e) => handleInputChange(levelIndex, 'activities', parseInt(e.target.value) || 0)}
-                  className="text-white/70 bg-transparent border-none outline-none w-12"
+                  className="text-gray-600 dark:text-white/70 bg-transparent border-none outline-none w-12"
                 />
-                <span className="text-white/70">actividades</span>
+                <span className="text-gray-600 dark:text-white/70">actividades</span>
               </div>
             ) : (
-              <span className="text-white/70">{currentData.activities} actividades</span>
+              <span className="text-gray-600 dark:text-white/70">{currentData.activities} actividades</span>
             )}
           </div>
           <div className="flex items-center gap-2">
-            <Users size={16} className="text-white/60" />
+            <Users size={16} className="text-gray-600 dark:text-white/60" />
             {isEditing ? (
               <div className="flex items-center gap-1">
                 <input
                   type="number"
                   value={currentData.students}
                   onChange={(e) => handleInputChange(levelIndex, 'students', parseInt(e.target.value) || 0)}
-                  className="text-white/70 bg-transparent border-none outline-none w-16"
+                  className="text-gray-600 dark:text-white/70 bg-transparent border-none outline-none w-16"
                 />
-                <span className="text-white/70">estudiantes</span>
+                <span className="text-gray-600 dark:text-white/70">estudiantes</span>
               </div>
             ) : (
-              <span className="text-white/70">{currentData.students} estudiantes</span>
+              <span className="text-gray-600 dark:text-white/70">{currentData.students} estudiantes</span>
             )}
           </div>
         </div>
         
         {/* Características del nivel */}
         <div className="mb-4">
-          <h4 className="text-sm font-medium text-white/90 mb-2">Características:</h4>
+          <h4 className="text-sm font-medium text-gray-900 dark:text-white/90 mb-2">Características:</h4>
           <div className="space-y-1">
             {currentData.features.map((feature, featureIndex) => (
               <div key={featureIndex} className="flex items-center gap-2">
-                <CheckCircle size={14} className="text-green-400 flex-shrink-0" />
+                <CheckCircle size={14} className="text-green-600 dark:text-green-400 flex-shrink-0" />
                 {isEditing ? (
                   <div className="flex items-center gap-1 flex-1">
                     <input
                       type="text"
                       value={feature}
                       onChange={(e) => handleArrayChange(levelIndex, 'features', featureIndex, e.target.value)}
-                      className="flex-1 bg-transparent border-none outline-none text-white/80 text-sm"
+                      className="flex-1 bg-transparent border-none outline-none text-gray-700 dark:text-white/80 text-sm"
                     />
                     <button
                       onClick={() => removeArrayItem(levelIndex, 'features', featureIndex)}
-                      className="text-red-400 hover:text-red-300 p-1"
+                      className="text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 p-1"
                     >
                       <X size={12} />
                     </button>
                   </div>
                 ) : (
-                  <span className="text-white/80 text-sm">{feature}</span>
+                  <span className="text-gray-600 dark:text-white/80 text-sm">{feature}</span>
                 )}
               </div>
             ))}
@@ -437,7 +437,7 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
           {isEditing && (
             <button
               onClick={() => addArrayItem(levelIndex, 'features', 'Nueva característica')}
-              className="mt-2 flex items-center gap-1 text-purple-400 hover:text-purple-300 text-sm"
+              className="mt-2 flex items-center gap-1 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 text-sm"
             >
               <Plus size={14} />
               Agregar característica
@@ -455,32 +455,32 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
   
   // Componente para las métricas del nivel seleccionado
   const LevelMetrics = ({ level }) => (
-    <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-6 shadow-lg">
-      <h3 className="text-lg font-semibold text-white mb-4 drop-shadow-sm">Métricas del Nivel Seleccionado</h3>
+    <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 drop-shadow-sm">Métricas del Nivel Seleccionado</h3>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="text-center">
           <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <Users size={24} className="text-white" />
           </div>
-          <h4 className="text-2xl font-bold text-white mb-1">{level.students}</h4>
-          <p className="text-white/70 text-sm">Estudiantes</p>
+          <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{level.students}</h4>
+          <p className="text-gray-600 dark:text-white/70 text-sm">Estudiantes</p>
         </div>
         
         <div className="text-center">
           <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <DollarSign size={24} className="text-white" />
           </div>
-          <h4 className="text-2xl font-bold text-white mb-1">{level.students.toLocaleString()}</h4>
-          <p className="text-white/70 text-sm">Estudiantes</p>
+          <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{level.revenue.toLocaleString()}</h4>
+          <p className="text-gray-600 dark:text-white/70 text-sm">Ingresos</p>
         </div>
         
         <div className="text-center">
           <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-3">
             <TrendingUp size={24} className="text-white" />
           </div>
-          <h4 className="text-2xl font-bold text-white mb-1">{level.completionRate}%</h4>
-          <p className="text-white/70 text-sm">Tasa de finalización</p>
+          <h4 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">{level.completionRate}%</h4>
+          <p className="text-gray-600 dark:text-white/70 text-sm">Tasa de finalización</p>
         </div>
       </div>
     </div>
@@ -493,30 +493,15 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
   const selectedLevelData = courseLevels.find(level => level.id === selectedLevel)
   
   return (
-    <div className="min-h-screen relative overflow-hidden" style={{background: '#1e081d'}}>
-      {/* Efectos de fondo */}
-      <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tr from-[#a82ba0]/20 via-transparent to-[#e9d1e6]/10 pointer-events-none"></div>
-      
-      {/* Partículas flotantes */}
-      <div className="fixed top-20 left-20 w-4 h-4 bg-purple-400/40 rounded-full kelumy-float pointer-events-none"></div>
-      <div className="fixed top-40 right-32 w-6 h-6 bg-pink-400/50 rounded-full kelumy-pulse delay-1000 pointer-events-none"></div>
-      <div className="fixed bottom-32 left-40 w-3 h-3 bg-purple-300/60 rounded-full kelumy-float delay-2000 pointer-events-none"></div>
-      <div className="fixed bottom-20 right-20 w-5 h-5 bg-pink-300/45 rounded-full kelumy-pulse delay-500 pointer-events-none"></div>
-      <div className="fixed top-60 left-1/3 w-2 h-2 bg-purple-500/50 rounded-full kelumy-float delay-700 pointer-events-none"></div>
-      <div className="fixed bottom-40 right-1/3 w-4 h-4 bg-pink-500/40 rounded-full kelumy-pulse delay-300 pointer-events-none"></div>
-      <div className="fixed top-1/2 left-10 w-3 h-3 bg-purple-400/55 rounded-full kelumy-float delay-1200 pointer-events-none"></div>
-      <div className="fixed bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800 pointer-events-none"></div>
-      
+    <div className="min-h-screen relative overflow-hidden">
       <div className="relative z-10">
         {/* Header con navegación */}
-        <div className="bg-white/10 backdrop-blur-xl border-b border-white/20 px-6 py-4">
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/20 px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
                 onClick={onBack}
-                className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-gray-600 dark:text-white/80 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 <ChevronRight size={20} className="rotate-180" />
                 <span className="font-medium">Volver a la lista</span>
@@ -524,10 +509,10 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
             </div>
             
             <div className="flex items-center gap-3">
-              <button className="p-2 text-white/60 hover:text-white hover:bg-white/20 rounded-lg transition-colors">
+              <button className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-colors">
                 <Settings size={20} />
               </button>
-              <button className="p-2 text-white/60 hover:text-white hover:bg-white/20 rounded-lg transition-colors">
+              <button className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-colors">
                 <Eye size={20} />
               </button>
             </div>
@@ -536,13 +521,13 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
                 <button
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="p-2 text-green-400 hover:text-green-300 hover:bg-green-500/20 rounded-lg transition-colors disabled:opacity-50"
+                  className="p-2 text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 hover:bg-green-500/20 rounded-lg transition-colors disabled:opacity-50"
                 >
                   {isSaving ? <Loader2 size={20} className="animate-spin" /> : <Save size={20} />}
                 </button>
                 <button
                   onClick={handleCancel}
-                  className="p-2 text-red-400 hover:text-red-300 hover:bg-red-500/20 rounded-lg transition-colors"
+                  className="p-2 text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-500/20 rounded-lg transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -550,7 +535,7 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
             ) : (
               <button
                 onClick={handleEdit}
-                className="p-2 text-blue-400 hover:text-blue-300 hover:bg-blue-500/20 rounded-lg transition-colors"
+                className="p-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-500/20 rounded-lg transition-colors"
               >
                 <Edit size={20} />
               </button>
@@ -562,7 +547,7 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
         <div className="max-w-7xl mx-auto px-6 py-8">
           
           {/* Información del curso */}
-          <div className="bg-white/10 backdrop-blur-xl rounded-2xl border border-white/20 p-8 mb-8 shadow-lg">
+          <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-2xl border border-gray-200/60 dark:border-white/20 p-8 mb-8 shadow-lg">
             <div className="flex items-start gap-6">
               {/* Icono del curso */}
               <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg">
@@ -571,17 +556,17 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
               
               {/* Información del curso */}
               <div className="flex-1">
-                <h1 className="text-3xl font-bold text-white mb-2 drop-shadow-sm">{course?.title || 'Cálculo Diferencial e Integral'}</h1>
-                <p className="text-white/80 mb-4 drop-shadow-sm">{course?.description || 'Fundamentos del cálculo matemático: límites, derivadas e integrales'}</p>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2 drop-shadow-sm">{course?.title || 'Cálculo Diferencial e Integral'}</h1>
+                <p className="text-gray-600 dark:text-white/80 mb-4 drop-shadow-sm">{course?.description || 'Fundamentos del cálculo matemático: límites, derivadas e integrales'}</p>
                 
                 {/* Estadísticas del curso */}
-                <div className="flex items-center gap-6 text-sm text-white/70">
+                <div className="flex items-center gap-6 text-sm text-gray-600 dark:text-white/70">
                   <div className="flex items-center gap-1">
                     <Users size={16} />
                     <span>2,156 estudiantes</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Star size={16} className="text-yellow-400" />
+                    <Star size={16} className="text-yellow-600 dark:text-yellow-400" />
                     <span>4.8 (156 valoraciones)</span>
                   </div>
                   <div className="flex items-center gap-1">
@@ -596,10 +581,10 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
                 
                 {/* Etiquetas */}
                 <div className="flex items-center gap-2 mt-4">
-                  <span className="px-3 py-1 bg-yellow-500/20 text-yellow-400 rounded-full text-sm font-medium border border-yellow-400/30">
+                  <span className="px-3 py-1 bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 rounded-full text-sm font-medium border border-yellow-400/30">
                     Intermedio
                   </span>
-                  <span className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm font-medium border border-blue-400/30">
+                  <span className="px-3 py-1 bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full text-sm font-medium border border-blue-400/30">
                     Universidad
                   </span>
                 </div>
@@ -607,10 +592,10 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
               
               {/* Botones de acción */}
               <div className="flex items-center gap-3">
-                <button className="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg font-medium hover:bg-green-500/30 transition-colors border border-green-400/30">
+                <button className="px-4 py-2 bg-green-500/20 text-green-600 dark:text-green-400 rounded-lg font-medium hover:bg-green-500/30 transition-colors border border-green-400/30">
                   Ver Valoraciones
                 </button>
-                <button className="px-4 py-2 bg-purple-500/20 text-purple-400 rounded-lg font-medium hover:bg-purple-500/30 transition-colors border border-purple-400/30">
+                <button className="px-4 py-2 bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg font-medium hover:bg-purple-500/30 transition-colors border border-purple-400/30">
                   Gestionar Contenido
                 </button>
               </div>
@@ -619,8 +604,8 @@ const VistaNivelesCurso = ({ course, onBack, onEdit }) => {
           
            {/* Título de la sección */}
            <div className="mb-6">
-             <h2 className="text-2xl font-bold text-white drop-shadow-sm">Niveles del Curso</h2>
-             <p className="text-white/80 mt-1 drop-shadow-sm">Cada nivel se puede comprar por separado o todos juntos en el curso completo</p>
+             <h2 className="text-2xl font-bold text-gray-900 dark:text-white drop-shadow-sm">Niveles del Curso</h2>
+             <p className="text-gray-600 dark:text-white/80 mt-1 drop-shadow-sm">Cada nivel se puede comprar por separado o todos juntos en el curso completo</p>
            </div>
            
            {/* Precio del curso completo */}

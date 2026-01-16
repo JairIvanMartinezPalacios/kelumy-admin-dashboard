@@ -74,29 +74,29 @@ const LeccionItem = ({
       onDrop={(e) => onDrop(e, moduleId, lessonIndex)}
       className={`flex items-center justify-between p-4 backdrop-blur-sm rounded-lg transition-all duration-300 group border ${
         isDragged
-          ? 'opacity-50 bg-purple-500/20 border-purple-400/50'
+          ? 'opacity-50 bg-purple-500/20 border-purple-400/50 dark:border-purple-400/50'
           : isDragOver
-          ? 'bg-purple-500/30 border-purple-400/70 border-2 scale-105'
-          : 'bg-white/5 hover:bg-white/10 border-white/20'
+          ? 'bg-purple-500/30 dark:bg-purple-500/30 border-purple-400/70 dark:border-purple-400/70 border-2 scale-105'
+          : 'bg-gray-50/80 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 border-gray-200/60 dark:border-white/20'
       } cursor-move`}
     >
       <div className="flex items-center gap-4 flex-1">
         <div className="flex items-center gap-2">
-          <Move size={16} className={`${isDragged ? 'text-purple-400' : 'text-white/60'} cursor-grab active:cursor-grabbing`} />
-          <FileIcon size={20} className="text-white/80" />
+          <Move size={16} className={`${isDragged ? 'text-purple-600 dark:text-purple-400' : 'text-gray-600 dark:text-white/60'} cursor-grab active:cursor-grabbing`} />
+          <FileIcon size={20} className="text-gray-700 dark:text-white/80" />
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <h4 className="font-medium text-white truncate drop-shadow-sm">{lesson.title}</h4>
+            <h4 className="font-medium text-gray-900 dark:text-white truncate drop-shadow-sm">{lesson.title}</h4>
             {lesson.isPreview && (
-              <span className="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full border border-blue-400/30">
+              <span className="px-2 py-1 bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs rounded-full border border-blue-400/30">
                 Vista previa
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-4 text-sm text-white/70">
+          <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-white/70">
             <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeColor(lesson.type)}`}>
               {getTypeText(lesson.type)}
             </span>
@@ -129,8 +129,8 @@ const LeccionItem = ({
           onClick={() => toggleLessonPreview(moduleId, lesson.id)}
           className={`p-2 rounded-lg transition-colors ${
             lesson.isPreview
-              ? 'text-blue-400 bg-blue-500/20 border border-blue-400/30'
-              : 'text-white/60 hover:text-blue-400 hover:bg-blue-500/20 hover:border hover:border-blue-400/30'
+              ? 'text-blue-600 dark:text-blue-400 bg-blue-500/20 border border-blue-400/30'
+              : 'text-gray-600 dark:text-white/60 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/20 hover:border hover:border-blue-400/30'
           }`}
           title={lesson.isPreview ? 'Quitar vista previa' : 'Marcar como vista previa'}
         >
@@ -139,7 +139,7 @@ const LeccionItem = ({
 
         <button
           onClick={() => handlePlayLesson(moduleId, lesson.id)}
-          className="p-2 text-white/60 hover:text-purple-400 hover:bg-purple-500/20 hover:border hover:border-purple-400/30 rounded-lg transition-colors"
+          className="p-2 text-gray-600 dark:text-white/60 hover:text-purple-600 dark:hover:text-purple-400 hover:bg-purple-500/20 hover:border hover:border-purple-400/30 rounded-lg transition-colors"
           title="Reproducir lección"
         >
           <Play size={16} />
@@ -147,7 +147,7 @@ const LeccionItem = ({
 
         <button
           onClick={() => handleEditLesson(moduleId, lesson.id)}
-          className="p-2 text-white/60 hover:text-blue-400 hover:bg-blue-500/20 hover:border hover:border-blue-400/30 rounded-lg transition-colors"
+          className="p-2 text-gray-600 dark:text-white/60 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/20 hover:border hover:border-blue-400/30 rounded-lg transition-colors"
           title="Editar lección"
         >
           <Edit size={16} />
@@ -155,7 +155,7 @@ const LeccionItem = ({
 
         <button
           onClick={() => handleDuplicateLesson(moduleId, lesson.id)}
-          className="p-2 text-white/60 hover:text-white/80 hover:bg-white/10 rounded-lg transition-colors"
+          className="p-2 text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white/80 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors"
           title="Duplicar lección"
         >
           <Copy size={16} />
@@ -163,7 +163,7 @@ const LeccionItem = ({
 
         <button
           onClick={() => handleDeleteLesson(moduleId, lesson.id)}
-          className="p-2 text-white/60 hover:text-red-400 hover:bg-red-500/20 hover:border hover:border-red-400/30 rounded-lg transition-colors"
+          className="p-2 text-gray-600 dark:text-white/60 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/20 hover:border hover:border-red-400/30 rounded-lg transition-colors"
           title="Eliminar lección"
         >
           <Trash2 size={16} />

@@ -516,7 +516,7 @@ const GestionTransacciones = () => {
                   </td>
                 </tr>
               ) : (
-                transaccionesPaginadas.map((transaccion) => (
+                transaccionesPaginadas.map((transaccion, index) => (
                   <tr key={transaccion.id} className="hover:bg-white/10 transition-all duration-200 animate-tableRowIn" style={{ animationDelay: `${index * 0.05}s` }}>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-white drop-shadow-sm">
                       {formatearFecha(transaccion.fecha)}

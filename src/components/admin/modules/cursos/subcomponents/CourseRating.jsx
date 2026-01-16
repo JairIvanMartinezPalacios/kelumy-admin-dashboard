@@ -154,10 +154,10 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
   }, [])
   
   const getRatingColor = useCallback((rating) => {
-    if (rating <= 2) return 'text-red-500'
-    if (rating === 3) return 'text-yellow-500'
-    if (rating >= 4) return 'text-green-500'
-    return 'text-gray-300'
+    if (rating <= 2) return 'text-red-600 dark:text-red-400'
+    if (rating === 3) return 'text-yellow-600 dark:text-yellow-400'
+    if (rating >= 4) return 'text-green-600 dark:text-green-400'
+    return 'text-gray-300 dark:text-gray-500'
   }, [])
   
   // Función para marcar una reseña como útil
@@ -257,8 +257,8 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
               size={24}
               className={`${
                 isFilled 
-                  ? 'text-yellow-400 fill-current' 
-                  : 'text-gray-300'
+                  ? 'text-yellow-500 dark:text-yellow-400 fill-current' 
+                  : 'text-gray-300 dark:text-gray-500'
               }`}
             />
           </button>
@@ -269,12 +269,12 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
   
   // Componente para el formulario de reseña
   const ReviewForm = () => (
-    <div className="bg-white rounded-xl border border-gray-200 p-6">
-      <h3 className="text-xl font-semibold text-gray-900 mb-4">Deja tu reseña</h3>
+    <div className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
+      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Deja tu reseña</h3>
       
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">
             Calificación *
           </label>
           <div className="flex items-center gap-3">
@@ -294,30 +294,30 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
         </div>
         
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-gray-700 dark:text-white/80 mb-2">
             Reseña (opcional)
           </label>
           <textarea
             value={review}
             onChange={(e) => setReview(e.target.value)}
             rows={4}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+            className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
             placeholder="Comparte tu experiencia con este curso..."
             maxLength={500}
           />
-          <div className="text-right text-sm text-gray-500 mt-1">
+          <div className="text-right text-sm text-gray-500 dark:text-white/50 mt-1">
             {review.length}/500 caracteres
           </div>
         </div>
         
         <div className="flex items-center justify-between">
-          <div className="text-sm text-gray-500">
+          <div className="text-sm text-gray-500 dark:text-white/50">
             * Campos obligatorios
           </div>
           <button
             type="submit"
             disabled={isSubmitting || rating === 0}
-            className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+            className="px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
           >
             {isSubmitting ? (
               <>
@@ -336,25 +336,25 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
   // Componente para mostrar las reseñas existentes
   const ReviewsList = () => (
     <div className="space-y-4">
-      <h3 className="text-xl font-semibold text-gray-900 mb-4">
+      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
         Reseñas de estudiantes ({existingReviews.length})
       </h3>
       
       {existingReviews.map((review) => (
-        <div key={review.id} className="bg-white rounded-xl border border-gray-200 p-6">
+        <div key={review.id} className="bg-white dark:bg-white/10 rounded-xl border border-gray-200 dark:border-white/20 p-6">
           <div className="flex items-start justify-between mb-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                <User size={20} className="text-primary-600" />
+              <div className="w-10 h-10 bg-purple-100 dark:bg-purple-500/20 rounded-full flex items-center justify-center">
+                <User size={20} className="text-purple-600 dark:text-purple-400" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-medium text-gray-900">{review.user}</span>
+                  <span className="font-medium text-gray-900 dark:text-white">{review.user}</span>
                   {review.verified && (
-                    <CheckCircle size={16} className="text-green-500" />
+                    <CheckCircle size={16} className="text-green-600 dark:text-green-400" />
                   )}
                 </div>
-                <div className="flex items-center gap-2 text-sm text-gray-500">
+                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-white/70">
                   <StarRating rating={review.rating} />
                   <span>•</span>
                   <span>{new Date(review.date).toLocaleDateString()}</span>
@@ -363,17 +363,17 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
             </div>
           </div>
           
-          <p className="text-gray-700 mb-4">{review.review}</p>
+          <p className="text-gray-700 dark:text-white/80 mb-4">{review.review}</p>
           
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 text-sm text-gray-500">
+              <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-white/70">
                 <button 
                   onClick={() => handleHelpful(review.id)}
                   className={`flex items-center gap-1 transition-colors ${
                     helpfulReviews.has(review.id)
-                      ? 'text-green-600 font-semibold'
-                      : 'hover:text-primary-600'
+                      ? 'text-green-600 dark:text-green-400 font-semibold'
+                      : 'hover:text-purple-600 dark:hover:text-purple-400'
                   }`}
                 >
                   <ThumbsUp size={16} className={helpfulReviews.has(review.id) ? 'fill-current' : ''} />
@@ -383,8 +383,8 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
                   onClick={() => handleNotHelpful(review.id)}
                   className={`flex items-center gap-1 transition-colors ${
                     notHelpfulReviews.has(review.id)
-                      ? 'text-red-600 font-semibold'
-                      : 'hover:text-primary-600'
+                      ? 'text-red-600 dark:text-red-400 font-semibold'
+                      : 'hover:text-purple-600 dark:hover:text-purple-400'
                   }`}
                 >
                   <ThumbsDown size={16} className={notHelpfulReviews.has(review.id) ? 'fill-current' : ''} />
@@ -394,8 +394,8 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
                   onClick={() => handleReply(review.id)}
                   className={`flex items-center gap-1 transition-colors ${
                     replyToReview === review.id
-                      ? 'text-primary-600 font-semibold'
-                      : 'hover:text-primary-600'
+                      ? 'text-purple-600 dark:text-purple-400 font-semibold'
+                      : 'hover:text-purple-600 dark:hover:text-purple-400'
                   }`}
                 >
                   <MessageCircle size={16} />
@@ -406,30 +406,30 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
             
             {/* Formulario de respuesta */}
             {replyToReview === review.id && (
-              <form onSubmit={(e) => handleSubmitReply(review.id, e)} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+              <form onSubmit={(e) => handleSubmitReply(review.id, e)} className="bg-gray-50 dark:bg-white/5 rounded-lg p-4 border border-gray-200 dark:border-white/20">
                 <textarea
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent mb-3"
+                  className="w-full px-3 py-2 border border-gray-200/60 dark:border-white/20 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent mb-3 bg-gray-50 dark:bg-white/10 text-gray-900 dark:text-white"
                   placeholder="Escribe tu respuesta..."
                   maxLength={500}
                 />
                 <div className="flex items-center justify-between">
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs text-gray-500 dark:text-white/50">
                     {replyText.length}/500 caracteres
                   </div>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => handleReply(review.id)}
-                      className="px-4 py-2 text-sm text-gray-600 hover:text-gray-800 transition-colors"
+                      className="px-4 py-2 text-sm text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white transition-colors"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="px-4 py-2 text-sm bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+                      className="px-4 py-2 text-sm bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:from-purple-700 hover:to-pink-700 transition-colors"
                     >
                       Enviar Respuesta
                     </button>
@@ -446,17 +446,17 @@ const CourseRating = ({ courseId, onRatingSubmit }) => {
   // Componente para el mensaje de agradecimiento
   const ThankYouMessage = () => (
     <div 
-      className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
+      className="fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md overflow-hidden flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
       style={{ zIndex: 9999 }}
     >
-      <div className="bg-white rounded-xl p-8 text-center max-w-md mx-4">
-        <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <CheckCircle size={32} className="text-green-600" />
+      <div className="bg-white dark:bg-white/10 rounded-xl p-8 text-center max-w-md mx-4 border border-gray-200/60 dark:border-white/20">
+        <div className="w-16 h-16 bg-green-100 dark:bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+          <CheckCircle size={32} className="text-green-600 dark:text-green-400" />
         </div>
-        <h3 className="text-xl font-semibold text-gray-900 mb-2">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
           ¡Gracias por tu reseña!
         </h3>
-        <p className="text-gray-600">
+        <p className="text-gray-600 dark:text-white/80">
           Tu opinión nos ayuda a mejorar nuestros cursos. Tu reseña será publicada después de la revisión.
         </p>
       </div>

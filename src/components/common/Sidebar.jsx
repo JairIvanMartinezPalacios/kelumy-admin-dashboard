@@ -4,6 +4,7 @@
 
 // Importa React para crear componentes funcionales
 import React, { useState, useEffect, useRef } from 'react'
+import { useTheme } from '../../context/ThemeContext'
 
 // Importa iconos de la librería Lucide React para la interfaz
 import {
@@ -17,7 +18,7 @@ import {
   MessageCircle,  // Icono de mensaje para "Soporte"
   Target,         // Icono de objetivo para "Productos"
   DollarSign,     // Icono de dólar para "Finanzas"
-  Shield,         // Icono de escudo para "Administrativo"
+  Briefcase,      // Icono de maletín para "Administrativo"
   BarChart3,      // Icono de gráfico para "Reportes"
   FileText,       // Icono de documento para "Contenido"
   Calendar,       // Icono de calendario para "Eventos"
@@ -103,6 +104,9 @@ const Sidebar = ({
   
   // Usa el hook personalizado para detectar el tamaño de la pantalla
   const screenSize = useScreenSize()
+  
+  // Obtiene el tema actual del contexto
+  const { esOscuro } = useTheme()
   
   // ========================================
   // ESTADO PARA TOOLTIP MÓVIL - Long press
@@ -367,7 +371,7 @@ const Sidebar = ({
     // SECCIÓN FINANCIERA Y ADMINISTRATIVA
     // ========================================
     { id: 'finanzas', label: 'Finanzas y Contabilidad', icon: DollarSign },          // Módulo financiero, facturación y pagos
-    { id: 'administrativo', label: 'Administrativo', icon: Shield },                 // Funciones administrativas y seguridad del sistema
+    { id: 'administrativo', label: 'Administrativo', icon: Briefcase },             // Funciones administrativas y gestión del sistema
     { id: 'reportes', label: 'Reportes Financieros y Analítica', icon: BarChart3 },  // Generación de reportes y análisis de datos
     
     // ========================================
@@ -408,17 +412,21 @@ const Sidebar = ({
       {/* Contenedor principal del sidebar con configuraciones separadas */}
       <div 
         className={`
-          fixed inset-y-0 left-0 z-50 backdrop-blur-2xl border-r border-purple-400/30 shadow-2xl transform transition-all duration-300 ease-in-out sidebar-compact-transition sidebar-web-optimized
+          fixed inset-y-0 left-0 z-50 backdrop-blur-2xl border-r border-purple-400/30 dark:border-purple-400/30 shadow-2xl transform transition-all duration-300 ease-in-out sidebar-compact-transition sidebar-web-optimized
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
           lg:relative lg:translate-x-0 lg:inset-auto lg:h-full
           flex flex-col
           ${currentConfig.fixedWidth ? 'w-72' : (sidebarCompact ? 'w-16' : 'w-64 xl:w-72')}
         `}
         style={{
-          background: 'linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(75, 0, 130, 0.1) 100%)',
+          background: esOscuro
+            ? 'linear-gradient(135deg, rgba(138, 43, 226, 0.15) 0%, rgba(75, 0, 130, 0.1) 100%)'
+            : 'linear-gradient(135deg, rgba(54, 22, 53, 0.8) 0%, rgba(75, 0, 130, 0.6) 100%)',
           backdropFilter: 'blur(20px) saturate(180%)',
           WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          border: '1px solid rgba(138, 43, 226, 0.2)',
+          border: esOscuro
+            ? '1px solid rgba(138, 43, 226, 0.2)'
+            : '1px solid rgba(138, 43, 226, 0.4)',
           boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
         }}
         onMouseEnter={() => {

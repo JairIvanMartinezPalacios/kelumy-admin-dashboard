@@ -16,6 +16,9 @@ import {
   X          // Icono de X para cerrar sidebar
 } from 'lucide-react'
 
+// Importa el componente de botón de cambio de tema
+import BotonCambiarTema from './BotonCambiarTema'
+
 // ========================================
 // COMPONENTE NAVBAR - Barra de navegación superior
 // ========================================
@@ -230,6 +233,13 @@ const Navbar = ({
               items-center: centra verticalmente
               space-x-4: espacio horizontal de 16px entre elementos */}
           <div className="flex items-center space-x-4">
+            
+            {/* ========================================
+                CAMBIO DE TEMA - Botón de tema claro/oscuro
+                ======================================== */}
+            
+            {/* Botón para cambiar entre tema claro y oscuro */}
+            <BotonCambiarTema />
             
             {/* ========================================
                 NOTIFICACIONES - Botón de campana

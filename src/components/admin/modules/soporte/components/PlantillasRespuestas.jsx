@@ -286,9 +286,8 @@ const PlantillasRespuestas = () => {
       {/* Modal de Crear/Editar Plantilla */}
       {(showCreateModal || showEditModal) && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
           onClick={() => { setShowCreateModal(false); setShowEditModal(false); setSelectedTemplate(null); }}
-          className="flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
           style={{ zIndex: 9999 }}
         >
           <div 
@@ -415,9 +414,8 @@ const PlantillasRespuestas = () => {
       {/* Modal de Vista Previa */}
       {showPreviewModal && selectedTemplate && (
         <div 
-          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999]"
+          className="fixed inset-0 bg-black/90 backdrop-blur-md overflow-hidden z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
           onClick={() => { setShowPreviewModal(false); setSelectedTemplate(null); }}
-          className="flex items-start justify-center pt-20 md:pt-24 px-4 pb-4"
           style={{ zIndex: 9999 }}
         >
           <div 

@@ -129,15 +129,15 @@ const ModalAlertas = ({ isOpen, onClose }) => {
 
   return (
     <div 
-      className="fixed inset-0 bg-black/90 backdrop-blur-md z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6 animate-fade-in"
+      className="fixed inset-0 bg-gray-900/60 dark:bg-black/60 backdrop-blur-md z-[9999] flex items-start justify-center pt-20 md:pt-24 px-4 md:px-6 pb-4 md:pb-6 animate-fade-in"
       onClick={onClose}
     >
       <div 
-        className="bg-gradient-to-br from-[#1e081d] via-purple-900/20 to-[#1e081d] border border-white/30 rounded-3xl w-[95vw] sm:w-[90vw] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl animate-scale-in flex flex-col overflow-hidden"
+        className="bg-white/80 dark:bg-[#1e081d] border border-gray-200/60 dark:border-white/30 rounded-3xl w-[calc(100vw-80px)] sm:w-[calc(100vw-120px)] lg:w-[calc(100vw-320px)] xl:w-[calc(100vw-352px)] max-w-4xl h-[90vh] sm:h-[85vh] shadow-2xl dark:shadow-black/50 animate-scale-in flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-white/20 flex items-center justify-between bg-gradient-to-r from-purple-900/40 via-pink-900/30 to-purple-900/40 flex-shrink-0">
+        <div className="px-6 py-5 border-b border-gray-200/60 dark:border-white/20 flex items-center justify-between bg-gradient-to-r from-purple-100/80 via-pink-100/60 to-purple-100/80 dark:from-purple-900/40 dark:via-pink-900/30 dark:to-purple-900/40 flex-shrink-0">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-600 to-orange-600 flex items-center justify-center shadow-lg relative">
               <Bell size={28} className="text-white" />
@@ -148,8 +148,8 @@ const ModalAlertas = ({ isOpen, onClose }) => {
               )}
             </div>
             <div>
-              <h3 className="text-2xl font-bold text-white">Alertas y Notificaciones</h3>
-              <p className="text-sm text-white/70 mt-1">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Alertas y Notificaciones</h3>
+              <p className="text-sm text-gray-600 dark:text-white/70 mt-1">
                 {unreadCount > 0 ? `${unreadCount} alertas sin leer` : 'Todas las alertas leídas'}
               </p>
             </div>
@@ -158,7 +158,7 @@ const ModalAlertas = ({ isOpen, onClose }) => {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-all duration-200 flex items-center gap-2 text-sm"
+                className="px-4 py-2 rounded-lg bg-white dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/20 text-gray-700 dark:text-white transition-all duration-200 flex items-center gap-2 text-sm"
               >
                 <CheckCheck className="w-4 h-4" />
                 Marcar todas
@@ -166,13 +166,13 @@ const ModalAlertas = ({ isOpen, onClose }) => {
             )}
             <button
               onClick={() => {}}
-              className="p-2 hover:bg-white/20 rounded-lg transition-all text-white/70 hover:text-white"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-white/20 rounded-lg transition-all text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white"
             >
               <Settings className="w-5 h-5" />
             </button>
             <button 
               onClick={onClose}
-              className="p-2.5 hover:bg-white/20 rounded-xl transition-all text-white/70 hover:text-white hover:rotate-90 duration-300"
+              className="p-2.5 hover:bg-gray-100 dark:hover:bg-white/20 rounded-xl transition-all text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:rotate-90 duration-300"
             >
               <X size={26} />
             </button>
@@ -180,8 +180,8 @@ const ModalAlertas = ({ isOpen, onClose }) => {
         </div>
 
         {/* Filtros */}
-        <div className="px-6 py-4 border-b border-white/20 flex items-center gap-3 flex-wrap bg-white/5 flex-shrink-0">
-          <Filter className="w-5 h-5 text-white/70" />
+        <div className="px-6 py-4 border-b border-gray-200/60 dark:border-white/20 flex items-center gap-3 flex-wrap bg-gray-50/80 dark:bg-white/5 flex-shrink-0">
+          <Filter className="w-5 h-5 text-gray-600 dark:text-white/70" />
           {[
             { id: 'all', label: 'Todas' },
             { id: 'unread', label: 'No leídas', count: unreadCount },
@@ -192,8 +192,8 @@ const ModalAlertas = ({ isOpen, onClose }) => {
               onClick={() => setFilter(f.id)}
               className={`px-4 py-2 rounded-lg border-2 transition-all duration-200 text-sm font-medium ${
                 filter === f.id
-                  ? 'border-purple-500 bg-purple-500/20 text-white'
-                  : 'border-white/20 bg-white/5 text-white/70 hover:border-white/40 hover:bg-white/10'
+                  ? 'border-purple-500 bg-purple-500/20 text-gray-900 dark:text-white'
+                  : 'border-gray-200/60 dark:border-white/20 bg-white dark:bg-white/5 text-gray-700 dark:text-white/70 hover:border-gray-300 dark:hover:border-white/40 hover:bg-gray-100 dark:hover:bg-white/10'
               }`}
             >
               {f.label}
@@ -210,9 +210,9 @@ const ModalAlertas = ({ isOpen, onClose }) => {
         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
           {filteredAlertas.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center">
-              <Bell className="w-16 h-16 text-white/20 mb-4" />
-              <h4 className="text-white font-semibold mb-2">No hay alertas</h4>
-              <p className="text-white/60 text-sm">Todas las alertas están al día</p>
+              <Bell className="w-16 h-16 text-gray-300 dark:text-white/20 mb-4" />
+              <h4 className="text-gray-900 dark:text-white font-semibold mb-2">No hay alertas</h4>
+              <p className="text-gray-600 dark:text-white/60 text-sm">Todas las alertas están al día</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -225,8 +225,8 @@ const ModalAlertas = ({ isOpen, onClose }) => {
                     key={alerta.id}
                     className={`p-4 rounded-xl border-2 transition-all duration-200 ${
                       alerta.read
-                        ? 'bg-white/5 border-white/10'
-                        : 'bg-white/10 border-white/20 shadow-lg'
+                        ? 'bg-gray-50/80 dark:bg-white/5 border-gray-200/60 dark:border-white/10'
+                        : 'bg-white dark:bg-white/10 border-gray-200/60 dark:border-white/20 shadow-lg'
                     } ${colorClasses}`}
                   >
                     <div className="flex items-start gap-4">
@@ -235,20 +235,20 @@ const ModalAlertas = ({ isOpen, onClose }) => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-3 mb-2">
-                          <h4 className={`font-semibold ${alerta.read ? 'text-white/80' : 'text-white'}`}>
+                          <h4 className={`font-semibold ${alerta.read ? 'text-gray-700 dark:text-white/80' : 'text-gray-900 dark:text-white'}`}>
                             {alerta.title}
                           </h4>
                           {alerta.important && !alerta.read && (
-                            <span className="px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 text-xs font-medium border border-red-500/30 flex-shrink-0">
+                            <span className="px-2 py-0.5 rounded-full bg-red-500/20 text-red-600 dark:text-red-400 text-xs font-medium border border-red-500/30 flex-shrink-0">
                               Importante
                             </span>
                           )}
                         </div>
-                        <p className={`text-sm mb-2 ${alerta.read ? 'text-white/60' : 'text-white/80'}`}>
+                        <p className={`text-sm mb-2 ${alerta.read ? 'text-gray-600 dark:text-white/60' : 'text-gray-700 dark:text-white/80'}`}>
                           {alerta.message}
                         </p>
                         <div className="flex items-center gap-4">
-                          <div className="flex items-center gap-1 text-xs text-white/50">
+                          <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-white/50">
                             <Clock className="w-3 h-3" />
                             {alerta.time}
                           </div>
@@ -256,14 +256,14 @@ const ModalAlertas = ({ isOpen, onClose }) => {
                             {!alerta.read && (
                               <button
                                 onClick={() => markAsRead(alerta.id)}
-                                className="text-xs text-purple-400 hover:text-purple-300 transition-colors"
+                                className="text-xs text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
                               >
                                 Marcar como leída
                               </button>
                             )}
                             <button
                               onClick={() => deleteAlerta(alerta.id)}
-                              className="text-xs text-red-400 hover:text-red-300 transition-colors flex items-center gap-1"
+                              className="text-xs text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors flex items-center gap-1"
                             >
                               <Trash2 className="w-3 h-3" />
                               Eliminar
@@ -280,8 +280,8 @@ const ModalAlertas = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-white/20 flex items-center justify-between bg-white/5 flex-shrink-0">
-          <p className="text-white/60 text-sm">
+        <div className="px-6 py-4 border-t border-gray-200/60 dark:border-white/20 flex items-center justify-between bg-gray-50/80 dark:bg-white/5 flex-shrink-0">
+          <p className="text-gray-600 dark:text-white/60 text-sm">
             {filteredAlertas.length} {filteredAlertas.length === 1 ? 'alerta' : 'alertas'} {filter === 'all' ? 'en total' : filter === 'unread' ? 'sin leer' : 'importantes'}
           </p>
           <button

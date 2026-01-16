@@ -25,7 +25,7 @@ import {
 } from 'lucide-react'
 
 // Importa el componente SimpleChart real
-import SimpleChart from '../../../../charts/SimpleChart'
+import SimpleChart from '@/components/charts/SimpleChart'
 
 // Importa subcomponentes
 import { TarjetaMetrica } from './subcomponents'
@@ -78,42 +78,28 @@ const AnaliticasCurso = ({ courseId }) => {
   // ========================================
   
   return (
-    <div className="min-h-screen relative overflow-hidden pb-8" style={{background: '#1e081d'}}>
-      {/* Efectos de fondo */}
-      <div className="fixed inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-pink-900/20 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tl from-[#e9d1e6]/15 via-transparent to-[#d0008b]/25 pointer-events-none"></div>
-      <div className="fixed inset-0 bg-gradient-to-tr from-[#a82ba0]/20 via-transparent to-[#e9d1e6]/10 pointer-events-none"></div>
-      
-      {/* Partículas flotantes */}
-      <div className="fixed top-20 left-20 w-4 h-4 bg-purple-400/40 rounded-full kelumy-float pointer-events-none"></div>
-      <div className="fixed top-40 right-32 w-6 h-6 bg-pink-400/50 rounded-full kelumy-pulse delay-1000 pointer-events-none"></div>
-      <div className="fixed bottom-32 left-40 w-3 h-3 bg-purple-300/60 rounded-full kelumy-float delay-2000 pointer-events-none"></div>
-      <div className="fixed bottom-20 right-20 w-5 h-5 bg-pink-300/45 rounded-full kelumy-pulse delay-500 pointer-events-none"></div>
-      <div className="fixed top-60 left-1/3 w-2 h-2 bg-purple-500/50 rounded-full kelumy-float delay-700 pointer-events-none"></div>
-      <div className="fixed bottom-40 right-1/3 w-4 h-4 bg-pink-500/40 rounded-full kelumy-pulse delay-300 pointer-events-none"></div>
-      <div className="fixed top-1/2 left-10 w-3 h-3 bg-purple-400/55 rounded-full kelumy-float delay-1200 pointer-events-none"></div>
-      <div className="fixed bottom-1/3 right-10 w-4 h-4 bg-pink-400/45 rounded-full kelumy-pulse delay-800 pointer-events-none"></div>
-      
+    <div className="min-h-screen relative overflow-hidden pb-8">
       <div className="relative z-10 p-6">
         {/* Encabezado con controles */}
         <div className="flex justify-between items-center">
           <div>
-            <h2 className="text-xl font-semibold text-white drop-shadow-lg">Analíticas del Curso</h2>
-            <p className="text-white/80 drop-shadow-md">Métricas de rendimiento y engagement de estudiantes</p>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white drop-shadow-lg">Analíticas del Curso</h2>
+            <p className="text-gray-600 dark:text-white/80 drop-shadow-md">Métricas de rendimiento y engagement de estudiantes</p>
           </div>
           <div className="flex gap-3">
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
-              className="px-3 py-2 bg-white/10 backdrop-blur-sm border border-white/30 rounded-lg text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50"
+              className="px-3 py-2 bg-gray-50 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/30 rounded-lg text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 dark:focus:border-purple-500/50 [&>option]:bg-gray-50 [&>option]:text-gray-900 dark:[&>option]:bg-gray-800 dark:[&>option]:text-white"
+              style={{ color: 'inherit' }}
             >
               {TIME_RANGE_OPTIONS.map(option => (
-                <option key={option.value} value={option.value} className="bg-gray-800">
+                <option key={option.value} value={option.value} style={{ backgroundColor: '#1f2937', color: '#ffffff' }}>
                   {option.label}
                 </option>
               ))}
             </select>
-            <button className="px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white/80 hover:text-white hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2">
+            <button className="px-4 py-2 bg-gray-100 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/20 text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/20 rounded-lg transition-all duration-300 flex items-center gap-2">
               <RefreshCw size={16} />
             Actualizar
           </button>
@@ -152,12 +138,12 @@ const AnaliticasCurso = ({ courseId }) => {
       {/* Gráficos principales */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         {/* Inscripciones */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-lg border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-lg border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
             <TrendingUp size={20} />
             Inscripciones por Período
           </h3>
-          <div className="bg-white/5 rounded-lg p-4 border border-white/10">
+          <div className="bg-gray-50/80 dark:bg-white/5 rounded-lg p-4 border border-gray-200/60 dark:border-white/10">
             <SimpleChart 
               data={chartData} 
               type="line" 
@@ -168,12 +154,12 @@ const AnaliticasCurso = ({ courseId }) => {
           </div>
           <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
             <div className="text-center">
-              <p className="text-white/70">Esta semana</p>
-              <p className="text-xl font-semibold text-purple-400">+{totalEnrollments}</p>
+              <p className="text-gray-600 dark:text-white/70">Esta semana</p>
+              <p className="text-xl font-semibold text-purple-600 dark:text-purple-400">+{totalEnrollments}</p>
             </div>
             <div className="text-center">
-              <p className="text-white/70">Promedio diario</p>
-              <p className="text-xl font-semibold text-white drop-shadow-sm">
+              <p className="text-gray-600 dark:text-white/70">Promedio diario</p>
+              <p className="text-xl font-semibold text-gray-900 dark:text-white drop-shadow-sm">
                 {averageDailyEnrollments}
               </p>
             </div>
@@ -181,18 +167,18 @@ const AnaliticasCurso = ({ courseId }) => {
         </div>
         
         {/* Lecciones Más Vistas */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-lg border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-lg border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
             <Eye size={20} />
             Lecciones Más Vistas
           </h3>
           <div className="space-y-4">
             {analyticsData.engagement.mostWatchedLessons.map((lesson, index) => (
-              <div key={index} className="p-4 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-all duration-200">
+              <div key={index} className="p-4 bg-gray-50/80 dark:bg-white/5 rounded-lg border border-gray-200/60 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex-1">
-                    <h4 className="text-sm font-semibold text-white mb-1">{lesson.title}</h4>
-                    <div className="flex items-center gap-4 text-xs text-white/60">
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-1">{lesson.title}</h4>
+                    <div className="flex items-center gap-4 text-xs text-gray-600 dark:text-white/60">
                       <span className="flex items-center gap-1">
                         <Eye size={12} />
                         {formatNumber(lesson.views)} vistas
@@ -209,36 +195,36 @@ const AnaliticasCurso = ({ courseId }) => {
                   </div>
                   {lesson.rating && (
                     <div className="flex items-center gap-1 bg-yellow-500/20 px-2 py-1 rounded-full border border-yellow-400/30">
-                      <Star size={12} className="text-yellow-400 fill-yellow-400" />
-                      <span className="text-xs font-semibold text-yellow-400">{lesson.rating}</span>
+                      <Star size={12} className="text-yellow-600 dark:text-yellow-400 fill-yellow-600 dark:fill-yellow-400" />
+                      <span className="text-xs font-semibold text-yellow-600 dark:text-yellow-400">{lesson.rating}</span>
                     </div>
                   )}
                 </div>
                 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-white/70">Tasa de Completación</span>
-                    <span className="text-xs font-semibold text-green-400">{lesson.completion}%</span>
+                    <span className="text-xs text-gray-600 dark:text-white/70">Tasa de Completación</span>
+                    <span className="text-xs font-semibold text-green-600 dark:text-green-400">{lesson.completion}%</span>
                   </div>
-                  <div className="w-full bg-white/10 rounded-full h-2">
+                  <div className="w-full bg-gray-200 dark:bg-white/10 rounded-full h-2">
                     <div
                       className="bg-gradient-to-r from-blue-500 to-cyan-500 h-2 rounded-full transition-all duration-500"
                       style={{ width: `${lesson.completion}%` }}
                     />
                   </div>
                   
-                  <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-white/10">
+                  <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-gray-200 dark:border-white/10">
                     <div>
-                      <p className="text-xs text-white/60 mb-1">Tiempo Promedio</p>
-                      <p className="text-sm font-semibold text-white">{lesson.avgWatchTime}</p>
+                      <p className="text-xs text-gray-600 dark:text-white/60 mb-1">Tiempo Promedio</p>
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">{lesson.avgWatchTime}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-white/60 mb-1">Tasa de Retención</p>
-                      <p className="text-sm font-semibold text-purple-400">{lesson.retentionRate}%</p>
+                      <p className="text-xs text-gray-600 dark:text-white/60 mb-1">Tasa de Retención</p>
+                      <p className="text-sm font-semibold text-purple-600 dark:text-purple-400">{lesson.retentionRate}%</p>
                     </div>
                   </div>
                   
-                  <div className="text-xs text-white/50 mt-2">
+                  <div className="text-xs text-gray-500 dark:text-white/50 mt-2">
                     Última visualización: {formatDateWithShortMonth(lesson.lastViewed)}
                   </div>
                 </div>
@@ -251,16 +237,16 @@ const AnaliticasCurso = ({ courseId }) => {
       {/* Engagement y Progreso */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         {/* Puntos de Abandono */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
-            <AlertCircle size={20} className="text-red-400" />
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+            <AlertCircle size={20} className="text-red-600 dark:text-red-400" />
             Puntos de Abandono
           </h3>
           <div className="space-y-3">
             {analyticsData.engagement.dropOffPoints.map((point, index) => (
               <div key={index} className="flex items-center justify-between p-4 bg-red-500/10 rounded-lg border border-red-500/20 hover:bg-red-500/15 transition-all duration-200">
-                <span className="text-sm font-medium text-white">{point.lesson}</span>
-                <span className="text-sm font-bold text-red-400 px-3 py-1 bg-red-500/20 rounded-lg border border-red-500/30">
+                <span className="text-sm font-medium text-gray-900 dark:text-white">{point.lesson}</span>
+                <span className="text-sm font-bold text-red-600 dark:text-red-400 px-3 py-1 bg-red-500/20 rounded-lg border border-red-500/30">
                   {point.dropOffRate}%
                 </span>
               </div>
@@ -269,26 +255,26 @@ const AnaliticasCurso = ({ courseId }) => {
         </div>
         
         {/* Métricas de Engagement */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
-            <Activity size={20} className="text-green-400" />
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+            <Activity size={20} className="text-green-600 dark:text-green-400" />
             Métricas de Engagement
           </h3>
           <div className="space-y-4">
-            <div className="p-4 bg-white/5 rounded-lg border border-white/10">
+            <div className="p-4 bg-gray-50/80 dark:bg-white/5 rounded-lg border border-gray-200/60 dark:border-white/10">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-white/80">Tiempo Promedio por Sesión</span>
-                <span className="text-lg font-bold text-white">{analyticsData.engagement.averageTimeSpent}</span>
+                <span className="text-sm text-gray-600 dark:text-white/80">Tiempo Promedio por Sesión</span>
+                <span className="text-lg font-bold text-gray-900 dark:text-white">{analyticsData.engagement.averageTimeSpent}</span>
               </div>
-              <p className="text-xs text-white/50">Tiempo que los estudiantes pasan en el curso</p>
+              <p className="text-xs text-gray-500 dark:text-white/50">Tiempo que los estudiantes pasan en el curso</p>
             </div>
             
-            <div className="p-4 bg-white/5 rounded-lg border border-white/10">
+            <div className="p-4 bg-gray-50/80 dark:bg-white/5 rounded-lg border border-gray-200/60 dark:border-white/10">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-white/80">Tasa de Finalización</span>
-                <span className="text-lg font-bold text-green-400">{analyticsData.engagement.completionRate}%</span>
+                <span className="text-sm text-gray-600 dark:text-white/80">Tasa de Finalización</span>
+                <span className="text-lg font-bold text-green-600 dark:text-green-400">{analyticsData.engagement.completionRate}%</span>
               </div>
-              <div className="w-full bg-white/10 rounded-full h-2 mt-2">
+              <div className="w-full bg-gray-200 dark:bg-white/10 rounded-full h-2 mt-2">
                 <div
                   className="bg-gradient-to-r from-green-500 to-emerald-500 h-2 rounded-full"
                   style={{ width: `${analyticsData.engagement.completionRate}%` }}
@@ -296,10 +282,10 @@ const AnaliticasCurso = ({ courseId }) => {
               </div>
             </div>
             
-            <div className="p-4 bg-white/5 rounded-lg border border-white/10">
+            <div className="p-4 bg-gray-50/80 dark:bg-white/5 rounded-lg border border-gray-200/60 dark:border-white/10">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-white/80">Lecciones Totales</span>
-                <span className="text-lg font-bold text-purple-400">{analyticsData.engagement.mostWatchedLessons.length}</span>
+                <span className="text-sm text-gray-600 dark:text-white/80">Lecciones Totales</span>
+                <span className="text-lg font-bold text-purple-600 dark:text-purple-400">{analyticsData.engagement.mostWatchedLessons.length}</span>
               </div>
             </div>
           </div>
@@ -309,23 +295,23 @@ const AnaliticasCurso = ({ courseId }) => {
       {/* Demografía de Estudiantes */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
         {/* Grupos de Edad */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
-            <Users size={20} className="text-purple-400" />
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+            <Users size={20} className="text-purple-600 dark:text-purple-400" />
             Grupos de Edad
           </h3>
           <div className="space-y-3">
             {analyticsData.students.demographics.ageGroups.map((group, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all duration-200">
-                <span className="text-sm text-white/80 font-medium">{group.range} años</span>
+              <div key={index} className="flex items-center justify-between p-3 bg-gray-50/80 dark:bg-white/5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200">
+                <span className="text-sm text-gray-600 dark:text-white/80 font-medium">{group.range} años</span>
                 <div className="flex items-center gap-3">
-                  <div className="w-32 bg-white/10 rounded-full h-2.5">
+                  <div className="w-32 bg-gray-200 dark:bg-white/10 rounded-full h-2.5">
                     <div
                       className="bg-gradient-to-r from-blue-500 to-cyan-500 h-2.5 rounded-full transition-all duration-500"
                       style={{ width: `${group.percentage}%` }}
                     />
                   </div>
-                  <span className="text-sm font-bold text-white w-12 text-right">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white w-12 text-right">
                     {group.count}
                   </span>
                 </div>
@@ -335,23 +321,23 @@ const AnaliticasCurso = ({ courseId }) => {
         </div>
         
         {/* Países */}
-        <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
-            <Target size={20} className="text-green-400" />
+        <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+            <Target size={20} className="text-green-600 dark:text-green-400" />
             Distribución por País
           </h3>
           <div className="space-y-3">
             {analyticsData.students.demographics.countries.map((country, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-white/5 rounded-lg hover:bg-white/10 transition-all duration-200">
-                <span className="text-sm text-white/80 font-medium">{country.country}</span>
+              <div key={index} className="flex items-center justify-between p-3 bg-gray-50/80 dark:bg-white/5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200">
+                <span className="text-sm text-gray-600 dark:text-white/80 font-medium">{country.country}</span>
                 <div className="flex items-center gap-3">
-                  <div className="w-32 bg-white/10 rounded-full h-2.5">
+                  <div className="w-32 bg-gray-200 dark:bg-white/10 rounded-full h-2.5">
                     <div
                       className="bg-gradient-to-r from-green-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500"
                       style={{ width: `${country.percentage}%` }}
                     />
                   </div>
-                  <span className="text-sm font-bold text-white w-12 text-right">
+                  <span className="text-sm font-bold text-gray-900 dark:text-white w-12 text-right">
                     {country.count}
                   </span>
                 </div>
@@ -362,24 +348,24 @@ const AnaliticasCurso = ({ courseId }) => {
       </div>
       
       {/* Progreso de Estudiantes */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 p-6 shadow-lg mt-6">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 drop-shadow-sm">
-          <BookOpen size={20} className="text-purple-400" />
+      <div className="bg-white/80 dark:bg-white/10 backdrop-blur-xl rounded-xl border border-gray-200/60 dark:border-white/20 p-6 shadow-lg mt-6">
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2 drop-shadow-sm">
+          <BookOpen size={20} className="text-purple-600 dark:text-purple-400" />
           Progreso de Estudiantes
         </h3>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/20">
-                <th className="text-left py-3 px-4 font-semibold text-white/80">Estudiante</th>
-                <th className="text-left py-3 px-4 font-semibold text-white/80">Progreso</th>
-                <th className="text-left py-3 px-4 font-semibold text-white/80">Último Acceso</th>
-                <th className="text-left py-3 px-4 font-semibold text-white/80">Acciones</th>
+              <tr className="border-b border-gray-200 dark:border-white/20">
+                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white/80">Estudiante</th>
+                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white/80">Progreso</th>
+                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white/80">Último Acceso</th>
+                <th className="text-left py-3 px-4 font-semibold text-gray-900 dark:text-white/80">Acciones</th>
               </tr>
             </thead>
             <tbody>
               {analyticsData.students.progress.map((student, index) => (
-                <tr key={index} className="border-b border-white/10 hover:bg-white/5 transition-all duration-200">
+                <tr key={index} className="border-b border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 transition-all duration-200">
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
@@ -387,31 +373,31 @@ const AnaliticasCurso = ({ courseId }) => {
                           {student.name.split(' ').map(n => n[0]).join('')}
                         </span>
                       </div>
-                      <span className="text-sm font-medium text-white">{student.name}</span>
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">{student.name}</span>
                     </div>
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-24 bg-white/10 rounded-full h-2.5">
+                      <div className="w-24 bg-gray-200 dark:bg-white/10 rounded-full h-2.5">
                         <div
                           className="bg-gradient-to-r from-purple-500 to-pink-500 h-2.5 rounded-full transition-all duration-500"
                           style={{ width: `${student.progress}%` }}
                         />
                       </div>
-                      <span className="text-sm font-bold text-white min-w-[3rem]">{student.progress}%</span>
+                      <span className="text-sm font-bold text-gray-900 dark:text-white min-w-[3rem]">{student.progress}%</span>
                     </div>
                   </td>
                   <td className="py-3 px-4">
-                    <span className="text-sm text-white/70">
+                    <span className="text-sm text-gray-600 dark:text-white/70">
                       {formatShortDate(student.lastAccess)}
                     </span>
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex gap-2">
-                      <button className="p-2 text-white/60 hover:text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200">
+                      <button className="p-2 text-gray-600 dark:text-white/60 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-500/20 rounded-lg transition-all duration-200">
                         <EyeIcon size={16} />
                       </button>
-                      <button className="p-2 text-white/60 hover:text-green-400 hover:bg-green-500/20 rounded-lg transition-all duration-200">
+                      <button className="p-2 text-gray-600 dark:text-white/60 hover:text-green-600 dark:hover:text-green-400 hover:bg-green-500/20 rounded-lg transition-all duration-200">
                         <Play size={16} />
                       </button>
                     </div>
