@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import Topbar from "../components/Topbar";
-import Cards from "../components/Cards";
-import ChoiceModal from "../components/ChoiceModal";
-import Mqerk from "../assets/mqerk/mqerk.png";
-import Kelumy from "../assets/kelumy/kelumy_logo.png";
-import VivirParaPensarMejor from "../assets/vivirparapensarmejor/logo.png";
+import Topbar from "@/components/shared/Topbar";
+import Cards from "@/components/shared/Cards";
+import ChoiceModal from "@/components/shared/ChoiceModal";
+import Mqerk from "@/assets/mqerk/mqerk.png";
+import Kelumy from "@/assets/kelumy/kelumy_logo.png";
+import VivirParaPensarMejor from "@/assets/vivirparapensarmejor/logo.png";
 
 function Index() {
   const [modalId, setModalId] = useState(null);

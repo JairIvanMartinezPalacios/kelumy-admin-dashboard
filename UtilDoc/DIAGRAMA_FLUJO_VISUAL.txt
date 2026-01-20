@@ -359,7 +359,7 @@
         ┌──────────────────────────────┼──────────────────────────────┐
         │                              │                              │
 ┌───────▼────────┐            ┌────────▼─────────┐         ┌─────────▼────────┐
-│ 💳 GESTIÓN DE  │            │ 💰 MÉTODOS DE    │         │ 🧾 FACTURACIÓN   │
+│ 💳 GESTIÓN DE  │           │ 💰 MÉTODOS DE    │         │ 🧾 FACTURACIÓN   │
 │    PEDIDOS     │            │    PAGO          │         │                  │
 │                │            │                  │         │ • Generación     │
 │ • Pedidos en   │            │ • Tarjeta        │         │   automática     │
@@ -374,7 +374,7 @@
                               └──────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                 🎫 CÓDIGOS Y PROMOCIONES                                             │
+│                 🎫 CÓDIGOS Y PROMOCIONES                                            │
 ├─────────────────────────────────────────────────────────────────────────────────────┤
 │  • Códigos de descuento personalizados                                              │
 │  • Cupones promocionales (porcentaje o monto fijo)                                  │
@@ -385,7 +385,7 @@
 └─────────────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                 📈 REPORTES DE VENTAS                                                │
+│                 📈 REPORTES DE VENTAS                                               │
 ├─────────────────────────────────────────────────────────────────────────────────────┤
 │  • Ventas diarias / mensuales / anuales                                             │
 │  • Productos (cursos) más vendidos                                                  │
@@ -408,7 +408,7 @@
         ┌──────────────────────────────┼──────────────────────────────┐
         │                              │                              │
 ┌───────▼────────┐            ┌────────▼─────────┐         ┌─────────▼────────┐
-│ 🏆 GENERACIÓN  │            │ 🔐 VALIDACIÓN    │         │ 📋 HISTORIAL     │
+│ 🏆 GENERACIÓN  │            │ 🔐 VALIDACIÓN    │        │ 📋 HISTORIAL     │
 │                │            │    Y SEGURIDAD   │         │                  │
 │ • Automática   │            │                  │         │ • Certificados   │
 │ • Plantillas   │            │ • Código QR de   │         │   emitidos       │
@@ -424,7 +424,7 @@
 └────────────────┘            └──────────────────┘         └──────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                 📤 ENTREGA DE CERTIFICADOS                                           │
+│                 📤 ENTREGA DE CERTIFICADOS                                          │
 ├─────────────────────────────────────────────────────────────────────────────────────┤
 │  • Envío automático por correo electrónico                                          │
 │  • Descarga desde la plataforma (PDF)                                               │
@@ -446,7 +446,7 @@
         ┌──────────────────────────────┼──────────────────────────────┐
         │                              │                              │
 ┌───────▼────────┐            ┌────────▼─────────┐         ┌─────────▼────────┐
-│ 📧 CAMPAÑAS    │            │ 🎯 GESTIÓN DE    │         │ 📱 REDES         │
+│ 📧 CAMPAÑAS    │            │ 🎯 GESTIÓN DE    │         │ 📱 REDES        │
 │    DE EMAIL    │            │    LEADS         │         │    SOCIALES      │
 │                │            │                  │         │                  │
 │ • Correos      │            │ • Captura de     │         │ • Facebook       │
@@ -461,11 +461,11 @@
 └────────────────┘            └──────────────────┘         └──────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                 🚀 EMBUDOS DE CONVERSIÓN                                             │
+│                 🚀 EMBUDOS DE CONVERSIÓN                                            │
 ├─────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                      │
-│   Visitante  ──►  Lead  ──►  Prospecto  ──►  Cliente  ──►  Cliente Recurrente     │
-│                                                                                      │
+│                                                                                     │
+│   Visitante  ──►  Lead  ──►  Prospecto  ──►  Cliente  ──►  Cliente Recurrente       │
+│                                                                                     │
 │   • Tráfico web      • Formulario    • Seguimiento   • Compra      • Fidelización  │
 │   • Landing page     • Imán de       • Emails        • Onboarding  • Upselling     │
 │   • Anuncios           contenido     • Llamadas      • Satisfacción• Cross-selling │
@@ -473,7 +473,7 @@
 └─────────────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│                 📊 ANALÍTICA DE MARKETING                                            │
+│                 📊 ANALÍTICA DE MARKETING                                           │
 ├─────────────────────────────────────────────────────────────────────────────────────┤
 │  • Tasa de apertura de emails                                                       │
 │  • CTR (Click Through Rate)                                                         │

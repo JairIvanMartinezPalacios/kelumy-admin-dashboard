@@ -6,7 +6,7 @@ import {
   updatePreviewRequest,
   deletePreviewRequest,
   getPreviewByCourseRequest,
-} from "../../api/previews";
+} from "@/api/previews";
 
 const PreviewContext = createContext();
 

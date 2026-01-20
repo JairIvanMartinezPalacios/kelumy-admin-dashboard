@@ -5,7 +5,7 @@ import {
   createCursoRequest,
   updateCursoRequest,
   deleteCursoRequest,
-} from "../../api/cursos";
+} from "@/api/cursos";
 
 const CursosContext = createContext(null);
 
