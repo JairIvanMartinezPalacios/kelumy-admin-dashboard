@@ -24,7 +24,7 @@ import {
   CorreoModule,
   NotificationsModule,
   ConfiguracionModule
-} from '@/admin/modules/kelumy'
+} from '@/modules/kelumy'
 
 // Importa el mockup de modelos de negocio
 import ModelosNegocioDemo from './ModelosNegocioDemo'

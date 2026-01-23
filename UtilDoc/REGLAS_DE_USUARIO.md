@@ -713,16 +713,19 @@ Antes de considerar una tarea completada, verificar:
 ### Registro de Cambios Diarios
 - **TODOS los cambios realizados en el proyecto DEBEN documentarse día con día en este archivo**
 - **NUNCA olvidar actualizar el historial de actualizaciones al final del documento**
-- **IMPORTANTE: Usar la fecha del día actual** - Cada versión debe documentarse con la fecha del día en que se está trabajando, NO repetir fechas anteriores
+- **REGLA CRÍTICA: Usar fecha y hora actual** - Cada versión debe documentarse con la fecha y hora exacta del momento en que se documenta
+- **OBTENER FECHA Y HORA:** Usar comando `python -c "from datetime import datetime; print(datetime.now().strftime('%d/%m/%Y - %H:%M:%S'))"` para obtener fecha y hora actual
+- **Formato requerido:** `Versión X.X - DD/MM/YYYY - HH:MM:SS`
+- **NO repetir fechas/horas anteriores** - Cada documentación debe tener su propia fecha y hora única
 - Cada cambio significativo debe registrarse con:
-  - Fecha del cambio (fecha actual del día en que se documenta)
+  - Fecha y hora del cambio (fecha y hora actual del momento en que se documenta)
   - Descripción clara de lo que se implementó o modificó
   - Archivos afectados (si es relevante)
   - Funcionalidades nuevas agregadas
 
 ### Formato para Documentar Cambios
 ```
-### Versión X.X - DD/MM/YYYY
+### Versión X.X - DD/MM/YYYY - HH:MM:SS
 - **Descripción del cambio principal**
 - Detalle 1 de lo implementado
 - Detalle 2 de lo implementado
@@ -730,19 +733,21 @@ Antes de considerar una tarea completada, verificar:
 - Archivos creados/modificados (opcional, solo si es relevante)
 ```
 
-### Reglas para Documentación
-1. **Actualizar INMEDIATAMENTE después de completar una tarea o funcionalidad**
-2. **Usar la fecha del día actual** - La fecha debe ser la del día en que se está documentando, NO repetir fechas anteriores
-3. **Agrupar cambios del mismo día** - Si se hacen múltiples cambios en el mismo día, agruparlos en la misma versión o usar subversiones (ej: 1.12.1, 1.12.2)
-4. **Ser específico y descriptivo** - No solo "se hizo X", sino explicar qué y cómo
-5. **Incluir todas las funcionalidades nuevas**, no solo las principales
-6. **Mantener orden cronológico** - Los cambios más recientes al final
-7. **Usar formato consistente** - Seguir el formato establecido
-8. **Actualizar la fecha de "Última actualización"** en la línea final del documento con la fecha actual
+### Reglas para Documentación (REGLA CRÍTICA)
+1. **OBTENER FECHA Y HORA ACTUAL ANTES DE DOCUMENTAR** - Usar comando: `python -c "from datetime import datetime; print(datetime.now().strftime('%d/%m/%Y - %H:%M:%S'))"`
+2. **Actualizar INMEDIATAMENTE después de completar una tarea o funcionalidad**
+3. **Usar fecha y hora actual** - La fecha y hora deben ser del momento exacto en que se documenta, NO repetir fechas/horas anteriores
+4. **Formato obligatorio:** `Versión X.X - DD/MM/YYYY - HH:MM:SS`
+5. **Agrupar cambios del mismo momento** - Si se hacen múltiples cambios en la misma sesión, agruparlos en la misma versión o usar subversiones (ej: 1.12.1, 1.12.2)
+6. **Ser específico y descriptivo** - No solo "se hizo X", sino explicar qué y cómo
+7. **Incluir todas las funcionalidades nuevas**, no solo las principales
+8. **Mantener orden cronológico** - Los cambios más recientes al final
+9. **Usar formato consistente** - Seguir el formato establecido
+10. **Actualizar la fecha y hora de "Última actualización"** en la línea final del documento con la fecha y hora actual exacta
 
 ### Ejemplo de Documentación Correcta
 ```
-### Versión 1.7 - 15/01/2026
+### Versión 1.7 - 15/01/2026 - 14:30:45
 - **Funcionalidad de Reporte Mensual desarrollada e implementada**
 - Componente principal ReporteMensual.jsx creado con lógica de generación de reportes
 - Subcomponentes creados: ModalGenerarReporte, BotonReporteMensual
@@ -753,7 +758,7 @@ Antes de considerar una tarea completada, verificar:
 - Selección de períodos: Mes Actual, Mes Anterior, Trimestre, Año Actual, Personalizado
 ```
 
-**Nota:** La fecha (15/01/2026) es la del día actual en que se está documentando. Si se hacen más cambios el mismo día, usar subversión (ej: Versión 1.7.1 - 15/01/2026) o agrupar todos los cambios en la misma versión.
+**Nota:** La fecha y hora (15/01/2026 - 14:30:45) es la del momento exacto en que se está documentando. Obtenerla con: `python -c "from datetime import datetime; print(datetime.now().strftime('%d/%m/%Y - %H:%M:%S'))"`. Si se hacen más cambios en la misma sesión, usar subversión (ej: Versión 1.7.1 - 15/01/2026 - 15:45:20) o agrupar todos los cambios en la misma versión.
 
 ---
 
@@ -1206,9 +1211,56 @@ Antes de considerar un componente completo, verificar:
   - Actualizado el ejemplo de documentación para reflejar la fecha actual
   - Actualizada la fecha de "Última actualización" al final del documento
 
+### Versión 1.14 - 22/01/2026 - 03:28:21
+- **Eliminación de estructura duplicada y unificación completa del proyecto:**
+  - **Eliminada carpeta duplicada `admin/client/admin/`** que causaba confusión en la estructura del proyecto
+  - **Verificación exhaustiva realizada:** Confirmado que no existe ninguna referencia a la carpeta duplicada en el código
+  - **Estructura unificada:** Todo el código de administración de Kelumy consolidado exclusivamente en `admin/client/src/admin/`
+  - **Entrypoint actualizado:** `src/App.jsx` configurado para renderizar Kelumy por defecto como proyecto principal
+  - **Sistema de rutas unificado implementado:**
+    - Kelumy: Ruta principal por defecto (`/*`) - captura todas las rutas no específicas
+    - MQERK: Ruta secundaria accesible vía `/mqerk/*` - mantiene funcionalidad completa
+    - `MqerkRoutes` actualizado para funcionar sin `BrowserRouter` duplicado
+  - **Actualización de `main.tsx`:** Cambiado para importar `App.jsx` principal en lugar de `@/admin/pages/kelumy/App` directamente
+  - **Archivos de configuración Git reorganizados:**
+    - `.gitattributes` movido de raíz a `admin/client/.gitattributes`
+    - `.gitignore` fusionado: contenido de raíz agregado a `admin/client/.gitignore` (incluyendo `/generated/prisma`)
+    - Archivos de raíz eliminados después de mover/fusionar
+  - **README.md actualizado:** `admin/client/README.md` actualizado con documentación completa del proyecto Kelumy
+  - **Verificación de duplicados:** Implementado proceso de verificación para evitar estructuras duplicadas en el futuro
+  - **Estructura final confirmada y validada:**
+    - ✅ `admin/client/src/admin/` - Todo el código de administración de Kelumy (CORRECTO - ÚNICA UBICACIÓN)
+    - ✅ `admin/client/src/components/` - Componentes compartidos por proyecto (kelumy/, mqerk/, shared/)
+    - ✅ `admin/client/src/pages/` - Páginas de alto nivel
+    - ✅ `admin/client/src/routes/` - Configuración de rutas por proyecto
+    - ❌ `admin/client/admin/` - NO DEBE EXISTIR (duplicado eliminado y verificado)
+  - **Archivos de configuración del workspace:**
+    - `package.json` y `package-lock.json` de la raíz mantenidos (son diferentes y necesarios para el workspace root)
+    - `README.md` de la raíz mantenido (documentación del monorepo completo)
+  - **Alias de Vite verificados:** Todos los alias `@/admin/*` funcionando correctamente y apuntando a `src/admin/`
+  - **Sin errores de linter:** Todas las importaciones corregidas y funcionando correctamente
+  - **Cumplimiento de REGLAS_DE_USUARIO.md:** Estructura MVC verificada, nombres en español confirmados, separación de componentes respetada
+
+### Versión 1.15 - 22/01/2026 - 03:39:24
+- **Eliminación de carpeta `admin` duplicada en `components/kelumy/`:**
+  - **Carpeta `admin/client/src/components/kelumy/admin/` eliminada** para simplificar la estructura
+  - **Archivos movidos directamente a `components/kelumy/`:**
+    - `AdminCourseManager.jsx` movido de `components/kelumy/admin/` a `components/kelumy/`
+    - `index.js` actualizado para exportar desde la nueva ubicación
+  - **Imports actualizados:**
+    - `AdminDashboard.jsx` actualizado: Cambiado de `@/admin/components/kelumy/admin` a `@/components/kelumy`
+    - Verificación completa: No quedan referencias a la carpeta `admin` eliminada
+  - **Estructura final simplificada:**
+    - ✅ `admin/client/src/components/kelumy/AdminCourseManager.jsx` - Ubicación correcta
+    - ✅ `admin/client/src/components/kelumy/index.js` - Exporta `AdminCourseManager`
+    - ✅ `admin/client/src/components/kelumy/modules/` - Módulos de Kelumy (sin duplicados)
+    - ❌ `admin/client/src/components/kelumy/admin/` - NO DEBE EXISTIR (eliminada)
+  - **Imports verificados:** Todos los imports funcionando correctamente con la nueva estructura
+  - **Sin errores críticos:** Solo warnings menores de Tailwind CSS v4 (optimizaciones opcionales)
+
 ---
 
-**Última actualización:** 15/01/2026 - Versión 1.13
+**Última actualización:** 22/01/2026 - 03:39:24 - Versión 1.15
 **Mantener este documento actualizado con todas las nuevas reglas y convenciones**
-**RECORDATORIO: Documentar TODOS los cambios día con día en esta sección usando la fecha del día actual**
+**RECORDATORIO CRÍTICO: Documentar TODOS los cambios con fecha y hora actual usando el comando: `python -c "from datetime import datetime; print(datetime.now().strftime('%d/%m/%Y - %H:%M:%S'))"`**
 

@@ -1,0 +1,7 @@
+{
+    "editor.wordWrap": "on",
+    "diffEditor.wordWrap": "on",
+    "files.autoSave": "afterDelay",
+    "animations.Focus-Dimming-Mode": "Everything But Editor and Terminal",
+    "debug.console.fontSize": 12
+}

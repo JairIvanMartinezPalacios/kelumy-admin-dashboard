@@ -21,10 +21,11 @@ export default defineConfig({
             '@/config': path.resolve(__dirname, './src/config'),
             '@/examples': path.resolve(__dirname, './src/examples'),
             '@/assets': path.resolve(__dirname, './src/assets'),
-            // Alias para la nueva estructura admin
+            '@/modules': path.resolve(__dirname, './src/modules'),
+            // Alias para admin (proyecto principal)
             '@/admin': path.resolve(__dirname, './src/admin'),
-            '@/admin/modules': path.resolve(__dirname, './src/admin/modules'),
             '@/admin/components': path.resolve(__dirname, './src/admin/components'),
+            '@/admin/modules': path.resolve(__dirname, './src/admin/modules'),
             '@/admin/pages': path.resolve(__dirname, './src/admin/pages'),
             '@/admin/css': path.resolve(__dirname, './src/admin/css'),
           }

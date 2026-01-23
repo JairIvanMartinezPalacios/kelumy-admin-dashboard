@@ -28,7 +28,7 @@ import {
 
 import AnalyticsDashboard from '@/admin/components/kelumy/charts/AnalyticsDashboard';
 import { SyncIndicator, SyncNotification } from '@/admin/components/kelumy/shared';
-import { AdminCourseManager } from '@/admin/components/kelumy/admin';
+import { AdminCourseManager } from '@/components/kelumy';
 import PruebasMockups from '@/admin/components/kelumy/PruebasMockups';
 import { useAppContext } from '@/context/kelumy/AppContext';
 import { 

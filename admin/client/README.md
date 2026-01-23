@@ -1,16 +1,91 @@
-# React + Vite
+# Kelumy Admin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Panel de administración para la plataforma Kelumy, construido con React, Vite y Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## 🚀 Inicio Rápido
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Instalación
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Desarrollo
 
-## Expanding the ESLint configuration
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+La aplicación se ejecutará en `http://localhost:5002`
+
+### Build para Producción
+
+```bash
+npm run build
+```
+
+### Preview del Build
+
+```bash
+npm run preview
+```
+
+## 📁 Estructura del Proyecto
+
+```
+admin/client/
+├── src/
+│   ├── admin/              # Módulos y componentes de administración
+│   │   ├── components/     # Componentes específicos de admin
+│   │   ├── modules/        # Módulos funcionales (cursos, usuarios, etc.)
+│   │   ├── pages/          # Páginas principales
+│   │   └── css/            # Estilos específicos de admin
+│   ├── components/         # Componentes compartidos (kelumy/, mqerk/, shared/)
+│   ├── pages/              # Páginas de alto nivel
+│   ├── routes/             # Configuración de rutas
+│   ├── api/                # Servicios HTTP y autenticación
+│   ├── context/            # Contextos de React (kelumy/, mqerk/)
+│   ├── hooks/              # Custom hooks
+│   ├── utils/              # Utilidades y helpers
+│   ├── types/              # Definiciones TypeScript
+│   └── assets/             # Recursos estáticos
+├── public/                 # Archivos públicos
+└── docs/                   # Documentación técnica
+```
+
+## 🎯 Proyectos Soportados
+
+- **Kelumy** (default): Panel principal de administración
+- **MQERK** (secundario): Accesible vía `/mqerk/*`
+
+## 🛠️ Tecnologías
+
+- **React 19** - Biblioteca UI
+- **Vite 7** - Build tool y dev server
+- **Tailwind CSS v4** - Framework CSS
+- **React Router v7** - Enrutamiento
+- **TypeScript** - Tipado estático
+- **Framer Motion** - Animaciones
+- **Recharts** - Gráficos y visualizaciones
+- **Axios** - Cliente HTTP
+
+## 📝 Scripts Disponibles
+
+- `npm run dev` - Inicia servidor de desarrollo
+- `npm run build` - Construye para producción
+- `npm run preview` - Preview del build de producción
+- `npm run lint` - Ejecuta ESLint
+
+## 🔧 Configuración
+
+Las variables de entorno se configuran en `.env` (ver `env.example` para referencia).
+
+## 📚 Documentación Adicional
+
+- [Sistema de Sincronización](./docs/SYNC_SYSTEM.md)
+- [Utilidades de Gráficos](./docs/CHART_UTILITIES.md)
+- [Reglas de Usuario](../../UtilDoc/REGLAS_DE_USUARIO.md)
+
+## 📄 Licencia
+
+Proyecto privado - Kelumy Platform
